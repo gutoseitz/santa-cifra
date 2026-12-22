@@ -1,5 +1,5 @@
-import { recordings } from "../data/recordings";
-import { authorName, songs } from "../data/songs";
+import { massRecordings, recordings, type Recording } from "../data/recordings";
+import { authorName, findSong, songs } from "../data/songs";
 
 const normalize = (text: string) =>
   text
@@ -27,11 +27,18 @@ export const searchSongs = (query: string) => {
   return [...byName, ...byLyrics];
 };
 
-export const searchRecordings = (query: string) => {
+const matching = (list: Recording[], query: string) => {
   const term = normalize(query);
   if (!term) return [];
 
-  return recordings.filter((recording) =>
-    normalize(`${recording.title} ${authorName(recording)}`).includes(term),
+  return list.filter(
+    (recording) =>
+      !findSong(recording.slug) &&
+      normalize(`${recording.title} ${recording.artist}`).includes(term),
   );
 };
+
+export const searchRecordings = (query: string) => matching(recordings, query);
+
+export const searchMassRecordings = (query: string) =>
+  matching(massRecordings, query);

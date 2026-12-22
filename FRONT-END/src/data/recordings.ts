@@ -1,143 +1,196 @@
-// Músicas com direitos autorais: o projeto guarda só título, álbum e link oficial.
+// Músicas com direitos autorais: o projeto guarda só título, autor e links.
 // A cifra é colada por quem usa o site e fica no navegador dessa pessoa.
+import dailySongs from "./dailySongs.json";
+import { authorName } from "./songs";
+
 export type Recording = {
   slug: string;
   title: string;
-  album: string;
-  author: string;
-  url: string;
+  artist: string;
+  // Só os artistas com página própria no site têm author.
+  author?: string;
+  cifraClubUrl?: string;
+  massUrl?: string;
+  listenUrl?: string;
 };
 
-const apple = "https://music.apple.com/br/album";
+type ArtistSong = {
+  title: string;
+  // Endereço da música na página do artista no Cifra Club.
+  cifra?: string;
+  // Só quando o endereço no site é diferente do título.
+  slug?: string;
+  listen?: string;
+};
 
-export const recordings: Recording[] = [
-  {
-    slug: "eu-seguirei-frei-gilson",
-    title: "Eu Seguirei",
-    album: "Salvos pela Cruz (Ao Vivo)",
-    author: "frei-gilson",
-    url: `${apple}/1840481643?i=1840481644`,
-  },
-  {
-    slug: "acalma-minha-tempestade-frei-gilson",
-    title: "Acalma Minha Tempestade",
-    album: "Eu Vou Crer Em Ti (Ao Vivo)",
-    author: "frei-gilson",
-    url: `${apple}/1840496522?i=1840496530`,
-  },
-  {
-    slug: "colo-de-mae-frei-gilson",
-    title: "Colo de Mãe",
-    album: "Redenção",
-    author: "frei-gilson",
-    url: `${apple}/1841004618?i=1841004619`,
-  },
-  {
-    slug: "eu-te-levantarei-frei-gilson",
-    title: "Eu Te Levantarei",
-    album: "Redenção",
-    author: "frei-gilson",
-    url: `${apple}/1841004618?i=1841004621`,
-  },
-  {
-    slug: "tu-es-o-centro-frei-gilson",
-    title: "Tu És o Centro",
-    album: "Acoustic Som do Monte (Ao Vivo)",
-    author: "frei-gilson",
-    url: `${apple}/1840474132?i=1840474263`,
-  },
-  {
-    slug: "pescador-de-homens-frei-gilson",
-    title: "Pescador de Homens",
-    album: "Santo Sacrifício",
-    author: "frei-gilson",
-    url: `${apple}/1843007538?i=1843007548`,
-  },
-  {
-    slug: "queima-de-novo-colo-de-deus",
-    title: "Queima de Novo",
-    album: "Fogo Santo",
-    author: "colo-de-deus",
-    url: `${apple}/1058264804?i=1058264867`,
-  },
-  {
-    slug: "jesus-meu-esposo-colo-de-deus",
-    title: "Jesus Meu Esposo",
-    album: "Esdras (Ao Vivo)",
-    author: "colo-de-deus",
-    url: `${apple}/1314330520?i=1314330742`,
-  },
-  {
-    slug: "eis-me-aqui-colo-de-deus",
-    title: "Eis-Me Aqui",
-    album: "Resiliência (Ao Vivo)",
-    author: "colo-de-deus",
-    url: `${apple}/1655724099?i=1655724348`,
-  },
-  {
-    slug: "colo-de-mae-colo-de-deus",
-    title: "Colo de Mãe",
-    album: "Casa de Maria (Ao Vivo)",
-    author: "colo-de-deus",
-    url: `${apple}/1127535344?i=1127535358`,
-  },
-  {
-    slug: "yeshua-colo-de-deus",
-    title: "Yeshua",
-    album: "O Cordeiro, o Leão e o Trono, Parte 1 (Ao Vivo)",
-    author: "colo-de-deus",
-    url: `${apple}/1174009335?i=1174009408`,
-  },
-  {
-    slug: "acaso-nao-sabeis-colo-de-deus",
-    title: "Acaso Não Sabeis",
-    album: "Ser Mais do Que Ter (Ao Vivo)",
-    author: "colo-de-deus",
-    url: `${apple}/967566431?i=967566443`,
-  },
-  {
-    slug: "99-ovelhas-fraternidade-sao-joao-paulo-ii",
-    title: "99 Ovelhas",
-    album: "99 Ovelhas (Ao Vivo)",
-    author: "fraternidade-sao-joao-paulo-ii",
-    url: `${apple}/1884983666?i=1884983667`,
-  },
-  {
-    slug: "terra-seca-fraternidade-sao-joao-paulo-ii",
-    title: "Terra Seca",
-    album: "Terra Seca (Especial 12 Anos)",
-    author: "fraternidade-sao-joao-paulo-ii",
-    url: `${apple}/1737829769?i=1737829771`,
-  },
-  {
-    slug: "pra-sempre-teu-serei-fraternidade-sao-joao-paulo-ii",
-    title: "Pra Sempre Teu Serei",
-    album: "Terra Seca (Especial 12 Anos)",
-    author: "fraternidade-sao-joao-paulo-ii",
-    url: `${apple}/1737829769?i=1737829770`,
-  },
-  {
-    slug: "grao-de-trigo-fraternidade-sao-joao-paulo-ii",
-    title: "Grão de Trigo",
-    album: "Terra Seca (Especial 12 Anos)",
-    author: "fraternidade-sao-joao-paulo-ii",
-    url: `${apple}/1737829769?i=1737829773`,
-  },
-  {
-    slug: "jardim-fraternidade-sao-joao-paulo-ii",
-    title: "Jardim",
-    album: "Jardim (feat. Ir. Samuel Maria)",
-    author: "fraternidade-sao-joao-paulo-ii",
-    url: `${apple}/1566625362?i=1566625363`,
-  },
-  {
-    slug: "canto-de-louvor-fraternidade-sao-joao-paulo-ii",
-    title: "Canto de Louvor",
-    album: "Terra Seca (Ao Vivo)",
-    author: "fraternidade-sao-joao-paulo-ii",
-    url: `${apple}/1563076007?i=1563076008`,
-  },
-];
+const artistSongs: Record<string, ArtistSong[]> = {
+  "frei-gilson": [
+    { title: "Deixa Deus Sonhar em Ti", cifra: "deixa-deus-sonhar-em-ti" },
+    {
+      title: "Eu Seguirei",
+      cifra: "eu-seguirei",
+      listen: "1840481643?i=1840481644",
+    },
+    {
+      title: "Minha Família É uma Bênção",
+      cifra: "minha-familia-e-uma-bencao",
+    },
+    {
+      title: "Tu És o Centro",
+      cifra: "tu-es-o-centro",
+      listen: "1840474132?i=1840474263",
+    },
+    { title: "Santo", cifra: "santo" },
+    { title: "De Ti Preciso", cifra: "de-ti-preciso" },
+    { title: "Cordeiro", cifra: "cordeiro" },
+    {
+      title: "Acalma Minha Tempestade",
+      cifra: "acalma-minha-tempestade",
+      listen: "1840496522?i=1840496530",
+    },
+    {
+      title: "Pescador de Homens",
+      cifra: "pescador-de-homens",
+      listen: "1843007538?i=1843007548",
+    },
+    {
+      title: "Vem Queimar o Nosso Coração",
+      cifra: "vem-queimar-o-nosso-coracao",
+    },
+    {
+      title: "Colo de Mãe",
+      cifra: "colo-de-mae",
+      listen: "1841004618?i=1841004619",
+    },
+    {
+      title: "Meu Coração Está Pronto pra Te Amar",
+      cifra: "meu-coracao-esta-pronto-pra-te-amar",
+    },
+    { title: "Fogo do Céu", cifra: "fogo-do-ceu" },
+    {
+      title: "Eu Te Levantarei",
+      cifra: "eu-te-levantarei",
+      listen: "1841004618?i=1841004621",
+    },
+    {
+      title: "Livre Serei (part. Lohane Dias)",
+      cifra: "livre-serei-part-lohane-dias",
+    },
+  ],
+  "colo-de-deus": [
+    { title: "Cheiro de Rosas", cifra: "cheiro-de-rosas" },
+    { title: "Gavetas", cifra: "gavetas" },
+    {
+      title: "Yeshua / Lindo És / Só Quero Ver Você",
+      slug: "yeshua",
+      cifra: "yeshua-lindo-es-so-quero-ver-voce-para-que-entre-o-rei",
+      listen: "1174009335?i=1174009408",
+    },
+    { title: "Só", cifra: "so" },
+    {
+      title: "Jesus, Eu Confio em Ti (Acústico)",
+      cifra: "jesus-eu-confio-em-ti-acustico",
+    },
+    {
+      title: "Queima de Novo",
+      slug: "queima-de-novo",
+      listen: "1058264804?i=1058264867",
+    },
+    {
+      title: "Jesus Meu Esposo",
+      slug: "jesus-meu-esposo",
+      listen: "1314330520?i=1314330742",
+    },
+    {
+      title: "Eis-Me Aqui",
+      slug: "eis-me-aqui",
+      listen: "1655724099?i=1655724348",
+    },
+    {
+      title: "Colo de Mãe",
+      slug: "colo-de-mae",
+      listen: "1127535344?i=1127535358",
+    },
+    {
+      title: "Acaso Não Sabeis",
+      slug: "acaso-nao-sabeis",
+      listen: "967566431?i=967566443",
+    },
+  ],
+  "fraternidade-sao-joao-paulo-ii": [
+    {
+      title: "Terra Seca",
+      cifra: "terra-seca",
+      listen: "1737829769?i=1737829771",
+    },
+    {
+      title: "99 Ovelhas",
+      cifra: "99-ovelhas",
+      listen: "1884983666?i=1884983667",
+    },
+    { title: "Romanos 12", cifra: "romanos-12" },
+    { title: "Jardim", cifra: "jardim", listen: "1566625362?i=1566625363" },
+    { title: "Tu És Amor", cifra: "tu-es-amor" },
+    { title: "Perfume", cifra: "perfume" },
+    { title: "Banquete", cifra: "banquete" },
+    { title: "Não Há Outro Além de Ti", cifra: "nao-ha-outro-alem-de-ti" },
+    {
+      title: "Príncipe da Paz (part. Flavio Vitor Jr.)",
+      cifra: "principe-da-paz-part-flavio-vitor-jr",
+    },
+    { title: "Nova Forma", cifra: "nova-forma" },
+    { title: "Luto Contra Mim", cifra: "luto-contra-mim" },
+    { title: "O Que Existe em Mim", cifra: "o-que-existe-em-mim" },
+    {
+      title: "Eu Escolhi a Melhor Parte",
+      cifra: "eu-escolhi-a-melhor-parte",
+    },
+    { title: "Todo Joelho Se Dobre", cifra: "todo-joelho-se-dobre" },
+    { title: "Fome Insaciável", cifra: "fome-insaciavel" },
+    {
+      title: "Pra Sempre Teu Serei",
+      slug: "pra-sempre-teu-serei",
+      listen: "1737829769?i=1737829770",
+    },
+    {
+      title: "Grão de Trigo",
+      slug: "grao-de-trigo",
+      listen: "1737829769?i=1737829773",
+    },
+    {
+      title: "Canto de Louvor",
+      slug: "canto-de-louvor",
+      listen: "1563076007?i=1563076008",
+    },
+  ],
+};
 
-export const findRecording = (slug?: string) =>
-  recordings.find((recording) => recording.slug === slug);
+export const recordings: Recording[] = Object.entries(artistSongs).flatMap(
+  ([author, songs]) =>
+    songs.map(({ title, cifra, slug, listen }) => ({
+      slug: `${slug ?? cifra}-${author}`,
+      title,
+      artist: authorName({ author }),
+      author,
+      cifraClubUrl: cifra && `https://www.cifraclub.com.br/${author}/${cifra}/`,
+      listenUrl: listen && `https://music.apple.com/br/album/${listen}`,
+    })),
+);
+
+export const massRecordings: Recording[] = Object.entries(dailySongs.songs).map(
+  ([slug, [title, artist]]) => ({
+    slug,
+    title,
+    artist,
+    massUrl: `https://musicasparamissa.com.br/musica/${slug}/`,
+  }),
+);
+
+const bySlug = new Map(
+  [...massRecordings, ...recordings].map((recording) => [
+    recording.slug,
+    recording,
+  ]),
+);
+
+export const findRecording = (slug = "") => bySlug.get(slug);

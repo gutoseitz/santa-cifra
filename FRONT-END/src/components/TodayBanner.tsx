@@ -15,7 +15,7 @@ const TodayBanner = () => {
         <span className="text-muted block text-sm">Liturgia de hoje</span>
         <span className="block font-semibold">{day.title}</span>
       </span>
-      <span className="text-gold shrink-0 font-semibold">Ver cantos</span>
+      <span className="text-gold shrink-0 font-semibold">Ver músicas</span>
     </Link>
   );
 };
