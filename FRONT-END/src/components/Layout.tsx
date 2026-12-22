@@ -10,7 +10,11 @@ const Layout = () => {
             to="/"
             className="font-display flex items-center gap-2 text-3xl leading-none font-bold"
           >
-            <img src="/favicon.svg" alt="" className="size-8" />
+            <img
+              src={`${import.meta.env.BASE_URL}favicon.svg`}
+              alt=""
+              className="size-8"
+            />
             SantaCifra
           </Link>
           <Link

@@ -57,7 +57,7 @@ export const authors: Author[] = [
     description: "Sacerdote e cantor, à frente do ministério Som do Monte.",
     contemporary: true,
     photo: {
-      src: "/authors/frei-gilson.jpg",
+      src: `${import.meta.env.BASE_URL}authors/frei-gilson.jpg`,
       position: "50% 25%",
       credit: "Thiago Brado",
       source: "https://commons.wikimedia.org/wiki/File:Frei_Gilson.jpg",
@@ -73,7 +73,7 @@ export const authors: Author[] = [
     description: "Banda da Comunidade Católica Colo de Deus.",
     contemporary: true,
     photo: {
-      src: "/authors/colo-de-deus.jpg",
+      src: `${import.meta.env.BASE_URL}authors/colo-de-deus.jpg`,
       position: "50% 50%",
       credit: "Chris2441",
       source:

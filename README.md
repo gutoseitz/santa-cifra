@@ -10,6 +10,11 @@ npm install
 npm run dev
 ```
 
+## Publicação
+
+Cada envio para a branch `main` publica o site em https://gutoseitz.github.io/santa-cifra/,
+pelo fluxo `.github/workflows/deploy.yml`.
+
 ## Onde editar
 
 Músicas, autores e categorias ficam em `FRONT-END/src/data/songs.ts`.
