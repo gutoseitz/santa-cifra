@@ -2,12 +2,15 @@ import { useState, type ChangeEvent } from "react";
 import { Link } from "react-router";
 import RecordingList from "../components/RecordingList";
 import { findSavedRecording } from "../data/recordings";
+import { syncSheets, useAccount } from "../utils/account";
+import { hasApi } from "../utils/api";
 import { todayIso } from "../utils/liturgy";
 import {
   createBackup,
   loadAllSheets,
   readBackup,
   saveSheet,
+  useSheetsVersion,
 } from "../utils/savedSheets";
 
 const buttonStyle =
@@ -17,7 +20,9 @@ const countSheets = (count: number) =>
   count === 1 ? "1 cifra" : `${count} cifras`;
 
 const SavedSheets = () => {
-  const [sheets, setSheets] = useState(loadAllSheets);
+  useSheetsVersion();
+  const { session, syncError } = useAccount();
+  const sheets = loadAllSheets();
   const [message, setMessage] = useState("");
 
   const recordings = Object.keys(sheets)
@@ -61,7 +66,7 @@ const SavedSheets = () => {
       ([slug, text]) => !current[slug] || (replace && current[slug] !== text),
     );
     const saved = pending.filter(([slug, text]) => saveSheet(slug, text));
-    setSheets(loadAllSheets());
+    syncSheets();
 
     if (saved.length < pending.length)
       setMessage(
@@ -82,8 +87,24 @@ const SavedSheets = () => {
         Minhas cifras
       </h1>
       <p className="text-muted mt-3 max-w-2xl text-lg">
-        As cifras que você colou ficam só neste navegador. Baixe o backup para
-        não perder nada e para levar tudo a outro aparelho.
+        {session
+          ? syncError
+            ? `${syncError} Suas mudanças estão salvas neste navegador.`
+            : "Suas cifras estão guardadas na sua conta e aparecem em qualquer aparelho em que você entrar."
+          : "As cifras que você colou ficam só neste navegador. Baixe o backup para não perder nada e para levar tudo a outro aparelho."}
+        {hasApi && !session && (
+          <>
+            {" "}
+            Ou{" "}
+            <Link
+              to="/login"
+              className="text-gold underline underline-offset-4"
+            >
+              entre na sua conta
+            </Link>{" "}
+            para guardar tudo nela.
+          </>
+        )}
       </p>
 
       <div className="mt-6 flex flex-wrap gap-2">

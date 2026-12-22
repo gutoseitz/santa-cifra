@@ -66,7 +66,7 @@ const SheetForm = ({ initialText, onSave, onCancel }: Props) => {
       </label>
       <p id="sheet-help" className="text-muted mt-1 mb-4">
         Abra a cifra no site que preferir, copie a letra com os acordes e volte
-        aqui. Ela fica salva só neste navegador, para seu uso.
+        aqui. Só você vê a cifra que colar.
       </p>
       <button
         type="button"

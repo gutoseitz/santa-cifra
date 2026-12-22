@@ -1,15 +1,22 @@
 import { Link } from "react-router";
 import type { Recording } from "../data/recordings";
 import { findAuthor, findSong } from "../data/songs";
-import { loadSheet } from "../utils/savedSheets";
+import { usePublishedSlugs } from "../utils/publishedSheets";
+import { loadSheet, useSheetsVersion } from "../utils/savedSheets";
 import AuthorImage from "./AuthorImage";
 
 const RecordingList = ({ recordings }: { recordings: Recording[] }) => {
+  useSheetsVersion();
+  const publishedSlugs = usePublishedSlugs();
+
   return (
     <ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
       {recordings.map((recording) => {
         const author = findAuthor(recording.author);
-        const hasSheet = findSong(recording.slug) || loadSheet(recording.slug);
+        const hasSheet =
+          findSong(recording.slug) ||
+          loadSheet(recording.slug) ||
+          publishedSlugs.has(recording.slug);
         return (
           <li key={recording.slug}>
             <Link

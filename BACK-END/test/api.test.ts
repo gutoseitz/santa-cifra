@@ -1,0 +1,209 @@
+import assert from "node:assert/strict";
+import type { AddressInfo } from "node:net";
+import { after, before, test } from "node:test";
+import { createApp } from "../src/app.ts";
+import { openDatabase } from "../src/database.ts";
+
+const ORIGIN = "http://localhost:5173";
+const database = openDatabase(":memory:");
+const start = (attemptLimit: number) =>
+  createApp({ database, allowedOrigins: [ORIGIN], attemptLimit }).listen(0);
+const server = start(1000);
+let base = "";
+
+before(async () => {
+  if (!server.listening)
+    await new Promise((resolve) => server.once("listening", resolve));
+  base = `http://localhost:${(server.address() as AddressInfo).port}`;
+});
+after(() => server.close());
+
+const call = async (
+  method: string,
+  path: string,
+  { token, body }: { token?: string; body?: unknown } = {},
+) => {
+  const response = await fetch(base + path, {
+    method,
+    headers: {
+      "Content-Type": "application/json",
+      ...(token && { Authorization: `Bearer ${token}` }),
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const text = await response.text();
+  return { status: response.status, data: text ? JSON.parse(text) : undefined };
+};
+
+const register = async (name: string) => {
+  const { status, data } = await call("POST", "/auth/register", {
+    body: { name, email: `${name}@exemplo.com`, password: "senha-de-teste" },
+  });
+  assert.equal(status, 201);
+  return data.token as string;
+};
+
+const text = "Tom: G\n\nG   D\nlinha de teste";
+
+test("cria a conta, entra e sai", async () => {
+  await register("ana");
+  const repeated = await call("POST", "/auth/register", {
+    body: { name: "x", email: "ANA@exemplo.com", password: "senha-de-teste" },
+  });
+  assert.equal(repeated.status, 409);
+
+  const wrong = { email: "ana@exemplo.com", password: "outra-senha" };
+  const unknown = { email: "ninguem@exemplo.com", password: "outra-senha" };
+  const answers = await Promise.all(
+    [wrong, unknown].map((body) => call("POST", "/auth/login", { body })),
+  );
+  assert.deepEqual(answers[0], answers[1]);
+  assert.equal(answers[0].status, 401);
+
+  const { data } = await call("POST", "/auth/login", {
+    body: { email: "Ana@exemplo.com", password: "senha-de-teste" },
+  });
+  assert.equal(data.user.password_hash, undefined);
+  assert.equal((await call("GET", "/auth/me", data)).data.name, "ana");
+  await call("POST", "/auth/logout", data);
+  assert.equal((await call("GET", "/auth/me", data)).status, 401);
+});
+
+test("não guarda senha nem token em texto puro", () => {
+  const saved = JSON.stringify([
+    database.prepare("SELECT * FROM users").all(),
+    database.prepare("SELECT * FROM sessions").all(),
+  ]);
+  assert.ok(!saved.includes("senha-de-teste"));
+});
+
+test("recusa dados inválidos", async () => {
+  const token = await register("bia");
+  const cases: [string, string, unknown][] = [
+    ["POST", "/auth/register", { name: "c", email: "c", password: "12345678" }],
+    [
+      "POST",
+      "/auth/register",
+      { name: "c", email: "c@d.com", password: "123" },
+    ],
+    ["PUT", "/my/sheets/musica", { text: "  " }],
+    ["PUT", "/my/sheets/musica", { text: "G".repeat(50_001) }],
+    ["PUT", "/my/sheets/..%2Fx", { text }],
+    ["PUT", "/my/sheets/musica", undefined],
+  ];
+  for (const [method, path, body] of cases) {
+    const { status, data } = await call(method, path, { token, body });
+    assert.equal(status, 400, `${method} ${path}`);
+    assert.ok(data.message);
+  }
+  const large = { token, body: { text: "G".repeat(300_000) } };
+  assert.equal((await call("PUT", "/my/sheets/musica", large)).status, 413);
+});
+
+test("cada pessoa só vê e muda as próprias cifras", async () => {
+  const [caio, davi] = [await register("caio"), await register("davi")];
+  await call("PUT", "/my/sheets/canção", { token: caio, body: { text } });
+
+  assert.equal((await call("GET", "/my/sheets")).status, 401);
+  assert.deepEqual((await call("GET", "/my/sheets", { token: davi })).data, []);
+  await call("DELETE", "/my/sheets/canção", { token: davi });
+  const { data } = await call("GET", "/my/sheets", { token: caio });
+  assert.equal(data.length, 1);
+  assert.equal(data[0].text, text);
+  assert.equal(data[0].status, "private");
+  assert.equal((await call("GET", "/sheets/canção")).status, 404);
+});
+
+test("só publica depois da declaração e da revisão", async () => {
+  const [author, admin] = [await register("eva"), await register("adm")];
+  const path = "/my/sheets/hino";
+  await call("PUT", path, { token: author, body: { text } });
+
+  assert.equal(
+    (await call("POST", `${path}/publish`, { token: author, body: {} })).status,
+    400,
+  );
+  const rights = { rights: "own", note: "Eu compus esta música." };
+  await call("POST", `${path}/publish`, { token: author, body: rights });
+  assert.equal((await call("GET", "/sheets/hino")).status, 404);
+
+  assert.equal((await call("GET", "/review", { token: author })).status, 403);
+  database.exec("UPDATE users SET role = 'admin' WHERE name = 'adm'");
+  const [pending] = (await call("GET", "/review", { token: admin })).data;
+  const review = (body: unknown) =>
+    call("POST", `/review/${pending.id}`, { token: admin, body });
+  assert.equal((await review({ approve: true, text: "outro" })).status, 409);
+  assert.equal((await review({ approve: true, text })).status, 204);
+  assert.equal((await call("GET", "/sheets/hino")).data.sender, "eva");
+  assert.deepEqual((await call("GET", "/sheets")).data, ["hino"]);
+
+  // Mudar o texto tira do ar até a próxima revisão.
+  const changed = { token: author, body: { text: `${text} nova` } };
+  assert.equal((await call("PUT", path, changed)).data.status, "pending");
+  assert.equal((await call("GET", "/sheets/hino")).status, 404);
+});
+
+test("aprovar outra cifra da mesma música substitui a anterior", async () => {
+  const [one, two] = [await register("fabio"), await register("gil")];
+  const { token: admin } = (
+    await call("POST", "/auth/login", {
+      body: { email: "adm@exemplo.com", password: "senha-de-teste" },
+    })
+  ).data;
+  for (const [token, own] of [
+    [one, "G\num"],
+    [two, "D\ndois"],
+  ]) {
+    await call("PUT", "/my/sheets/salmo", { token, body: { text: own } });
+    await call("POST", "/my/sheets/salmo/publish", {
+      token,
+      body: { rights: "public-domain", note: "Hino de 1800." },
+    });
+    const list = (await call("GET", "/review", { token: admin })).data;
+    const item = list.find((sheet: { slug: string }) => sheet.slug === "salmo");
+    assert.equal(item.replacesOther, own === "D\ndois");
+    const body = { approve: true, text: own };
+    await call("POST", `/review/${item.id}`, { token: admin, body });
+  }
+  assert.equal((await call("GET", "/sheets/salmo")).data.text, "D\ndois");
+});
+
+test("excluir a conta apaga cifras e sessões", async () => {
+  const token = await register("hugo");
+  await call("PUT", "/my/sheets/musica", { token, body: { text } });
+  const wrong = { token, body: { password: "errada" } };
+  assert.equal((await call("DELETE", "/auth/me", wrong)).status, 403);
+  const right = { token, body: { password: "senha-de-teste" } };
+  assert.equal((await call("DELETE", "/auth/me", right)).status, 204);
+  assert.equal((await call("GET", "/auth/me", { token })).status, 401);
+  const count = database
+    .prepare("SELECT count(*) AS total FROM sheets WHERE slug = 'musica'")
+    .get();
+  assert.equal(count?.total, 0);
+});
+
+test("libera só os endereços do site e limita tentativas", async () => {
+  const allowed = await fetch(`${base}/health`, {
+    headers: { Origin: ORIGIN },
+  });
+  assert.equal(allowed.headers.get("access-control-allow-origin"), ORIGIN);
+  const other = await fetch(`${base}/health`, {
+    headers: { Origin: "https://outro.com" },
+  });
+  assert.equal(other.headers.get("access-control-allow-origin"), null);
+
+  const limited = start(2);
+  await new Promise((resolve) => limited.once("listening", resolve));
+  const { port } = limited.address() as AddressInfo;
+  const statuses: number[] = [];
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const response = await fetch(`http://localhost:${port}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "z@exemplo.com", password: "x" }),
+    });
+    statuses.push(response.status);
+  }
+  limited.close();
+  assert.deepEqual(statuses, [401, 401, 429]);
+});

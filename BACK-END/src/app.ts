@@ -1,0 +1,38 @@
+import cors from "cors";
+import express from "express";
+import type { Database } from "./database.ts";
+import { handleError, notFound } from "./errors.ts";
+import { authRoutes } from "./routes/auth.ts";
+import { reviewRoutes } from "./routes/review.ts";
+import { mySheetRoutes, publicSheetRoutes } from "./routes/sheets.ts";
+
+type Options = {
+  database: Database;
+  allowedOrigins: string[];
+  trustedProxies?: number;
+  attemptLimit?: number;
+};
+
+export const createApp = ({
+  database,
+  allowedOrigins,
+  trustedProxies = 0,
+  attemptLimit = 20,
+}: Options) => {
+  const app = express();
+  app.disable("x-powered-by");
+  app.set("trust proxy", trustedProxies);
+  app.use(cors({ origin: allowedOrigins }));
+  app.use(express.json({ limit: "250kb" }));
+
+  app.get("/health", (_request, response) => {
+    response.json({ ok: true });
+  });
+  app.use("/auth", authRoutes(database, attemptLimit));
+  app.use("/sheets", publicSheetRoutes(database));
+  app.use("/my/sheets", mySheetRoutes(database));
+  app.use("/review", reviewRoutes(database));
+  app.use(notFound);
+  app.use(handleError);
+  return app;
+};

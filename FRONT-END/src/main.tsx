@@ -3,6 +3,11 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import { RouterProvider } from "react-router";
 import { router } from "./router.tsx";
+import { syncSheets } from "./utils/account.ts";
+
+// Traz as cifras da conta e envia o que ficou pendente.
+syncSheets();
+window.addEventListener("online", syncSheets);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

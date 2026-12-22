@@ -7,6 +7,7 @@ import Liturgy from "./pages/Liturgy";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import SavedSheets from "./pages/SavedSheets";
+import Review from "./pages/Review";
 import Search from "./pages/Search";
 import SongPage from "./pages/SongPage";
 
@@ -21,6 +22,7 @@ export const router = createBrowserRouter(
         { path: "/liturgy", element: <Liturgy /> },
         { path: "/songs", element: <LiturgicalSongs /> },
         { path: "/saved", element: <SavedSheets /> },
+        { path: "/review", element: <Review /> },
         { path: "/login", element: <Login /> },
         { path: "/search", element: <Search /> },
         { path: "*", element: <NotFound /> },

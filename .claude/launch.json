@@ -4,8 +4,28 @@
     {
       "name": "santa-cifra",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "FRONT-END", "run", "dev", "--", "--port", "5174", "--strictPort"],
+      "runtimeArgs": [
+        "--prefix",
+        "FRONT-END",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5174",
+        "--strictPort"
+      ],
       "port": 5174
+    },
+    {
+      "name": "santa-cifra-api",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "BACK-END",
+        "run",
+        "dev"
+      ],
+      "port": 3333
     }
   ]
 }
