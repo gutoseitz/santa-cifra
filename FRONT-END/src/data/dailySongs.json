@@ -1,0 +1,4776 @@
+{
+  "songs": {
+    "a-abstinencia-quaresmal": ["A abstinência quaresmal", ""],
+    "a-alegria-esta-coracao": ["A alegria está no coração", ""],
+    "a-anunciacao-marcelo-oliveira": ["A anunciação", "Marcelo Oliveira"],
+    "a-edificar-a-igreja": ["A edificar a igreja", ""],
+    "a-festa-dos-dons": ["A festa dos dons", ""],
+    "a-hostia-sobre-o-altar": ["A hóstia sobre o altar", ""],
+    "a-liberdade-havera": ["A liberdade haverá", ""],
+    "a-mesa-santa-que-preparamos": ["A mesa santa que preparamos", ""],
+    "a-virgem-concebera": ["A virgem conceberá", "Pe. José Weber"],
+    "abencoa": ["Abençoa", "Gen Rosso"],
+    "abre-tua-porta": ["Abre tua porta", ""],
+    "aceita-senhor-com-prazer": ["Aceita Senhor com prazer", ""],
+    "aclamacao-o-cristo-tomou-sobre-arq-goiania": [
+      "Aleluia - O Cristo tomou sobre si nossas dores",
+      "Arq. Goiania - José Raimundo"
+    ],
+    "acolhe-o-deus-o-nosso-canto": ["Acolhe ó Deus o nosso canto", ""],
+    "agora-o-tempo-se-cumpriu": ["Agora o tempo se cumpriu", ""],
+    "aleluia-a-palavra-do-senhor-e-viva-salmos-e-aclamacoes-2": [
+      "Aleluia - A palavra do Senhor é viva e eficaz",
+      "Salmos e Aclamações - Pe. José Raimundo"
+    ],
+    "aleluia-abriram-se-os-ceus-salmos-e-aclamacoes": [
+      "Aleluia - Abriram se os céus e fez se ouvir a voz do Pai",
+      "Salmos e Aclamações"
+    ],
+    "aleluia-acolhei-a-palavra-de-deus-salmos-e-aclamacoes-2": [
+      "Aleluia - Acolhei a palavra de Deus",
+      "Salmos e Aclamações - DR"
+    ],
+    "aleluia-aleluia": ["Tu és Pedro, Aleluia!", ""],
+    "aleluia-ao-deus-santo": ["Aleluia ao Deus santo", ""],
+    "aleluia-convertei-vos-e-crede-no-evangelho-salmos-e-aclamacoes": [
+      "Aleluia - Convertei-vos e crede no Evangelho",
+      "Salmos e Aclamações"
+    ],
+    "aleluia-despontou-o-santo-dia": ["Aleluia - Despontou o santo dia", ""],
+    "aleluia-deus-o-mundo-tanto-amou-salmos-e-aclamacoes-2": [
+      "Aleluia - Deus o mundo tanto amou",
+      "Salmos e Aclamações -Pe. José Raimundo/D.R."
+    ],
+    "aleluia-em-cristo-deus-mpm": [
+      "Aleluia - Em Cristo Deus reconciliou consigo",
+      ""
+    ],
+    "aleluia-encontramos-o-messias-cantos-liturgicos": [
+      "Aleluia - Encontramos o Messias",
+      "Cantos Litúrgicos"
+    ],
+    "aleluia-eu-vos-designei-salmos-e-aclamacoes": [
+      "Aleluia - Eu vos designei para que vades e deis frutos",
+      "Salmos e Aclamações"
+    ],
+    "aleluia-eu-vos-trago-versao-1": ["Aleluia - Eu vos trago", ""],
+    "aleluia-eu-vos-trago-versao-2": ["Aleluia - Eu vos trago", ""],
+    "aleluia-felizes-os-que-observam-cantos-liturgicos": [
+      "Aleluia - Felizes os que observam a palavra do Senhor",
+      "Cantos litúrgicos"
+    ],
+    "aleluia-gracas-te-dou-o-pai-salmos-e-aclamacoes": [
+      "Aleluia - Graças te dou ó Pai Senhor do céu e da terra",
+      ""
+    ],
+    "aleluia-inclinai-meu-coracao-salmos-e-aclamacoes": [
+      "Aleluia - Inclinai meu coração às vossas advertências",
+      "Salmos e Aclamações - D.R."
+    ],
+    "aleluia-jesus-cristo-salvador-arq-goiania": [
+      "Aleluia - Jesus Cristo salvador",
+      "Arq. Goiania - Frei Fabreti"
+    ],
+    "aleluia-jesus-pregava-a-boa-nova-salmos-e-aclamacoes": [
+      "Aleluia - Jesus pregava a boa-nova",
+      "Salmos e Aclamações - D.R."
+    ],
+    "aleluia-louvai-o-senhor-salmos-e-aclamacoes": [
+      "Aleluia - Louvai o Senhor Jesus, todos os povos",
+      "Salmos e Aclamações - D.R."
+    ],
+    "aleluia-minhas-ovelhas-escutam-mpm": [
+      "Aleluia - Minhas ovelhas escutam minha voz",
+      ""
+    ],
+    "aleluia-minhas-ovelhas-escutam-salmos-e-aclamacoes": [
+      "Aleluia - Minhas ovelhas escutam minha voz",
+      "Salmos e Aclamações - Frei Fabretti"
+    ],
+    "aleluia-o-emanuel-sois-nosso-rei-salmos-e-aclamacoes": [
+      "Aleluia - Ó Emanuel, sois nosso rei e orientador",
+      "Salmos e Aclamações"
+    ],
+    "aleluia-o-espirito-do-senhor-salmos-e-aclamacoes": [
+      "Aleluia - O Espírito do Senhor repousa sobre mim",
+      "Salmos e Aclamações - D.R."
+    ],
+    "aleluia-o-espirito-do-senhor-salmos-e-aclamacoes-2": [
+      "Aleluia - O Espírito do Senhor repousa sobre mim",
+      "Salmos e Aclamações - Valdeci Farias"
+    ],
+    "aleluia-o-guia-de-israel-salmos-e-aclamacoes": [
+      "Aleluia - Ó guia de Israel que no monte do Sinai",
+      "Salmos e Aclamações"
+    ],
+    "aleluia-o-povo-que-jazia-arq-goiania": [
+      "Aleluia - O povo que jazia",
+      "Arq. Goiania - Siro Pontes"
+    ],
+    "aleluia-o-povo-sentado-nas-trevas-salmos-e-aclamacoes": [
+      "Aleluia - O povo sentado nas trevas",
+      "Salmos e Aclamações"
+    ],
+    "aleluia-o-reino-do-ceu-esta-perto-arq-goiania": [
+      "Aleluia - O reino do céu está perto",
+      "Arq. Goiania - Siro Pontes"
+    ],
+    "aleluia-o-sabedoria-do-altissimo-salmos-e-aclamacoes": [
+      "Aleluia - Ó sabedoria do Altíssimo",
+      "Salmos e Aclamações"
+    ],
+    "aleluia-o-sol-da-manha-salmos-e-aclamacoes": [
+      "Aleluia - Ó sol da manhã, ó sol da justiça",
+      "Salmos e Aclamações"
+    ],
+    "aleluia-que-o-pai-salmos-e-aclamacoes": [
+      "Aleluia - Que o Pai do Senhor Jesus Cristo",
+      "Salmos e Aclamações"
+    ],
+    "aleluia-quem-diria-frei-fabreti": ["Aleluia! Quem diria!", ""],
+    "aleluia-semente-e-de-deus-paulo-henrique": [
+      "Aleluia - Semente é de Deus a palavra",
+      "Paulo Henrique"
+    ],
+    "aleluia-sois-a-luz-que-brilhara-para-os-gentios": [
+      "Aleluia - Sois a luz que brilhará para os gentios",
+      "Frei Fabreti"
+    ],
+    "aleluia-tu-es-pedro-coral-palestrina": [
+      "Aleluia - Tu és Pedro e sobre esta pedra",
+      "Coral Palestrina"
+    ],
+    "aleluia-um-dia-sagrado-brilhou-salmos-e-aclamacoes": [
+      "Aleluia - Um dia sagrado brilhou para nós",
+      "Salmos e Aclamações"
+    ],
+    "aleluia-um-grande-profeta-salmos-e-aclamacoes-2": [
+      "Aleluia - Um grande profeta surgiu entre nós",
+      "Salmos e Aclamações - Frei Fabretti"
+    ],
+    "aleluia-vem-mostrar-nos": ["Aleluia vem mostrar-nos", ""],
+    "aleluia-vimos-sua-estrela-missa-cantada": [
+      "Aleluia - Vimos sua estrela no oriente",
+      ""
+    ],
+    "aleluia-vossa-palavra-e-uma-luz-salmos-e-aclamacoes": [
+      "Aleluia - Vossa palavra é uma luz",
+      "Salmos e Aclamações - Frei Fabretti"
+    ],
+    "aonde-iremos-nos": ["Aonde iremos nós", ""],
+    "ate-o-passaro-frei-wanderson": [
+      "Até o pássaro encontra um abrigo",
+      "Frei Wanderson"
+    ],
+    "ate-os-confins-da-terr-marcelo-oliveira": [
+      "Até os confins da terra",
+      "Marcelo Oliveira"
+    ],
+    "augusta-rainha": ["Augusta rainha", "Aline Brasil"],
+    "aviagem": ["A viagem", ""],
+    "bem-aventurados": ["Bem aventurados os que têm um coração de pobre", ""],
+    "bendigamos-ao-senhor-marcelo-oliveira": ["Bendigamos ao Senhor", ""],
+    "bendito-és-tu-o-deus-criador": ["Bendito és tu, ó Deus criador", ""],
+    "bendito-seja-deus": ["Bendito seja Deus", ""],
+    "bendito-seja-deus-pai": ["Bendito seja Deus Pai", ""],
+    "bendito-sejais-coral-palestrina": ["Bendito sejais", "Coral Palestrina"],
+    "bendito-sejais-senhor": ["Bendito sejais, Senhor!", ""],
+    "bendito-sejais-senhor-comunidade-recado": [
+      "Bendito sejais Senhor",
+      "Com. Recado"
+    ],
+    "brilhe-a-vossa-luz": ["Brilhe a vossa luz", ""],
+    "caminharei-na-presenca-do-senhor-ewerton-aires": [
+      "Caminharei na presença do Senhor",
+      ""
+    ],
+    "cantai-ao-senhor-cantando-antifonas": [
+      "Cantai ao Senhor um canto novo",
+      "Ruzye"
+    ],
+    "cantai-ao-senhor-marcelo-oliveira": [
+      "Cantai ao Senhor",
+      "Marcelo Oliveira"
+    ],
+    "cantai-ao-senhor-salmo-96-eugenio-jorge": [
+      "Cantai ao Senhor um cântico novo",
+      "Eugenio Jorge"
+    ],
+    "cantai-ao-senhor-um-canto-novo": ["Cantai ao Senhor um canto novo", ""],
+    "cantico-de-maria": ["Cântico de Maria", "Reginaldo Veloso"],
+    "cantico-de-simeao": ["Cântico de Simeão", ""],
+    "canto-da-conversao": ["Canto da conversão", ""],
+    "ceia-das-vozes": ["Ceia das vozes", ""],
+    "celebrar": ["Celebrar", ""],
+    "ceus-deixai-cair-oficina-da-musica-liturgica": [
+      "Céus, deixai cair o orvalho",
+      "Frei Wanderson"
+    ],
+    "chegou-a-hora-de-sonhar-de-novo": ["Chegou a hora de sonhar de novo", ""],
+    "chegou-o-natal": ["Chegou o Natal", ""],
+    "codeiro-de-deus-daniel-de-angeles": [
+      "Cordeiro de Deus",
+      "Daniel de Angeles"
+    ],
+    "com-alegria-e-gratidao-ricardo-sabino": [
+      "Com alegria e gratidão",
+      "Ricardo Sabino"
+    ],
+    "com-os-cuidados-de-mae": ["Com os cuidados de mãe", ""],
+    "com-pedro-e-com-paulo": ["Com Pedro e com Paulo", ""],
+    "companheira-maria": ["Maria mãe companheira", ""],
+    "confessemos": ["Confessemos", "Fr. Luiz Turra"],
+    "confessemos-os-nossos-pecados-jake-trevisan": [
+      "Confessemos os nossos pecados",
+      "Jake Trevisan e Walmir Alencar"
+    ],
+    "confesso-a-deus": ["Confesso a Deus", "Pe. Lindomar Lopes"],
+    "confesso-a-deus-capella-oficial": ["Confesso a Deus", "Capella Oficial"],
+    "confesso-a-deus-cd-na-santa-eucaristia": [
+      "Confesso a Deus",
+      "Canção Nova"
+    ],
+    "confesso-a-deus-louvores-ao-santissimo": [
+      "Confesso a Deus",
+      "Louvores ao Santíssmo"
+    ],
+    "confesso-a-deus-marcelo-oliveira": ["Confesso a Deus", "Marcelo Oliveira"],
+    "confesso-a-deus-marcelo-oliveira-2": [
+      "Confesso a Deus todo poderoso",
+      "Marcelo Oliveira"
+    ],
+    "confesso-a-deus-marcus-vinicius-lima": ["Confesso a Deus", "Marcus Lima"],
+    "confesso-a-deus-ricardo-sabino": ["Confesso a Deus", "Ricardo Sabino"],
+    "confesso-a-deus-todo": ["Confesso a Deus", "Daiana Máximo"],
+    "confesso-a-deus-todo-flavio-luiz": ["Confesso a Deus", "Flávio Luiz"],
+    "confesso-deus": ["Confesso à Deus", "Raquel Carpejani"],
+    "contemplai-a-vossa-face-cantando-a-liturgia": [
+      "Contemplai a vossa face e alegrai-vos",
+      "Cantando a Liturgia"
+    ],
+    "conversao-capella-oficial": ["Conversão", "Capella Oficial"],
+    "convertei-vos-e-crede-no-evangelho": [
+      "Convertei-vos e crede no Evangelho",
+      "José Weber"
+    ],
+    "coracao-contrito": ["Coração contrito", "Flavinho"],
+    "cordeiro-amor-e-adoracao": ["Cordeiro", "Ministério Amor e Adoração"],
+    "cordeiro-com-shalom": ["Cordeiro de Deus", "Com. Shalom"],
+    "cordeiro-de-deus-douglas-freire": ["Cordeiro", "Douglas Freire"],
+    "cordeiro-de-deus-gilson-celerino": ["Cordeiro de Deus", "Gilson Celerino"],
+    "cordeiro-de-deus-leandro-dim": ["Cordeiro de Deus", "Leandro Dim"],
+    "cordeiro-de-deus-ricardo-sabino": ["Cordeiro de Deus", "Ricardo Sabino"],
+    "cordeiro-irma-miria": ["Cordeiro", "Coro Paulus"],
+    "cordeiro-ministerio-amor-e-adoracao": [
+      "Cordeiro",
+      "Ministério Amor e Adoração"
+    ],
+    "criai-em-nos-um-coracao-que-seja-puro": [
+      "Criai em nós um coração que seja puro",
+      ""
+    ],
+    "cristaos-vinde": ["Cristãos vinde todos", ""],
+    "cristo-luz": ["Cristo luz", "Coral Palestrina"],
+    "da-cepa-brotou-rama": ["Da cepa brotou a rama", ""],
+    "daqui-do-meu-lugar": ["Daqui do meu lugar", ""],
+    "das-alturas-orvalhem-os-ceus": [
+      "Das alturas orvalhem os céus",
+      "Coral Palestrina"
+    ],
+    "de-paz-sao-meus-pensamentos-cantos-liturgicos": [
+      "De paz são meus pensamentos",
+      ""
+    ],
+    "deixa-a-luz-do-ceu-entrar": ["Deixa a luz do céu entrar", ""],
+    "demos-gracas-ao-senhor-cantando-antifonas": [
+      "Demos graças ao Senhor",
+      "Ruzye"
+    ],
+    "demos-gracas-ao-senhor-paulo-neto": [
+      "Demos graças ao Senhor",
+      "Paulo Neto"
+    ],
+    "desde-o-nascer-ao-por-do-sol": [
+      "Desde o nascer ao por do sol",
+      "Jonas e Ricardo Sá"
+    ],
+    "deus-altissimo-marcelo-oliveira": ["Deus Altíssimo", "Marcelo Oliveira"],
+    "deus-e-bom-e-fiel": ["Deus é bom e fiel", ""],
+    "deus-enviou-ao-mundo-cantando-antifonas": [
+      "Deus enviou ao mundo",
+      "Ruzye"
+    ],
+    "deus-fiel-guarda-sempre-sua-alianca-ewerton-aires": [
+      "Deus fiel guarda sempre sua aliança",
+      ""
+    ],
+    "deus-nos-espera-em-belem": ["Deus nos espera em Belém", ""],
+    "e-agora-o-tempo-favoravel": ["É agora o tempo favorável", ""],
+    "e-comunhao-e-comunhao-coral-palestrina": [
+      "É comunhão, é comunhão",
+      "Coral Palestrina"
+    ],
+    "e-dom-de-amor": ["É dom de amor", "Ir. Miria"],
+    "e-natal-de-jesus": ["É Natal de Jesus", ""],
+    "eis-a-serva-cantando-antifonas": ["Eis a serva do Senhor", "Ruzye"],
+    "eis-aqui-senhor": ["Eis-me aqui Senhor", ""],
+    "eis-o-tempo-de-conversao": ["Eis o tempo de conversão", ""],
+    "eis-os-dons-marcelo-oliveira": ["Eis os dons", ""],
+    "eis-os-santos-oficina-da-musica-liturgica": [
+      "Eis os santos",
+      "Fr. Wanderson"
+    ],
+    "eis-que-estou-a-porta-cantando-antifonas": [
+      "Eis que estou a porta",
+      "Ruzye"
+    ],
+    "eis-que-sou-o-pao-da-vida-agnus-dei": [
+      "Eis que sou o pão da vida",
+      "Canções Agnus Dei"
+    ],
+    "eis-que-veio-o-senhor-dos-senhores": [
+      "Eis que veio o Senhor dos senhores",
+      "Frei Joel Postma"
+    ],
+    "eis-um-novo-ensinamento": ["Eis um novo ensinamento", "Pe. José Webe"],
+    "em-resgate-de-muitos-marcelo-oliveira": [
+      "Em resgate de muitos",
+      "Marcelo Oliveira"
+    ],
+    "entoai-novo-canto": ["Entoai novo canto", ""],
+    "entrai-inclinai-vos-e-prostrai-vos-cantando-a-liturgia": [
+      "Entrai, inclinai-vos e prostrai-vos",
+      "João Júnior"
+    ],
+    "ergamos-os-nossos-olhos-cantando-antifonas": [
+      "Ergamos os nossos olhos",
+      "Ruzye"
+    ],
+    "es-a-nossa-vida": ["És a nossa vida", ""],
+    "es-o-santo-de-deus-marcus-lima": ["És o santo de Deus", ""],
+    "es-razao-jornada": ["Tu és a razão da jornada", ""],
+    "escuta-senhor": ["Escuta Senhor", ""],
+    "espera-o-povo-um-menino-grupo-opa": ["Espera o povo um menino", ""],
+    "espirito-criador": ["Espírito criador", ""],
+    "esplendor-majestade-e-beleza-oferenda-de-amor": [
+      "Esplendor, majestade e beleza",
+      "Com. Católica Oferenda de Amor"
+    ],
+    "estar-em-tuas-maos": ["Estar em tuas mãos", ""],
+    "este-e-meu-filho-muito-amado-cf": [
+      "Este é meu filho muito amado",
+      "Ir. Miria T. Kolling"
+    ],
+    "este-e-o-meu-filho-cantando-antifonas": [
+      "Este é o meu filho muito amado",
+      "Ruzye"
+    ],
+    "este-e-o-meu-filho-pe-silvio-milanez": [
+      "Este é o meu filho",
+      "Pe. Sílvio Milanez"
+    ],
+    "este-sacrificio-de-louvor": ["Este sacrifício de louvor", ""],
+    "eu-e-minha-casa-serviremos-ao-senhor": [
+      "Eu e minha casa serviremos ao Senhor",
+      ""
+    ],
+    "eu-sei-quem-tu-es": [
+      "Eu sei quem tu és, Jesus Nazareno",
+      "Joaquim Fonseca"
+    ],
+    "eu-te-exaltarei-meu-deus": ["Eu te exaltarei meu Deus", "Frei Fabretti"],
+    "eu-vim-para-que-tenham-cantando-antifonas": [
+      "Eu vim para que tenham a vida",
+      "Ruzye"
+    ],
+    "faz-chover": ["Faz chover", ""],
+    "feliz-natal-ti-paz-celestial": [
+      "Feliz Natal sobre ti a paz celestial",
+      ""
+    ],
+    "fonte-viver": ["Fonte do viver", ""],
+    "fortes-na-fe": ["Fortes na fé", ""],
+    "gente-passa-o-ano-inteiro-assim": [
+      "A gente passa o ano inteiro assim",
+      ""
+    ],
+    "gloria-2": ["Glória a Deus nos altos céus", "Coro Paulus"],
+    "gloria-a-cristo-felizes-os-que-observam-paulo-neto": [
+      "Glória a Cristo, palavra eterna do Pai",
+      "Paulo Neto"
+    ],
+    "gloria-a-cristo-salmos-e-aclamacoes": [
+      "Glória a Cristo, palavra eterna do Pai",
+      "Salmos e Aclamações"
+    ],
+    "gloria-a-deus-2": ["Glória a Deus", "Toca de Assis"],
+    "gloria-a-deus-3": ["Glória a Deus", "Maria da Conceição e Wendel"],
+    "gloria-a-deus-coral-de-nossa-senhora-das-dores": [
+      "Gloria a Deus nas alturas",
+      "Coral Nossa Senhora das Dores"
+    ],
+    "gloria-a-deus-grupo-mensagem": ["Glória a Deus", ""],
+    "gloria-a-deus-ls": ["Glória a Deus", "Louvores ao Santíssimo"],
+    "gloria-a-deus-nas-alturas": [
+      "Gloria a Deus nas alturas",
+      "Eliana Ribeiro"
+    ],
+    "gloria-a-deus-nas-alturas-2": [
+      "Glória a Deus nas alturas",
+      "Exaltemos ao Senhor"
+    ],
+    "gloria-a-deus-nas-alturas-irma-miria": [
+      "Glória a Deus nas alturas",
+      "Ir. Miria T. Kolling"
+    ],
+    "gloria-a-deus-nas-alturas-marcelo-oliveira": [
+      "Glória a Deus nas alturas",
+      "Marcelo Oliveira"
+    ],
+    "gloria-a-deus-nas-alturas-orar-e-cantar": [
+      "Gloria a Deus nas alturas",
+      "Orar e Cantar"
+    ],
+    "gloria-a-deus-nas-alturas-orar-e-cantar-2": [
+      "Gloria a Deus nas alturas II",
+      "Orar e Cantar"
+    ],
+    "gloria-a-deus-nas-alturas-pe-ney-brasil": [
+      "Gloria a Deus nas alturas",
+      "Pe. Ney Brasil"
+    ],
+    "gloria-a-deus-nas-alturas-shalom": [
+      "Glória a Deus nas alturas",
+      "Comunidade Católica Shalom"
+    ],
+    "gloria-a-deus-nos-altos-ceus-paz-na-terra": [
+      "Glória a Deus nos altos céus",
+      "Pe. Joãozinho"
+    ],
+    "gloria-a-vos-convertei-vos-paulo-neto": [
+      "Glória a vós Senhor Jesus",
+      "Paulo Neto"
+    ],
+    "gloria-a-vos-senhor-nao-quero-a-paulo-neto": [
+      "Glória a vós Senhor Jesus",
+      "Paulo Neto"
+    ],
+    "gloria-amados-por-deus": ["Glória", "Com. Católica Shalom"],
+    "gloria-capella": ["Glória", "Capella"],
+    "gloria-e-louvor-a-vos-paulo-neto": [
+      "Glória e louvor a vós, ó Cristo",
+      "Paulo Neto"
+    ],
+    "gloria-gloria-a-deus": ["Glória glória a Deus", "Léo Mantovani"],
+    "gloria-gloria-gloria-a-deus-nos-ceus": [
+      "Glória glória glória a Deus nos céus",
+      "Ir. Míria T. Kolling"
+    ],
+    "gloria-gloria-ricardo-sabino": ["Glória", "Ricardo Sabino"],
+    "gloria-leandro-evaristo": ["Glória", "Leandro Evaristo"],
+    "gloria-marcelo-oliveira": ["Glória", "Comunidade Recado"],
+    "gloria-marcus-lima": ["Glória", "Marcus Vinícius Lima"],
+    "gloria-oficina-da-musica-liturgica": [
+      "Glória",
+      "Frei Wanderson Luiz Freitas"
+    ],
+    "gloria-padre-lindomar": ["Glória", "Padre Lindomar"],
+    "gloria-vos-o-cristo-ano-b": [
+      "Glória a vós, ó Cristo - Ano b ramos/paixão",
+      "Paulus"
+    ],
+    "gloriai-vos-em-seu-nome-que-e-santo-cantando-antifonas": [
+      "Gloriai-vos em seu nome que é santo",
+      "Ruzye"
+    ],
+    "grande-e-o-senhor": ["Grande é o Senhor", ""],
+    "guiados-pela-estrela": ["Guiados pela estrela", ""],
+    "hao-de-adorar-te-com-recado": ["Hão de adorar-te", "Com. Recado"],
+    "hino-ao-verbo-de-deus-luz-resplandeceu": ["Hino ao Verbo de Deus", ""],
+    "hino-sao-sebastiao-1": ["Hino são Sebastião i", ""],
+    "hino-sao-sebastiao-padre-joaozinho": [
+      "Hino são Sebastião",
+      "Padre Joãozinho"
+    ],
+    "hoje-e-tempo-de-louvar": ["Hoje é tempo de louvar", ""],
+    "igreja-reunida": ["Igreja reunida", ""],
+    "ja-e-tempo-de-amar": ["Já é tempo de amar", ""],
+    "jesus-cristo-deus-o-mundo-paulo-neto": [
+      "Jesus Cristo sois bendito",
+      "Paulo Neto"
+    ],
+    "jesus-cristo-sois-bendito-gilson-pedrosa": [
+      "Jesus Cristo sois bendito",
+      "Gilson Pedrosa"
+    ],
+    "jesus-nos-disse-sois-o-sal-da-terra": [
+      "Jesus nos disse: “sois o sal da terra",
+      ""
+    ],
+    "jesus-passa-e-o-batista-o-aponta": [
+      "Jesus passa e o Batista o aponta",
+      ""
+    ],
+    "jesus-se-dirigiu-para-as-aguas-do-jordao": [
+      "Jesus se dirigiu para as águas do Jordão",
+      "Pe. Ney Brasil"
+    ],
+    "kyrie-banda-capella": ["Kyrie", "Banda Capella"],
+    "kyrie-eleison": ["Kyrie eleison", "Cd Morada da Jornada"],
+    "kyrie-eleison-adario-cangiani": ["Kyrie eleison", "Adario Cangiani"],
+    "kyrie-eleison-danival-santos": ["Kyrie eleison", "Danival Santos"],
+    "kyrie-eleison-senhor-que-sois-a-plenitude": [
+      "Senhor que sois a plenitude",
+      "Adario Cangiani"
+    ],
+    "lembra-senhor-o-teu-amor": ["Lembra Senhor, o teu amor", ""],
+    "lembra-te-que-es-po": ["Lembra-te que és pó", ""],
+    "lembrai-vos-senhor-cantando-antifonas": [
+      "Lembrai-vos, Senhor, de vossa misericórdia",
+      "Ruzye"
+    ],
+    "levanta-te-jerusalem-fr-jose-moacyr-cadernassi": [
+      "Levanta-te Jerusalém",
+      ""
+    ],
+    "licao-de-amor": ["Lição de amor", ""],
+    "longe-distante-de-casa": ["Longe distante de casa", ""],
+    "louvai-padre-cleidimar-moreira": ["Louvai", "Padre Cleidimar Moreira"],
+    "louvor-a-vós-o-cristo-gilson-celerino-ano-b": [
+      "Louvor a vós, ó Cristo",
+      "Gilson Celerino"
+    ],
+    "louvor-e-gloria-oxala-ouvisseis-arq-goiania": [
+      "Louvor e glória a ti Senhor",
+      "Arquidiocese de Goiânia"
+    ],
+    "luz-do-advento": ["Luz do advento", ""],
+    "luz-que-vem-do-alto": ["Luz que vem do alto", ""],
+    "mae-de-misericordia-com-shalom": ["Mãe de misericórdia", "Com. Shalom"],
+    "maria-guardava-no-seu-coracao": ["Maria guardava no seu coração", ""],
+    "mergulhados-no-misterio": ["Mergulhados no teu mistério", ""],
+    "mergulho-na-agua": ["Mergulho na água", ""],
+    "mestre-onde-moras": ["Mestre, onde moras", ""],
+    "meu-coracao-disse-pe-silvio-milanez": [
+      "Meu coração disse",
+      "Oficina da Música Litúrgica"
+    ],
+    "missao-e-repertir-flavio-wozniack": ["Missão é repartir", "Coral Ágape"],
+    "mostrai-serena-a-vossa-face-paulo-neto": [
+      "Mostrai serena a vossa face ao vosso servo",
+      "Paulo Neto"
+    ],
+    "muito-perdoais": ["Muito perdoais", "Com. Shalom"],
+    "muito-suspira-por-ti": ["Muito suspira por ti", "Pe. Geraldo L. Bastos"],
+    "muitos-graos-de-trigo": ["Muitos grãos de trigo", ""],
+    "na-danca-da-vida": ["Na dança da vida", ""],
+    "na-simplicidade": ["Na simplicidade", ""],
+    "nas-terras-oriente": ["Nas terras do oriente", ""],
+    "nasceu-hoje-em-belem": ["Nasceu hoje em Belém", ""],
+    "nasceu-hoje-para-nos-o-salvador": ["Nasceu hoje para nós o salvador", ""],
+    "nasceu-nos-hoje": ["Nasceu-nos hoje", "Coral Palestrina"],
+    "natal-e-vida-que-nasce": ["Natal é vida que nasce", ""],
+    "no-deserto-da-vida-marcus-lima": ["No deserto da vida", "Marcus Lima"],
+    "no-meu-coracao-hoje-e-natal": [
+      "No meu coração já é Natal",
+      "Eliana Ribeiro"
+    ],
+    "no-presepio-pequenino": ["No presépio pequenino", ""],
+    "no-senhor-esta-a-misericordia": ["No Senhor está a misericórdia", ""],
+    "noite-excelsa-comunidade-recado": ["Noite excelsa", ""],
+    "noite-feliz": ["Noite feliz", ""],
+    "noite-linda": ["Noite linda", ""],
+    "nos-te-louvamos-juliana-de-paula": ["Nós te louvamos", ""],
+    "nos-vimos-a-estrela-do-senhor": ["Nós vimos a estrela do Senhor", ""],
+    "nossa-oferta-apresentamos": [
+      "A nossa oferta apresentamos",
+      "Frei Joel Postma"
+    ],
+    "nosso-deus-viu-que-o-tempo-chegou": [
+      "Nosso Deus viu que o tempo chegou",
+      "Coro Paulus"
+    ],
+    "nossos-dons-apresentamos": ["Nossos dons apresentamos", ""],
+    "nova-missao": ["Nova missão", ""],
+    "novo-amanhecer-comunidade-shalom": [
+      "Novo amanhecer",
+      "Com. Católica Shalom"
+    ],
+    "novo-exodo-se-faz": ["Novo êxodo se faz", ""],
+    "o-deus-tu-tens-compaixao-gilson-celerino": [
+      "Ó Deus, tu tens compaixão",
+      ""
+    ],
+    "o-mae-do-redentor-arq-goiania": ["Ó mãe do redentor", "Pe. José Weber"],
+    "o-mae-do-redentor-oficina-da-musica-liturgica": ["Ó mãe do redentor", ""],
+    "o-menino-crescia": ["O menino crescia", ""],
+    "o-nosso-deus-foi-visto-oficina-da-musica-liturgica": [
+      "O nosso Deus foi visto nesta terra",
+      "Frei Wanderson"
+    ],
+    "o-pai-somos-nos-o-povo-eleito": ["Ó Pai, somos nós o povo eleito", ""],
+    "o-que-direi-padre-zezinho": ["O que direi?", "Padre Zezinho"],
+    "o-que-medita-dia-e-noite-na-lei-do-senhor": [
+      "O que medita dia e noite na lei do Senhor",
+      ""
+    ],
+    "o-senhor-e-o-nosso-deus-oferenda-de-amor": [
+      "O Senhor é o nosso Deus",
+      "Jocy Lopes"
+    ],
+    "o-senhor-e-rei": ["O Senhor é rei", ""],
+    "o-senhor-te-cobrira-frei-wanderson": [
+      "O Senhor te cobrirá",
+      "Frei Wanderson"
+    ],
+    "o-senhor-vai-falar-nos-de-paz": ["O Senhor vai falar-nos de paz", ""],
+    "o-tu-que-es-o-senhor": ["Ó tu que és o Senhor", ""],
+    "o-verbo-se-fez-carne-cde": ["O Verbo se fez carne", ""],
+    "o-verbo-se-fez-carne-comunidade-recado": [
+      "O Verbo se fez carne e nós vimos sua glória",
+      ""
+    ],
+    "o-vosso-coracao-de-pedra-paulus": ["O vosso coração de pedra", ""],
+    "oferta-ao-divino-amor": ["Oferta ao divino amor", ""],
+    "oh-oh-gloria-shalom": [
+      "Glória a Deus nas alturas",
+      "Com. Católica Shalom"
+    ],
+    "olhando-a-sagrada-familia": ["Olhando a sagrada família", ""],
+    "oracao-pela-familia": ["Oração pela família", ""],
+    "os-dons-que-trago-aqui": ["Os dons que trago aqui", ""],
+    "os-que-esperam-no-senhor-paulo-neto": [
+      "Os que esperam no Senhor",
+      "Paulo Neto"
+    ],
+    "os-que-vos-esperam-o-senhor-cantando-antifonas": [
+      "Os que vos esperam, ó Senhor",
+      "Ruzye"
+    ],
+    "os-santos-reis-prostrados": ["Os santos reis, prostrados!", ""],
+    "ou-santos-ou-nada": ["Ou santos ou nada", ""],
+    "ouro-incenso-e-mirra": ["Ouro incenso e mirra", ""],
+    "ouve-se-a-terra-um-grito": ["Ouve-se a terra um grito", "Agnus Dei"],
+    "pao-da-vida": ["Pão da vida", ""],
+    "pao-e-vinho": ["Pão e vinho", ""],
+    "pao-e-vinho-apresentamos": ["Pão e vinho apresentamos", "Pe. José Weber"],
+    "parabens-pra-jesus": ["Parabéns pra Jesus", ""],
+    "paz-na-terra": ["Paz na terra", "Com. Católica Shalom"],
+    "pecamos-contra-vos-marcus-vinicius-lima": ["Pecamos contra vós", ""],
+    "pela-compaixao-tocados": ["Pela compaixão tocados", ""],
+    "perfeita-promessa": ["Perfeita promessa", ""],
+    "por-uma-grande-banda-mirabilis": [
+      "Por uma grande missão",
+      "Banda Mirabilis"
+    ],
+    "por-vosso-nome-oficina-da-musica-liturgica": ["Por vosso nome", ""],
+    "pra-sempre-se-bendito": ["Pra sempre sê bendito", ""],
+    "preparais-a-minha-frente-cantando-antifonas": [
+      "Preparais à minha frente uma mesa",
+      "Ruzye"
+    ],
+    "primeira-crista-cantores-de-deus": ["Primeira cristã", ""],
+    "quando-meu-servo-chamar-cantando-antifonas": [
+      "Quando meu servo chamar",
+      "Ruzye"
+    ],
+    "quando-meu-servo-chamar-frei-wanderson": [
+      "Quando meu servo chamar",
+      "Frei Wanderson"
+    ],
+    "quando-o-dia-da-paz-renascer": ["Quando o dia da paz renascer", ""],
+    "quando-orardes-marcus-lima": ["Quando orardes", "Marcus Lima"],
+    "quando-vira-senhor-louvores-ao-santissimo": [
+      "Quando virá Senhor",
+      "Louvores ao Santíssimo"
+    ],
+    "que-santidade-de-vida": ["Que santidade de vida", "Padre Silvio Mori"],
+    "que-toda-a-terra-se-prostre-gilson-celerino": [
+      "Que toda a terra se prostre",
+      "Gílson Celerino"
+    ],
+    "que-toda-a-terra-se-prostre-marcela-buback": [
+      "Que toda a terra se prostre",
+      "Marcela Buback"
+    ],
+    "que-toda-a-terra-se-prostre-oferenda-de-amor": [
+      "Que toda a terra se prostre",
+      "Oferenda de Amor"
+    ],
+    "quem-nos-separara": ["Quem nos separará", ""],
+    "queremos-oferecer": ["Queremos oferecer", ""],
+    "quero-dar-deste-meu-pao": ["Quero dar deste meu pão", ""],
+    "recebe-deus-amigo": ["Recebe, Deus amigo", ""],
+    "recebe-senhor-nossa-vida": ["Recebe Senhor nossa vida", ""],
+    "recebe-senhor-nossos-dons-leandro-dim": ["Recebe Senhor nossos dons", ""],
+    "reunidos-aqui": ["Reunidos aqui", ""],
+    "sabemos-deus-nos-ama-marcelo-koychi": [
+      "Sabemos Deus nos ama",
+      "Marcelo Koychi"
+    ],
+    "sagrada-familia": ["Sagrada familia", ""],
+    "sal-da-terra-e-luz-do-mundo-marcelo-koychi": [
+      "Sal da terra e luz do mundo",
+      "Marcelo Koychi"
+    ],
+    "salmo-1-e-feliz-quem-a-deus-se-confia-entoai-louvores": [
+      "Salmo 1 - É feliz quem a Deus se confia!",
+      "Entoai Louvores"
+    ],
+    "salmo-1-e-feliz-quem-a-deus-se-confia-paulo-neto-2": [
+      "Salmo 1 - É feliz quem a Deus se confia!",
+      ""
+    ],
+    "salmo-1-sm-2-meu-coracao-exultou-salmos-aclamacoes": [
+      "Salmo 1Sm 2 - meu coração exultou no meu Senhor salvador",
+      "Salmos e Aclamações - Ir. Miria T. Kolling"
+    ],
+    "salmo-102-103-o-amor-do-senhor-por-quem-o-respeita-arq-goiania": [
+      "Salmo 102 (103) - O amor do Senhor por quem o respeita,é de sempre e para sempre",
+      ""
+    ],
+    "salmo-102-103-o-senhor-e-indulgente-e-favoravel-marcela-buback": [
+      "Salmo 102 (103) - O Senhor é indulgente e favorável",
+      "Marcela Buback"
+    ],
+    "salmo-103-104-alegre-se-o-senhor-salmos-para-rezar": [
+      "Salmo 103 (104) - Alegre-se o Senhor em suas obras!",
+      "Salmos para rezar"
+    ],
+    "salmo-104-105-lembrai-sempre-as-maravilhas-arq-goiania": [
+      "Salmo 104 (105) - Lembrai sempre as maravilhas do Senhor!",
+      "André Zamur"
+    ],
+    "salmo-104-105-o-senhor-se-lembra-salmo-do-dia": [
+      "Salmo 104 (105) - O Senhor se lembra sempre da aliança",
+      "Salmo do Dia"
+    ],
+    "salmo-109-110-tu-es-sacerdote-eternamente-arq-goiania": [
+      "Salmo 109 (110) - Tu és sacerdote eternamente segundo a ordem do rei Melquisedec!",
+      "Arq. Goiânia - Ir. Miria t. Kolling"
+    ],
+    "salmo-109-110-tu-es-sacerdote-eternamente-mpm": [
+      "Salmo 109 (110) - Tu és sacerdote eternamente segundo a ordem do rei Melquisedec!",
+      ""
+    ],
+    "salmo-109-110-tu-es-sacerdote-eternamente-salmos-para-rezar": [
+      "Salmo 109 (110) - Tu és sacerdote eternamente segundo a ordem do rei Melquisedec!",
+      "Salmos para rezar"
+    ],
+    "salmo-110-111-o-senhor-se-lembra-sempre-salmos-para-rezar": [
+      "Salmo 110 (111) - O Senhor se lembra sempre da aliança",
+      "Salmos para rezar"
+    ],
+    "salmo-115-116b-andarei-na-presenca-paulo-neto": [
+      "Salmo 115 (116b) - Andarei na presença de Deus, junto a ele na terra dos vivos",
+      "Paulo Neto"
+    ],
+    "salmo-116-117-ide-por-todo-o-mundo-o-canto-do-salmo": [
+      "Salmo 116 (117) - Ide, por todo o mundo, a todos pregai o Evangelho",
+      "O Canto do Salmo"
+    ],
+    "salmo-118-119-feliz-e-quem-na-lei-do-senhor-salmos-e-aclamacoes": [
+      "Salmo 118 (119) - Feliz é quem na lei do Senhor Deus vai progredindo!",
+      "Salmos e Aclamações"
+    ],
+    "salmo-123-124-nossa-alma-como-um-passaro-pocket-terco": [
+      "Salmo 123 (124) - Nossa alma como um pássaro escapou do laço que lhe armara o caçador",
+      "Pocket Terço - Marcela Buback"
+    ],
+    "salmo-127-128-felizes-os-que-temem-o-senhor-esther-bimbato": [
+      "Salmo 127 (128) - Felizes os que temem o Senhor e trilham seus caminhos!",
+      "Esther Bimbato"
+    ],
+    "salmo-129-130-se-levardes-em-conta-pocket-terco": [
+      "Salmo 129 (130) - Se levardes em conta nossas faltas, quem haverá de subsistir?",
+      "Pocket Terço - Marcela Buback"
+    ],
+    "salmo-137-138-naquele-dia-em-que-gritei-marcela-buback": [
+      "Salmo 137 (138) - Naquele dia em que gritei, vós me escutastes, ó Senhor!",
+      ""
+    ],
+    "salmo-146-147-louvai-a-deus-porque-ele-e-bom-paulo-neto": [
+      "Salmo 146 (147) - Louvai a Deus, porque ele é bom e conforta os corações",
+      "Paulo Neto"
+    ],
+    "salmo-147-147b-glorifica-o-senhor-jerusalem-paulo-neto-2": [
+      "Salmo 147 (147b) - Glorifica o Senhor, Jerusalém! - Versão 1",
+      "Paulo Neto"
+    ],
+    "salmo-149-o-senhor-ama-seu-povo-pocket-terco": [
+      "Salmo 149 - O Senhor ama seu povo de verdade",
+      "Pocket Terço - Marcela Buback"
+    ],
+    "salmo-18-19-o-senhor-vossas-palavras-marcela-buback": [
+      "Salmo 18 (19) - Ó Senhor, vossas palavras são Espírito e vida!",
+      "Marcela Buback"
+    ],
+    "salmo-18-19b-vossas-palavras-arq-goiania": [
+      "Salmo 18 (19b) - Vossas palavras são Espírito, são vida, tendes palavras, ó Senhor, de vida eterna",
+      "André Zamur"
+    ],
+    "salmo-18-senhor-tens-palavras-de-vida-paulo-thayssa": [
+      "Salmo 18b (19) - Senhor, tens palavras de vida eterna",
+      "Paulo Kemp e Thayssa"
+    ],
+    "salmo-2-eu-te-darei-por-tua-heranca-salmos-e-aclamacoes": [
+      "Salmo 2 - Eu te darei por tua herança os povos todos",
+      "Salmos e Aclamações"
+    ],
+    "salmo-22-23-o-senhor-e-o-pastor-que-me-conduz-arq-goiania": [
+      "Salmo 22 (23) - O Senhor é o pastor que me conduz, não me falta coisa alguma",
+      "Ir. Míria"
+    ],
+    "salmo-22-23-o-senhor-e-o-pastor-que-me-conduz-mpm": [
+      "Salmo 22 (23) - O Senhor é o pastor que me conduz; não me falta coisa alguma",
+      ""
+    ],
+    "salmo-23-24-e-assim-a-geracao-dos-que-buscam-salmos-e-aclamacoes": [
+      "Salmo 23(24) - É assim a geração dos que buscam vossa face, ó Senhor, Deus de Israel",
+      "Salmos e Aclamações"
+    ],
+    "salmo-23-24-o-rei-da-gloria-e-o-senhor-paulo-neto": [
+      "Salmo 23 (24) - O rei da glória é o Senhor onipotente",
+      "Paulo Neto"
+    ],
+    "salmo-24-25-levantai-vossa-cabeca-salmos-e-aclamacoes": [
+      "Salmo 24 (25) - Levantai vossa cabeça e olhai, pois, a vossa redenção se aproxima!",
+      "Salmos e Aclamações"
+    ],
+    "salmo-24-25-mostrai-me-o-senhor-frutos-da-cruz": [
+      "Salmo 24 (25) - Mostrai-me, ó Senhor, vossos caminhos, vossa verdade me oriente e me conduza!",
+      "Frutos da Cruz"
+    ],
+    "salmo-24-25-verdade-e-amor-paulo-neto": [
+      "Salmo 24 (25) - Verdade e amor, são os caminhos do Senhor",
+      "Paulo Neto"
+    ],
+    "salmo-26-o-senhor-e-minha-luz-e-salvacao-arq-goiania": [
+      "Salmo 26 (27) - O Senhor é minha luz e salvação",
+      "Arq. Goiania - Ir. Miria"
+    ],
+    "salmo-28-29-que-o-senhor-abencoe-mpm": [
+      "Salmo 28 (29) - Que o Senhor abençoe, com a paz, o seu povo!",
+      ""
+    ],
+    "salmo-30-31-em-vossas-maos-senhor-arq-goiania": [
+      "Salmo 30 (31) - Em vossas mãos, Senhor, entrego o meu Espírito!",
+      "Arq. Goiania - André Zamur"
+    ],
+    "salmo-30-31-fortalecei-os-coracoes-arq-goiania": [
+      "Salmo 30 (31) - Fortalecei os corações, vós que ao Senhor vos confiais!",
+      "Arq - L.A.J"
+    ],
+    "salmo-30-salvai-me-pela-vossa-compaixao-marcela-buback": [
+      "Salmo 30 (31) - Salvai-me pela vossa compaixão, ó Senhor Deus!",
+      "Marcela Buback"
+    ],
+    "salmo-32-33-o-justos-alegrai-vos-no-senhor-pocket-terco": [
+      "Salmo 32 (33) - Ó justos, alegrai-vos no Senhor! Cantai para o Senhor um canto novo!",
+      "Pocket Terço - Marcela Buback"
+    ],
+    "salmo-33-34-este-infeliz-gritou-a-paulo-neto": [
+      "Salmo 33 (34) - Este infeliz gritou a Deus e foi ouvido",
+      "Paulo Neto"
+    ],
+    "salmo-33-34-o-senhor-liberta-os-justos-arq-goiania": [
+      "Salmo 33 (34) - O Senhor liberta os justos de todas as angústias",
+      "Ir. Míria T. Kolling"
+    ],
+    "salmo-36-37-a-salvacao-de-quem-e-justo-arq-goiania": [
+      "Salmo 36 (37) - A salvação de quem é justo vem de Deus!",
+      "Ir. Miria T. Kolling"
+    ],
+    "salmo-39-40-eis-que-venho-fazer-com-prazer-paulo-neto": [
+      "Salmo 39 (40) - Eis que venho fazer, com prazer, a vossa vontade, Senhor!",
+      "Paulo Neto"
+    ],
+    "salmo-39-40-eu-disse-eis-que-venho-senhor-arq-goiania": [
+      "Salmo 39 (40) - Eu disse: eis que venho, Senhor, com prazer faço a vossa vontade",
+      "Arq. Goiania - André Zamur"
+    ],
+    "salmo-46-47-por-entre-aclamacoes-deus-se-elevou-arq-goiania": [
+      "Salmo 46 (47) - Por entre aclamações Deus se elevou, o Senhor subiu ao toque da trombeta",
+      "Arq. Goiania - Ir. Míria T. Kolling"
+    ],
+    "salmo-47-48-recordamos-o-senhor-arq-goiania": [
+      "Salmo 47 (48) - Recordamos, ó Senhor, vossa bondade em meio ao vosso templo",
+      "Arqui -André Zamur"
+    ],
+    "salmo-49-50-a-todos-que-procedem-arq-goiania": [
+      "Salmo 49 (50) - A todos que procedem retamente eu mostrarei a salvação que vem de Deus",
+      "Marlúcio Rezende"
+    ],
+    "salmo-50-51-misericordia-o-senhor-pois-pecamos-paulo-neto": [
+      "Salmo 50 (51) - Misericórdia, ó Senhor, pois pecamos",
+      "Paulo Neto"
+    ],
+    "salmo-50-51-o-senhor-nao-arq-goiania": [
+      "Salmo 50 (51) - Ó Senhor, não desprezeis um coração arrependido",
+      "Arq. Goiânia"
+    ],
+    "salmo-50-51-o-senhor-nao-desprezeis-pocket-terco": [
+      "Salmo 50 (51) - Ó Senhor, não desprezeis um coração arrependido!",
+      "Pocket Terço - Marcela Buback"
+    ],
+    "salmo-66-que-deus-nos-de-a-sua-graca-salmodiai": [
+      "Salmo 66 (67) - Que Deus nos dê a sua graça e sua benção",
+      "Salmodiai ao nosso Deus"
+    ],
+    "salmo-70-71-minha-boca-se-encha-arq-goiania": [
+      "Salmo 70 (71) - Minha boca se encha de louvor, para que eu cante vossa glória",
+      "Arq. Goiania - Ir. Miria"
+    ],
+    "salmo-71-72-as-nacoes-de-arq-goiania": [
+      "Salmo 71 (72) - As nações de toda a terra, hão de adorar-vos ó Senhor!",
+      "Arq - Goiânia"
+    ],
+    "salmo-71-72-as-nacoes-de-toda-a-terra-miria-kolling": [
+      "Salmo 71 (72) - As nações de toda a terra, hão de adorar-vos ó Senhor!",
+      ""
+    ],
+    "salmo-71-72-as-nacoes-de-toda-arq-goiania": [
+      "Salmo 71 (72) - As nações de toda a terra, hão de adorar-vos ó Senhor!",
+      "Arq - Goiânia"
+    ],
+    "salmo-71-72-nos-seus-dias-a-justica-paulo-neto": [
+      "Salmo 71 (72) - Nos seus dias a justiça florirá e paz em abundância, para sempre",
+      "Paulo Neto"
+    ],
+    "salmo-71-72-nos-seus-dias-a-paulo-neto": [
+      "Salmo 71 (72) - Nos seus dias a justiça florirá e paz em abundância, para sempre",
+      "Paulo Neto"
+    ],
+    "salmo-71-72-os-reis-de-toda-terra-arq-goiania": [
+      "Salmo 71 (72) - Os reis de toda terra, hão de adorar-vos, ó Senhor!",
+      "Arqui - Ir. Míria"
+    ],
+    "salmo-77-78-nao-vos-esquecais-arq-goiania": [
+      "Salmo 77 (78) - Não vos esqueçais das obras do Senhor!",
+      ""
+    ],
+    "salmo-8-destes-dominio-ao-vosso-filho-arq-goiania": [
+      "Salmo 8 - Destes domínio ao vosso filho sobre tudo o que criastes",
+      ""
+    ],
+    "salmo-8,4-o-senhor-nosso-deus-arq-goiania": [
+      "Salmo 8,4 - Ó Senhor nosso Deus, como é grande vosso nome por todo o universo!",
+      "Ir. Miria T. Kolling"
+    ],
+    "salmo-84-85-a-verdade-e-o-amor-arq-goiania": [
+      "Salmo 84 (85) - A verdade e o amor se encontrarão",
+      "Arq. Goiânia"
+    ],
+    "salmo-84-85-que-os-ceus-la-do-alto-paulo-neto": [
+      "Salmo 84 (85) - Que os céus lá do alto derramem o orvalho, que chova das nuvens o justo esperado!",
+      "Paulo Neto"
+    ],
+    "salmo-85-86-ensinai-me-os-vossos-caminhos-arq-goiania": [
+      "Salmo 85 (86) - Ensinai-me os vossos caminhos e na vossa verdade andarei",
+      "Ir. Míria T. Kolling"
+    ],
+    "salmo-88-89-o-senhor-esther-bimbato": [
+      "Salmo 88 (89) - Ó Senhor, eu cantarei eternamente o vosso amor!",
+      "Esther Bimbato"
+    ],
+    "salmo-88-89-senhor-eu-cantarei-eternamente-o-canto-do-salmo": [
+      "Salmo 88 (89) - Senhor, eu cantarei eternamente o vosso amor!",
+      "O Canto do Salmo"
+    ],
+    "salmo-94-95-nao-fecheis-o-coracao-salmodiai": [
+      "Salmo 94 (95) - Não fecheis o coração, ouvi hoje a voz de Deus!",
+      "Salmodiai ao nosso Deus"
+    ],
+    "salmo-94-95-oxala-ouvisseis-arq-goiania": [
+      "Salmo 94 (95) oxalá ouvísseis hoje a sua voz: não fecheis os vossos corações",
+      ""
+    ],
+    "salmo-95-96-anunciai-entre-as-nacoes-marcela-buback": [
+      "Salmo 95 (96) - Anunciai entre as nações os grandes feitos do Senhor!",
+      "Pocket Terço - Marcela Buback"
+    ],
+    "salmo-95-96-hoje-nasceu-para-nos-paulo-neto": [
+      "Salmo 95 (96) - Hoje nasceu para nós o salvador, que é Cristo o Senhor!",
+      ""
+    ],
+    "salmo-95-96-o-ceu-se-arq-goiania": [
+      "Salmo 95 (96) - O céu se rejubile e exulte a terra!",
+      ""
+    ],
+    "salmo-95-96-o-ceu-se-rejubile-entoai-louvores": [
+      "Salmo 95 (96) - O céu se rejubile e exulte a terra!",
+      ""
+    ],
+    "salmo-95-96-o-ceu-se-rejubile-salmos-para-rezar": [
+      "Salmo 95 (96) - O céu se rejubile e exulte a terra!",
+      "Salmos para rezar"
+    ],
+    "salmo-96-97-adorai-o-senhor-deus-arq-goiania": [
+      "Salmo 96 (97) - Adorai o Senhor Deus, vós anjos todos!",
+      "Arqui Goiânia - Ir. Miria"
+    ],
+    "salmo-96-97-brilha-hoje-uma-luz-sobre-nos-ana-gabriela": [
+      "Salmo 96 (97) - Brilha hoje uma luz sobre nós, pois nasceu para nós o Senhor",
+      "Ana Gabriela"
+    ],
+    "salmo-97-98-os-confins-do-universo-arq-goiania": [
+      "Salmo 97 (98) - Os confins do universo contemplaram a salvação do nosso Deus!",
+      "Arq Goiânia"
+    ],
+    "salmo-97-98-os-confins-do-universo-maria-ritta": [
+      "Salmo 97 (98) - Os confins do universo contemplaram a salvação do nosso Deus",
+      ""
+    ],
+    "salmo-97-98-os-confins-do-universo-salmos-para-rezar": [
+      "Salmo 97 (98) - Os confins do universo contemplaram a salvação do nosso Deus!",
+      "Salmos para rezar"
+    ],
+    "salmo-lc-1-bendito-seja-o-senhor-deus-salmos-para-rezar": [
+      "Salmo Lucas 1: bendito seja o Senhor Deus de Israel, porque a seu povo visitou e libertou!",
+      "Salmos para rezar"
+    ],
+    "salvai-nos-senhor-nosso-deus-cantando-a-liturgia": [
+      "Salvai-nos, Senhor nosso Deus",
+      "Cantando a Liturgia"
+    ],
+    "salvai-nos-senhor-nosso-deus-cantando-antifonas": [
+      "Salvai-nos, Senhor nosso Deus",
+      "Ruzye"
+    ],
+    "salvai-nos-senhor-nosso-deus-oferenda-de-amor": [
+      "Salvai-nos",
+      "Jocy Lopes"
+    ],
+    "salve-cristo-luz-buscai-o-bem-paulo-neto": [
+      "Salve Cristo luz da vida",
+      "Paulo neto"
+    ],
+    "salve-cristo-luz-da-vida-companheiro-salmos-e-aclamacoes": [
+      "Salve Cristo luz da vida",
+      "Salmos e Aclamações"
+    ],
+    "salve-cristo-luz-salmos-e-aclamacoes": [
+      "Salve Cristo luz da vida",
+      "Salmos e Aclamações"
+    ],
+    "salve-maria": ["Salve Maria", ""],
+    "salve-o-cristo-criai-em-mim-salmos-e-aclamacoes": [
+      "Salve ó Cristo, imagem do Pai!",
+      "Salmos e Aclamações"
+    ],
+    "salve-o-cristo-eis-o-tempo-paulo-neto": [
+      "Salve ó Cristo, imagem do Pai!",
+      "Paulo Neto"
+    ],
+    "salve-o-cristo-imagem-vou-voltar-salmos-e-aclamacoes": [
+      "Salve ó Cristo, imagem do Pai!",
+      "Salmos e Aclamações"
+    ],
+    "salve-o-cristo-lancai-para-bem-paulo-neto": [
+      "Salve ó Cristo, imagem do Pai!",
+      "Paulo Neto"
+    ],
+    "salve-o-cristo-lancai-para-bem-salmos-e-aclamacoes": [
+      "Salve ó Cristo, imagem do Pai!",
+      "Salmos e Aclamações"
+    ],
+    "salve-o-santa-mae-de-deus-cantos-liturgicos": [
+      "Salve ó santa mãe de Deus",
+      "Cantos Litúrgicos"
+    ],
+    "salve-rainha-gen-verde": ["Salve rainha", "Gen Verde"],
+    "salve-rainha-mae-de-deus-danubia": [
+      "Salve rainha mãe de Deus",
+      "Danúbia do Menino Jesus"
+    ],
+    "salve-rainha-mae-de-deus-marcela-buback": [
+      "Salve rainha mãe de Deus",
+      "Marcela Buback"
+    ],
+    "santa-manifestacao-comunidade-recado": ["Santa manifestação", ""],
+    "santo-adolfo-temme": ["Santo", "Frei Adolfo Temme"],
+    "santo-andre-zamur": ["Santo", "André Zamur"],
+    "santo-cantando-antifonas": ["Santo", "Ruzye"],
+    "santo-edson-lopes": ["Santo", "Edson Lopes"],
+    "santo-fatima-souza": ["Santo", "Fátima Souza"],
+    "santo-gilson-celerino": ["Santo", "Gilson Celerino"],
+    "santo-hosana": ["Santo", "Coral Palestrina de Apucarana"],
+    "santo-jeferson-rodrigo": ["Santo", "Jeferson Rodrigo Oliveira"],
+    "santo-leandro-dim": ["Santo", "Leandro Dim"],
+    "santo-leandro-evaristo": ["Santo", "Leandro Evaristo"],
+    "santo-leo-mantovani": ["Santo", "Léo Mantovani"],
+    "santo-marcelo-oliveira-cr": ["Santo", "Marcelo Oliveira"],
+    "santo-ministerio-amor-e-adoracao": ["Santo", "Ministério Amor e Adoração"],
+    "santo-ministerio-servos-do-senhor": [
+      "Santo",
+      "Ministério Servos do Senhor"
+    ],
+    "santo-oficina-da-musica-liturgica": ["Santo", "Pe. Sílvio Milanez"],
+    "santo-padre-pedro-brito-guimaraes": [
+      "Santo",
+      "Arq. Goiania - Pe. Pedro Brito"
+    ],
+    "santo-pedro-ivan": ["Santo", "Pedro Ivan"],
+    "santo-ricardo-sabino": ["Santo", "Ricardo Sabino"],
+    "santo-rodolfo-mota-bernardes": ["Santo", "Rodolfo Bernardes"],
+    "santo-santo-santo-padre-wallison-rodrigues": [
+      "Santo, santo, santo!",
+      "Pe. Wallison Rodrigues"
+    ],
+    "se-bendito-senhor": ["Sê bendito Senhor", ""],
+    "segura-na-mao-de-deus": ["Segura na mão de Deus", ""],
+    "senhor-deus-do-universo-marcelo-oliveira": [
+      "Senhor, Deus do universo",
+      "Marcelo Oliveira"
+    ],
+    "senhor-eis-aqui-o-teu-povo": ["Senhor eis aqui o teu povo", ""],
+    "senhor-filho-de-deus-comunidade-recado": [
+      "Senhor filho de Deus",
+      "Comunidade Recado"
+    ],
+    "senhor-filho-de-deus-que-nascendo": [
+      "Senhor filho de Deus",
+      "Leandro Evaristo"
+    ],
+    "senhor-que-fazeis-passar-da-morte-andre-zamur": [
+      "Senhor, que fazeis passar da morte",
+      "André Zamur"
+    ],
+    "senhor-que-fazeis-passar-da-morte-daniel-de-angeles": [
+      "Senhor, que fazeis passar da morte",
+      "Daniel de Angeles"
+    ],
+    "senhor-que-na-agua-e-no-espirito-david-brunorio": [
+      "Senhor que na água e no Espírito",
+      "David Brunório"
+    ],
+    "senhor-que-nos-mandastes": [
+      "Senhor, que nos mandastes perdoar",
+      "Mauro Junior"
+    ],
+    "senhor-que-nos-mandastes-com-recado": [
+      "Senhor, que nos mandastes perdoar",
+      "Com.recado"
+    ],
+    "senhor-que-nos-mandastes-perdoar-nos-cf": [
+      "Senhor que nos mandastes perdoar-nos",
+      "Louvores ao Santíssimo"
+    ],
+    "senhor-que-oferecestes-o-vosso": [
+      "Senhor que oferecestes o vosso perdão",
+      "Leandro Evaristo"
+    ],
+    "senhor-que-oferecestes-o-vosso-comunidade-recado": [
+      "Vossa misericórdia",
+      "Com. Recado"
+    ],
+    "senhor-que-sois-o-caminho-liciana-ponte": [
+      "Senhor que sois o caminho",
+      "Luciana Ponte"
+    ],
+    "senhor-que-sois-o-caminho-que": [
+      "Senhor que sois o caminho",
+      "Daniel de Angeles"
+    ],
+    "senhor-que-vieste-para-perdoar": [
+      "Senhor que vieste para perdoar",
+      "Com. Recado"
+    ],
+    "senhor-que-vieste-salvar": [
+      "Senhor que vieste salvar",
+      "Pe. José Cândido da Silva"
+    ],
+    "senhor-que-vieste-salvar-comunidade-recado": [
+      "Senhor que vieste salvar",
+      "Comunidade Recado"
+    ],
+    "senhor-que-vieste-salvar-david-brunorio": [
+      "Senhor que vieste salvar",
+      "David Brunório"
+    ],
+    "senhor-que-viestes-ao-mundo-para-nos-salvar": [
+      "Senhor, que viestes ao mundo para nos salvar",
+      "Leandro Evaristo"
+    ],
+    "senhor-que-viestes-nao-para-condenar-mas-para-perdoar": [
+      "Senhor, que viestes não para condenar",
+      "Leandro Evaristo"
+    ],
+    "senhor-que-viestes-procurar-quem-estava-perdido": [
+      "Senhor, que viestes procurar quem estava perdido",
+      "Valdeci Ferreira"
+    ],
+    "senhor-que-viestes-salvar": [
+      "Senhor que viestes salvar",
+      "Leandro Evaristo"
+    ],
+    "senhor-que-viestes-salvar-oficina-da-musica-liturgica": [
+      "Senhor, que viestes salvar",
+      "Frei Wanderson"
+    ],
+    "senhor-que-viestes-salvar-os-coracoes-juliana-moraes": [
+      "Senhor, que vieste salvar",
+      "Coral Canção Nova"
+    ],
+    "senhor-que-vindes-visitar-comunidade-recado": [
+      "Senhor que vindes visitar",
+      "Marcelo Oliveira"
+    ],
+    "senhor-rei-da-paz-comunidade-recado": [
+      "Senhor rei da paz",
+      "Comunidade Recado"
+    ],
+    "senhor-rei-da-paz-padre-valdecir-ferreira": [
+      "Senhor, rei da paz",
+      "Pe. Valdecir Ferreira"
+    ],
+    "senhor-rei-da-paz-tende": ["Senhor rei da paz", "Leandro Evaristo"],
+    "senhor-tende-compaixão-wallison-rodrigues": ["Senhor tende compaixão", ""],
+    "sim-eu-quero": ["Sim, eu quero", ""],
+    "sobe-a-jerusalem": ["Sobe a Jerusalém", ""],
+    "sobre-cristo-o-espírito-pousou": ["Sobre Cristo o Espírito pousou", ""],
+    "sois-o-senhor-nosso-deus-marcelo-oliveira": [
+      "Sois o Senhor nosso Deus",
+      "Marcelo Oliveira"
+    ],
+    "somos-guardados-para-a-salvacao-marcus-lima": [
+      "Somos guardados para a salvação",
+      ""
+    ],
+    "tanta-coisa-acontecia-missa-natal-com-recado": [
+      "Tanta coisa acontecia - Natal",
+      ""
+    ],
+    "te-amarei": ["Te amarei", ""],
+    "tempo-de-esperanca-e-de-viver": [
+      "Tempo de esperança e de viver",
+      "Pe. Zezinho"
+    ],
+    "tende-compaixao": ["Tende compaixão", "Leandro Evaristo"],
+    "tende-compaixao-2": ["Tende compaixão", "Daiana Máximo"],
+    "tende-compaixao-de-nos-marcus-lima": ["Tende compaixão", "Marcus Lima"],
+    "tende-compaixao-pe-jose-weber": ["Tende compaixão", "Pe. José Weber"],
+    "tenho-os-olhos-sempre-fitos-cantando-antifonas": [
+      "Tenho os olhos sempre fitos no Senhor",
+      "Ruzye"
+    ],
+    "tenho-os-olhos-sempre-fitos-gilson-celerino": [
+      "Tenho os olhos sempre fitos no Senhor",
+      "Gilson Celerino"
+    ],
+    "teu-povo-senhor": ["Teu povo, Senhor", "Ricardo Sabino"],
+    "toda-a-terra-te-adore-2-domingo": ["Toda a terra te adore", "Ney Brasil"],
+    "toda-a-terra-te-adore-5-domingo": ["Vão entrando e de joelhos", ""],
+    "toda-terra-se-prostre-cantando-antifonas": [
+      "Toda terra se prostre diante vós",
+      "Ruzye"
+    ],
+    "toquem-trombetas": ["Toquem as trombetas", "Agnus Dei"],
+    "troquemos-nossa-veste-marcelo-oliveia": [
+      "Troquemos nossa veste",
+      "Marcelo Oliveira"
+    ],
+    "tu-es-bendita": ["Tu és bendita", "Jovi Barboza"],
+    "tu-es-pedro-marcelo-oliveira": ["Tu és Pedro", "Marcelo Oliveira"],
+    "tu-que-renovas": ["Tu que renovas", ""],
+    "um-menino-nasceu-para-nos-comunidade-recado": [
+      "Um menino nasceu para nós",
+      "Comunidade Recado"
+    ],
+    "um-novo-caminho": ["Um novo caminho", ""],
+    "um-so-corpo": ["Um só corpo", ""],
+    "uma-voz-do-ceu-ressoa": [
+      "Uma voz do céu ressoa",
+      "Coro Paulus · José Weber"
+    ],
+    "vamos-preparar-a-ceia-coral-palestrina": ["Vamos preparar a ceia", ""],
+    "vamos-tambem-a-outros-lugares": [
+      "Vamos também a outros lugares",
+      "Coro Paulus"
+    ],
+    "vem-a-mim-e-me-segue-marcus-lima": ["Vem a mim e me segue", "Marcus Lima"],
+    "vem-o-meu-povo-partilhar-da-minha-mesa": ["Vem ó meu povo partilhar", ""],
+    "vem-o-senhor-com-o-teu-povo-caminhar": [
+      "Vem ó Senhor com o teu povo caminhar",
+      ""
+    ],
+    "vem-senhor-jesus-o-mundo-precisa-de-ti": [
+      "Vem, Senhor Jesus, o mundo precisa de ti!",
+      "Arquidiocese de Passo Fundo"
+    ],
+    "vem-vem-louvar": ["Vem, vem louvar", ""],
+    "venham-todos-adoremos": ["Venham todos adoremos", ""],
+    "vida-iluminada-coro-paulus": ["Vida iluminada!", "Coro Paulus"],
+    "vieram-apressados-oficina-da-musica-liturgica": [
+      "Vieram apressados os pastores",
+      "Frei Wanderson"
+    ],
+    "vigia-esperando-a-aurora-eliana-ribeiro-maikel": [
+      "Vigia esperando a aurora",
+      "Eliana ribeiro / Maikel"
+    ],
+    "vigia-esperando-aurora": ["Vigia esperando aurora", "Jonas Abib"],
+    "vimos-a-sua-estrela--marcus-lima": [
+      "Vimos a sua estrela no oriente",
+      "Marcus Lima"
+    ],
+    "vimos-a-sua-estrela-cantando-antifonas": [
+      "Vimos a sua estrela no oriente",
+      "Ruzye"
+    ],
+    "vimos-sua-estrela-no-oriente": [
+      "Vimos sua estrela no oriente",
+      "Pe. Geraldo Leite"
+    ],
+    "vimos-te-louvar-o-senhor": ["Vimos te louvar, ó Senhor!", ""],
+    "vinde-adorar-o-misterio-oficina-musica-liturgica": [
+      "Vinde adorar o mistério de Deus",
+      ""
+    ],
+    "vinde-cristaos-vinde-porfia": ["Vinde cristãos, vinde à porfia", ""],
+    "visitai-senhor-a-nossa-vinha": ["Visitai Senhor a nossa vinha", ""],
+    "vocacao-procuro-abrigo-nos-coracoes": ["Procuro abrigo nos corações", ""],
+    "volta-meu-povo-ao-teu-senhor": ["Volta meu povo ao teu Senhor", ""],
+    "vosso-jejum-esmola-e-oracao": ["Vosso jejum, esmola e oração", ""],
+    "vou-levar-ronaldo-pelaquim": ["Vou levar", ""]
+  },
+  "days": {
+    "2026-12-15": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/3a-feira-da-3a-semana-do-advento/",
+        "moments": [
+          [
+            "Ato penitencial",
+            [
+              "confesso-a-deus-capella-oficial",
+              "confesso-a-deus-marcus-vinicius-lima"
+            ]
+          ],
+          ["Salmo", ["salmo-33-34-este-infeliz-gritou-a-paulo-neto"]],
+          ["Aclamação ao Evangelho", ["aleluia-vem-mostrar-nos"]],
+          ["Ofertório", ["e-dom-de-amor", "teu-povo-senhor"]],
+          ["Santo", ["santo-marcelo-oliveira-cr", "santo-edson-lopes"]],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-ministerio-amor-e-adoracao",
+              "cordeiro-de-deus-gilson-celerino"
+            ]
+          ],
+          ["Comunhão", ["es-o-santo-de-deus-marcus-lima", "abre-tua-porta"]],
+          [
+            "Final",
+            ["toquem-trombetas", "vem-senhor-jesus-o-mundo-precisa-de-ti"]
+          ]
+        ]
+      }
+    ],
+    "2026-12-16": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/4a-feira-da-3a-semana-do-advento/",
+        "moments": [
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-viestes-salvar-oficina-da-musica-liturgica",
+              "tende-compaixao-2"
+            ]
+          ],
+          ["Salmo", ["salmo-84-85-que-os-ceus-la-do-alto-paulo-neto"]],
+          ["Aclamação ao Evangelho", ["aleluia-vem-mostrar-nos"]],
+          [
+            "Ofertório",
+            ["os-que-esperam-no-senhor-paulo-neto", "teu-povo-senhor"]
+          ],
+          [
+            "Santo",
+            ["santo-oficina-da-musica-liturgica", "santo-gilson-celerino"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-gilson-celerino", "cordeiro-irma-miria"]
+          ],
+          [
+            "Comunhão",
+            [
+              "vem-o-senhor-com-o-teu-povo-caminhar",
+              "visitai-senhor-a-nossa-vinha"
+            ]
+          ],
+          ["Final", ["toquem-trombetas", "luz-do-advento"]]
+        ]
+      }
+    ],
+    "2026-12-17": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/ultimos-dias-antes-do-natal-17-de-dezembro/",
+        "moments": [
+          ["Ato penitencial", ["tende-compaixao-2", "kyrie-banda-capella"]],
+          ["Salmo", ["salmo-71-72-nos-seus-dias-a-justica-paulo-neto"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-o-sabedoria-do-altissimo-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            ["nossa-oferta-apresentamos", "pao-e-vinho-apresentamos"]
+          ],
+          ["Santo", ["santo-pedro-ivan", "santo-ministerio-servos-do-senhor"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-com-shalom", "cordeiro-de-deus-ricardo-sabino"]
+          ],
+          [
+            "Comunhão",
+            ["es-o-santo-de-deus-marcus-lima", "visitai-senhor-a-nossa-vinha"]
+          ],
+          [
+            "Final",
+            ["toquem-trombetas", "vem-senhor-jesus-o-mundo-precisa-de-ti"]
+          ]
+        ]
+      }
+    ],
+    "2026-12-18": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/ultimos-dias-antes-do-natal-18-de-dezembro/",
+        "moments": [
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-viestes-ao-mundo-para-nos-salvar",
+              "kyrie-banda-capella"
+            ]
+          ],
+          ["Salmo", ["salmo-71-72-nos-seus-dias-a-paulo-neto"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-o-guia-de-israel-salmos-e-aclamacoes"]
+          ],
+          ["Ofertório", ["pao-e-vinho-apresentamos", "abencoa"]],
+          ["Santo", ["santo-andre-zamur", "santo-edson-lopes"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-amor-e-adoracao", "cordeiro-irma-miria"]
+          ],
+          [
+            "Comunhão",
+            [
+              "vem-o-senhor-com-o-teu-povo-caminhar",
+              "es-o-santo-de-deus-marcus-lima"
+            ]
+          ],
+          ["Final", ["toquem-trombetas", "novo-amanhecer-comunidade-shalom"]]
+        ]
+      }
+    ],
+    "2026-12-19": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/ultimos-dias-antes-do-natal-19-de-dezembro/",
+        "moments": [
+          [
+            "Ato penitencial",
+            ["coracao-contrito", "tende-compaixao-de-nos-marcus-lima"]
+          ],
+          ["Salmo", ["salmo-70-71-minha-boca-se-encha-arq-goiania"]],
+          ["Aclamação ao Evangelho", ["aleluia-vem-mostrar-nos"]],
+          ["Ofertório", ["abencoa", "teu-povo-senhor"]],
+          [
+            "Santo",
+            ["santo-leandro-evaristo", "santo-ministerio-amor-e-adoracao"]
+          ],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-de-deus-gilson-celerino",
+              "cordeiro-de-deus-ricardo-sabino"
+            ]
+          ],
+          ["Comunhão", ["visitai-senhor-a-nossa-vinha", "abre-tua-porta"]],
+          [
+            "Final",
+            ["que-santidade-de-vida", "vem-senhor-jesus-o-mundo-precisa-de-ti"]
+          ]
+        ]
+      }
+    ],
+    "2026-12-20": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/4o-domingo-do-advento-ano-b/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "ceus-deixai-cair-oficina-da-musica-liturgica",
+              "ouve-se-a-terra-um-grito"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-vieste-salvar-comunidade-recado",
+              "senhor-que-vieste-salvar"
+            ]
+          ],
+          ["Salmo", ["salmo-88-89-o-senhor-esther-bimbato"]],
+          ["Aclamação ao Evangelho", ["eis-a-serva-cantando-antifonas"]],
+          [
+            "Ofertório",
+            ["os-que-esperam-no-senhor-paulo-neto", "nossa-oferta-apresentamos"]
+          ],
+          ["Santo", ["santo-jeferson-rodrigo", "santo-pedro-ivan"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-irma-miria", "cordeiro-de-deus-gilson-celerino"]
+          ],
+          ["Comunhão", ["cantico-de-maria", "a-anunciacao-marcelo-oliveira"]],
+          [
+            "Final",
+            [
+              "o-mae-do-redentor-oficina-da-musica-liturgica",
+              "tempo-de-esperanca-e-de-viver"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2026-12-21": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/ultimos-dias-antes-do-natal-21-de-dezembro/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "quando-vira-senhor-louvores-ao-santissimo",
+              "muito-suspira-por-ti"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            ["kyrie-eleison", "confesso-a-deus-marcelo-oliveira-2"]
+          ],
+          [
+            "Salmo",
+            ["salmo-32-33-o-justos-alegrai-vos-no-senhor-pocket-terco"]
+          ],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-o-emanuel-sois-nosso-rei-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            ["abencoa", "os-que-vos-esperam-o-senhor-cantando-antifonas"]
+          ],
+          ["Santo", ["santo-leo-mantovani", "santo-jeferson-rodrigo"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-gilson-celerino", "cordeiro-amor-e-adoracao"]
+          ],
+          [
+            "Comunhão",
+            [
+              "es-o-santo-de-deus-marcus-lima",
+              "vem-o-senhor-com-o-teu-povo-caminhar"
+            ]
+          ],
+          ["Final", ["da-cepa-brotou-rama", "o-mae-do-redentor-arq-goiania"]]
+        ]
+      }
+    ],
+    "2026-12-22": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/ultimos-dias-antes-do-natal-22-de-dezembro/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "ouve-se-a-terra-um-grito",
+              "quando-vira-senhor-louvores-ao-santissimo"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-vindes-visitar-comunidade-recado",
+              "tende-compaixao-pe-jose-weber"
+            ]
+          ],
+          ["Salmo", ["salmo-1-sm-2-meu-coracao-exultou-salmos-aclamacoes"]],
+          ["Aclamação ao Evangelho", ["aleluia-vem-mostrar-nos"]],
+          ["Ofertório", ["abencoa", "teu-povo-senhor"]],
+          [
+            "Santo",
+            [
+              "senhor-deus-do-universo-marcelo-oliveira",
+              "santo-jeferson-rodrigo"
+            ]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-amor-e-adoracao", "codeiro-de-deus-daniel-de-angeles"]
+          ],
+          [
+            "Comunhão",
+            [
+              "vem-o-senhor-com-o-teu-povo-caminhar",
+              "es-o-santo-de-deus-marcus-lima"
+            ]
+          ],
+          [
+            "Final",
+            [
+              "espera-o-povo-um-menino-grupo-opa",
+              "novo-amanhecer-comunidade-shalom"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2026-12-23": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/ultimos-dias-antes-do-natal-23-de-dezembro/",
+        "moments": [
+          [
+            "Entrada",
+            ["ouve-se-a-terra-um-grito", "das-alturas-orvalhem-os-ceus"]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "kyrie-eleison",
+              "senhor-que-viestes-salvar-os-coracoes-juliana-moraes"
+            ]
+          ],
+          ["Salmo", ["salmo-24-25-levantai-vossa-cabeca-salmos-e-aclamacoes"]],
+          ["Aclamação ao Evangelho", ["aleluia-vem-mostrar-nos"]],
+          [
+            "Ofertório",
+            [
+              "os-que-vos-esperam-o-senhor-cantando-antifonas",
+              "os-que-esperam-no-senhor-paulo-neto"
+            ]
+          ],
+          ["Santo", ["santo-leandro-evaristo", "santo-ricardo-sabino"]],
+          [
+            "Cordeiro de Deus",
+            ["codeiro-de-deus-daniel-de-angeles", "cordeiro-irma-miria"]
+          ],
+          ["Comunhão", ["eis-que-estou-a-porta-cantando-antifonas"]],
+          [
+            "Final",
+            ["vigia-esperando-aurora", "novo-amanhecer-comunidade-shalom"]
+          ]
+        ]
+      }
+    ],
+    "2026-12-24": [
+      {
+        "name": "Últimos dias Antes do Natal - 24 de Dezembro (de manhã)",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/ultimos-dias-antes-do-natal-24-de-dezembro/",
+        "moments": [
+          [
+            "Ato penitencial",
+            ["senhor-que-viestes-ao-mundo-para-nos-salvar", "confessemos"]
+          ],
+          ["Salmo", ["salmo-88-89-o-senhor-esther-bimbato"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-o-sol-da-manha-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            ["nossa-oferta-apresentamos", "pao-e-vinho-apresentamos"]
+          ],
+          [
+            "Santo",
+            ["santo-leandro-evaristo", "santo-ministerio-servos-do-senhor"]
+          ],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-de-deus-leandro-dim",
+              "codeiro-de-deus-daniel-de-angeles"
+            ]
+          ],
+          [
+            "Comunhão",
+            [
+              "vem-o-senhor-com-o-teu-povo-caminhar",
+              "es-o-santo-de-deus-marcus-lima"
+            ]
+          ],
+          [
+            "Final",
+            [
+              "vigia-esperando-a-aurora-eliana-ribeiro-maikel",
+              "espera-o-povo-um-menino-grupo-opa"
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Missa da Vigília do Natal",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/24-de-dezembro-vigilia-do-natal/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "um-menino-nasceu-para-nos-comunidade-recado",
+              "nosso-deus-viu-que-o-tempo-chegou"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            ["confesso-a-deus-todo", "confesso-a-deus-louvores-ao-santissimo"]
+          ],
+          ["Glória", ["gloria-leandro-evaristo", "gloria-a-deus-2"]],
+          [
+            "Salmo",
+            ["salmo-88-89-senhor-eu-cantarei-eternamente-o-canto-do-salmo"]
+          ],
+          ["Aclamação ao Evangelho", ["aleluia-despontou-o-santo-dia"]],
+          [
+            "Ofertório",
+            ["vou-levar-ronaldo-pelaquim", "longe-distante-de-casa"]
+          ],
+          ["Santo", ["santo-ministerio-servos-do-senhor", "santo-hosana"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-ricardo-sabino", "cordeiro-irma-miria"]
+          ],
+          ["Comunhão", ["deus-nos-espera-em-belem", "a-virgem-concebera"]],
+          [
+            "Final",
+            ["aleluia-quem-diria-frei-fabreti", "feliz-natal-ti-paz-celestial"]
+          ]
+        ]
+      },
+      {
+        "name": "Natal de Nosso Senhor Jesus Cristo",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/missa-do-natal-missa-da-noite/",
+        "moments": [
+          ["Entrada", ["gloria-a-deus-grupo-mensagem", "nasceu-hoje-em-belem"]],
+          [
+            "Ato penitencial",
+            ["tende-compaixao", "confesso-a-deus-todo-flavio-luiz"]
+          ],
+          [
+            "Glória",
+            ["gloria-a-deus-ls", "gloria-a-deus-nas-alturas-orar-e-cantar"]
+          ],
+          ["Salmo", ["salmo-95-96-hoje-nasceu-para-nos-paulo-neto"]],
+          ["Aclamação ao Evangelho", ["aleluia-eu-vos-trago-versao-2"]],
+          ["Ofertório", ["sobe-a-jerusalem", "vou-levar-ronaldo-pelaquim"]],
+          ["Santo", ["santo-andre-zamur", "santo-adolfo-temme"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-gilson-celerino", "cordeiro-com-shalom"]
+          ],
+          [
+            "Comunhão",
+            ["tanta-coisa-acontecia-missa-natal-com-recado", "cristaos-vinde"]
+          ],
+          ["Final", ["noite-feliz"]]
+        ]
+      }
+    ],
+    "2026-12-25": [
+      {
+        "name": "Missa da Aurora",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/missa-do-natal-missa-da-aurora/",
+        "moments": [
+          [
+            "Entrada",
+            ["vinde-cristaos-vinde-porfia", "nosso-deus-viu-que-o-tempo-chegou"]
+          ],
+          ["Ato penitencial", ["coracao-contrito", "tende-compaixao"]],
+          [
+            "Glória",
+            ["gloria-a-deus-nas-alturas-irma-miria", "gloria-capella"]
+          ],
+          ["Salmo", ["salmo-96-97-brilha-hoje-uma-luz-sobre-nos-ana-gabriela"]],
+          ["Aclamação ao Evangelho", ["aleluia-eu-vos-trago-versao-1"]],
+          [
+            "Ofertório",
+            ["a-festa-dos-dons", "bendito-sejais-senhor-comunidade-recado"]
+          ],
+          ["Santo", ["santo-pedro-ivan", "santo-leandro-dim"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-amor-e-adoracao", "cordeiro-de-deus-douglas-freire"]
+          ],
+          ["Comunhão", ["no-presepio-pequenino", "cristaos-vinde"]],
+          ["Final", ["noite-feliz"]]
+        ]
+      },
+      {
+        "name": "Missa do dia",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/natal-do-senhor-missa-do-dia/",
+        "moments": [
+          ["Entrada", ["nasceu-hoje-em-belem", "nasceu-nos-hoje"]],
+          [
+            "Ato penitencial",
+            [
+              "senhor-filho-de-deus-que-nascendo",
+              "senhor-que-vieste-salvar-comunidade-recado"
+            ]
+          ],
+          [
+            "Glória",
+            ["gloria-a-deus-ls", "gloria-a-deus-nas-alturas-orar-e-cantar-2"]
+          ],
+          ["Salmo", ["salmo-97-98-os-confins-do-universo-arq-goiania"]],
+          ["Aclamação ao Evangelho", ["aleluia-eu-vos-trago-versao-1"]],
+          ["Ofertório", ["a-festa-dos-dons", "vou-levar-ronaldo-pelaquim"]],
+          ["Santo", ["santo-adolfo-temme", "santo-gilson-celerino"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-douglas-freire", "cordeiro-de-deus-leandro-dim"]
+          ],
+          [
+            "Comunhão",
+            ["hino-ao-verbo-de-deus-luz-resplandeceu", "chegou-o-natal"]
+          ],
+          ["Final", ["noite-feliz"]]
+        ]
+      }
+    ],
+    "2026-12-26": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/festa-de-santo-estevao-o-primeiro-martir/",
+        "moments": [
+          [
+            "Entrada",
+            ["vinde-cristaos-vinde-porfia", "natal-e-vida-que-nasce"]
+          ],
+          ["Ato penitencial", ["kyrie-eleison", "senhor-que-vieste-salvar"]],
+          [
+            "Glória",
+            ["paz-na-terra", "gloria-a-deus-coral-de-nossa-senhora-das-dores"]
+          ],
+          ["Salmo", ["salmo-30-31-em-vossas-maos-senhor-arq-goiania"]],
+          ["Aclamação ao Evangelho", ["aleluia-eu-vos-trago-versao-1"]],
+          ["Ofertório", ["vou-levar-ronaldo-pelaquim", "sobe-a-jerusalem"]],
+          [
+            "Santo",
+            [
+              "santo-leandro-evaristo",
+              "santo-santo-santo-padre-wallison-rodrigues"
+            ]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-irma-miria", "cordeiro-de-deus-douglas-freire"]
+          ],
+          [
+            "Comunhão",
+            [
+              "o-verbo-se-fez-carne-comunidade-recado",
+              "o-verbo-se-fez-carne-cde"
+            ]
+          ],
+          ["Final", ["vinde-cristaos-vinde-porfia", "aleluia-ao-deus-santo"]]
+        ]
+      }
+    ],
+    "2026-12-27": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/festa-da-sagrada-familia-jesus-maria-e-jose-ano-b/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "olhando-a-sagrada-familia",
+              "vieram-apressados-oficina-da-musica-liturgica"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-rei-da-paz-comunidade-recado",
+              "confesso-a-deus-capella-oficial"
+            ]
+          ],
+          [
+            "Glória",
+            ["gloria-gloria-gloria-a-deus-nos-ceus", "gloria-amados-por-deus"]
+          ],
+          [
+            "Salmo",
+            ["salmo-127-128-felizes-os-que-temem-o-senhor-esther-bimbato"]
+          ],
+          ["Aclamação ao Evangelho", ["aleluia-eu-vos-trago-versao-1"]],
+          ["Ofertório", ["a-festa-dos-dons", "oferta-ao-divino-amor"]],
+          [
+            "Santo",
+            ["santo-ricardo-sabino", "senhor-deus-do-universo-marcelo-oliveira"]
+          ],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-de-deus-leandro-dim",
+              "codeiro-de-deus-daniel-de-angeles"
+            ]
+          ],
+          [
+            "Comunhão",
+            [
+              "o-nosso-deus-foi-visto-oficina-da-musica-liturgica",
+              "o-menino-crescia"
+            ]
+          ],
+          ["Final", ["sagrada-familia", "oracao-pela-familia"]]
+        ]
+      }
+    ],
+    "2026-12-28": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/festa-dos-santos-inocentes-martires/",
+        "moments": [
+          [
+            "Entrada",
+            ["e-natal-de-jesus", "nosso-deus-viu-que-o-tempo-chegou"]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "confesso-a-deus",
+              "senhor-que-viestes-salvar-oficina-da-musica-liturgica"
+            ]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-marcus-lima",
+              "gloria-a-deus-coral-de-nossa-senhora-das-dores"
+            ]
+          ],
+          ["Salmo", ["salmo-123-124-nossa-alma-como-um-passaro-pocket-terco"]],
+          ["Aclamação ao Evangelho", ["aleluia-despontou-o-santo-dia"]],
+          ["Ofertório", ["sobe-a-jerusalem", "vou-levar-ronaldo-pelaquim"]],
+          ["Santo", ["santo-padre-pedro-brito-guimaraes", "santo-hosana"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-irma-miria", "cordeiro-de-deus-leandro-dim"]
+          ],
+          [
+            "Comunhão",
+            [
+              "nasceu-hoje-para-nos-o-salvador",
+              "hino-ao-verbo-de-deus-luz-resplandeceu"
+            ]
+          ],
+          ["Final", ["oracao-pela-familia"]]
+        ]
+      }
+    ],
+    "2026-12-29": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/5o-dia-na-oitava-do-natal/",
+        "moments": [
+          ["Entrada", ["nasceu-nos-hoje", "gloria-a-deus-grupo-mensagem"]],
+          [
+            "Ato penitencial",
+            ["confesso-a-deus-cd-na-santa-eucaristia", "coracao-contrito"]
+          ],
+          ["Glória", ["gloria-a-deus-nas-alturas", "oh-oh-gloria-shalom"]],
+          ["Salmo", ["salmo-95-96-o-ceu-se-rejubile-salmos-para-rezar"]],
+          ["Aclamação ao Evangelho", ["aleluia-eu-vos-trago-versao-2"]],
+          ["Ofertório", ["longe-distante-de-casa", "oferta-ao-divino-amor"]],
+          ["Santo", ["santo-fatima-souza", "santo-edson-lopes"]],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-de-deus-ricardo-sabino",
+              "cordeiro-ministerio-amor-e-adoracao"
+            ]
+          ],
+          [
+            "Comunhão",
+            [
+              "deus-nos-espera-em-belem",
+              "tanta-coisa-acontecia-missa-natal-com-recado"
+            ]
+          ],
+          ["Final", ["noite-linda", "chegou-a-hora-de-sonhar-de-novo"]]
+        ]
+      }
+    ],
+    "2026-12-30": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/6o-dia-na-oitava-do-natal/",
+        "moments": [
+          ["Entrada", ["e-natal-de-jesus", "no-meu-coracao-hoje-e-natal"]],
+          [
+            "Ato penitencial",
+            ["senhor-rei-da-paz-padre-valdecir-ferreira", "tende-compaixao"]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-a-deus-nas-alturas-marcelo-oliveira",
+              "gloria-leandro-evaristo"
+            ]
+          ],
+          ["Salmo", ["salmo-95-96-o-ceu-se-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-um-dia-sagrado-brilhou-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            ["bendito-sejais-senhor-comunidade-recado", "sobe-a-jerusalem"]
+          ],
+          ["Santo", ["santo-jeferson-rodrigo", "santo-adolfo-temme"]],
+          [
+            "Cordeiro de Deus",
+            ["codeiro-de-deus-daniel-de-angeles", "cordeiro-com-shalom"]
+          ],
+          ["Comunhão", ["no-presepio-pequenino", "deus-nos-espera-em-belem"]],
+          [
+            "Final",
+            ["vinde-cristaos-vinde-porfia", "chegou-a-hora-de-sonhar-de-novo"]
+          ]
+        ]
+      }
+    ],
+    "2026-12-31": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/7o-dia-na-oitava-do-natal/",
+        "moments": [
+          ["Entrada", ["nasceu-hoje-em-belem", "natal-e-vida-que-nasce"]],
+          [
+            "Ato penitencial",
+            [
+              "senhor-filho-de-deus-que-nascendo",
+              "senhor-filho-de-deus-comunidade-recado"
+            ]
+          ],
+          ["Glória", ["gloria-gloria-ricardo-sabino", "gloria-gloria-a-deus"]],
+          ["Salmo", ["salmo-95-96-o-ceu-se-rejubile-entoai-louvores"]],
+          ["Aclamação ao Evangelho", ["aleluia-despontou-o-santo-dia"]],
+          ["Ofertório", ["sobe-a-jerusalem", "vou-levar-ronaldo-pelaquim"]],
+          ["Santo", ["santo-marcelo-oliveira-cr", "santo-hosana"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-leandro-dim", "cordeiro-amor-e-adoracao"]
+          ],
+          [
+            "Comunhão",
+            [
+              "tanta-coisa-acontecia-missa-natal-com-recado",
+              "deus-enviou-ao-mundo-cantando-antifonas"
+            ]
+          ],
+          [
+            "Final",
+            [
+              "gente-passa-o-ano-inteiro-assim",
+              "chegou-a-hora-de-sonhar-de-novo"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-01-01": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/solenidade-da-santa-mae-de-deus-maria/",
+        "moments": [
+          [
+            "Entrada",
+            ["salve-o-santa-mae-de-deus-cantos-liturgicos", "tu-es-bendita"]
+          ],
+          ["Ato penitencial", ["confesso-a-deus", "confesso-a-deus-todo"]],
+          [
+            "Glória",
+            [
+              "gloria-gloria-gloria-a-deus-nos-ceus",
+              "gloria-a-deus-coral-de-nossa-senhora-das-dores"
+            ]
+          ],
+          ["Salmo", ["salmo-66-que-deus-nos-de-a-sua-graca-salmodiai"]],
+          ["Aclamação ao Evangelho", ["aleluia-eu-vos-trago-versao-1"]],
+          ["Ofertório", ["salve-maria", "com-os-cuidados-de-mae"]],
+          ["Santo", ["santo-pedro-ivan", "santo-leo-mantovani"]],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-de-deus-douglas-freire",
+              "codeiro-de-deus-daniel-de-angeles"
+            ]
+          ],
+          ["Comunhão", ["companheira-maria", "maria-guardava-no-seu-coracao"]],
+          [
+            "Final",
+            [
+              "mae-de-misericordia-com-shalom",
+              "primeira-crista-cantores-de-deus"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-01-02": [
+      {
+        "name": "Primeiros Dias do Ano - 02 de janeiro - Memória dos Santos Basílio Magno e Gregório Nazianzeno, Bispos e Doutores da Igreja",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/primeiros-dias-do-ano-02-de-janeiro/",
+        "moments": [
+          ["Entrada", ["e-natal-de-jesus", "nasceu-nos-hoje"]],
+          [
+            "Ato penitencial",
+            ["senhor-rei-da-paz-comunidade-recado", "senhor-que-vieste-salvar"]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-a-deus-nas-alturas-pe-ney-brasil",
+              "gloria-a-deus-nos-altos-ceus-paz-na-terra"
+            ]
+          ],
+          ["Salmo", ["salmo-97-98-os-confins-do-universo-maria-ritta"]],
+          ["Aclamação ao Evangelho", ["aleluia-eu-vos-trago-versao-2"]],
+          ["Ofertório", ["sobe-a-jerusalem", "vou-levar-ronaldo-pelaquim"]],
+          ["Santo", ["santo-ricardo-sabino", "santo-rodolfo-mota-bernardes"]],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-ministerio-amor-e-adoracao",
+              "cordeiro-de-deus-douglas-freire"
+            ]
+          ],
+          [
+            "Comunhão",
+            [
+              "o-verbo-se-fez-carne-comunidade-recado",
+              "nasceu-hoje-para-nos-o-salvador"
+            ]
+          ],
+          ["Final", ["aleluia-ao-deus-santo", "parabens-pra-jesus"]]
+        ]
+      },
+      {
+        "name": "Solenidade da Epifania do Senhor (Missa da Vigilia)",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/solenidade-da-epifania-senhor-missa-da-vigilia/",
+        "moments": [
+          [
+            "Entrada",
+            ["vinde-cristaos-vinde-porfia", "noite-excelsa-comunidade-recado"]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "confesso-a-deus-ricardo-sabino",
+              "confesso-a-deus-cd-na-santa-eucaristia"
+            ]
+          ],
+          [
+            "Glória",
+            ["gloria-marcelo-oliveira", "gloria-gloria-gloria-a-deus-nos-ceus"]
+          ],
+          ["Salmo", ["salmo-97-98-os-confins-do-universo-salmos-para-rezar"]],
+          ["Aclamação ao Evangelho", ["aleluia-eu-vos-trago-versao-2"]],
+          ["Ofertório", ["longe-distante-de-casa", "a-festa-dos-dons"]],
+          ["Santo", ["santo-ricardo-sabino", "santo-fatima-souza"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-ricardo-sabino", "cordeiro-amor-e-adoracao"]
+          ],
+          [
+            "Comunhão",
+            [
+              "o-verbo-se-fez-carne-cde",
+              "o-verbo-se-fez-carne-comunidade-recado"
+            ]
+          ],
+          [
+            "Final",
+            ["gente-passa-o-ano-inteiro-assim", "vinde-cristaos-vinde-porfia"]
+          ]
+        ]
+      }
+    ],
+    "2027-01-03": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/solenidade-da-epifania-senhor/",
+        "moments": [
+          ["Entrada", ["guiados-pela-estrela", "nas-terras-oriente"]],
+          [
+            "Ato penitencial",
+            ["senhor-que-vieste-salvar-comunidade-recado", "confesso-a-deus"]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-a-deus-coral-de-nossa-senhora-das-dores",
+              "gloria-a-deus-nas-alturas"
+            ]
+          ],
+          ["Salmo", ["salmo-71-72-as-nacoes-de-toda-a-terra-miria-kolling"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-vimos-sua-estrela-missa-cantada"]
+          ],
+          [
+            "Ofertório",
+            [
+              "vou-levar-ronaldo-pelaquim",
+              "bendito-sejais-senhor-comunidade-recado"
+            ]
+          ],
+          ["Santo", ["santo-edson-lopes", "santo-hosana"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-ministerio-amor-e-adoracao", "cordeiro-irma-miria"]
+          ],
+          [
+            "Comunhão",
+            ["vimos-a-sua-estrela--marcus-lima", "vimos-sua-estrela-no-oriente"]
+          ],
+          ["Final", ["ouro-incenso-e-mirra", "nas-terras-oriente"]]
+        ]
+      }
+    ],
+    "2027-01-04": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/segunda-feira-depois-da-epifania/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "santa-manifestacao-comunidade-recado",
+              "levanta-te-jerusalem-fr-jose-moacyr-cadernassi"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-filho-de-deus-comunidade-recado",
+              "confesso-a-deus-todo-flavio-luiz"
+            ]
+          ],
+          [
+            "Glória",
+            ["gloria-a-deus-nas-alturas-marcelo-oliveira", "gloria-a-deus-3"]
+          ],
+          [
+            "Salmo",
+            ["salmo-2-eu-te-darei-por-tua-heranca-salmos-e-aclamacoes"]
+          ],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-jesus-pregava-a-boa-nova-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            ["vou-levar-ronaldo-pelaquim", "os-santos-reis-prostrados"]
+          ],
+          ["Santo", ["santo-ministerio-servos-do-senhor", "santo-hosana"]],
+          [
+            "Cordeiro de Deus",
+            ["codeiro-de-deus-daniel-de-angeles", "cordeiro-amor-e-adoracao"]
+          ],
+          [
+            "Comunhão",
+            ["hao-de-adorar-te-com-recado", "nos-vimos-a-estrela-do-senhor"]
+          ],
+          ["Final", ["nas-terras-oriente", "ouro-incenso-e-mirra"]]
+        ]
+      }
+    ],
+    "2027-01-05": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/terca-feira-depois-da-epifania/",
+        "moments": [
+          [
+            "Entrada",
+            ["santa-manifestacao-comunidade-recado", "guiados-pela-estrela"]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "confessemos-os-nossos-pecados-jake-trevisan",
+              "confesso-a-deus-cd-na-santa-eucaristia"
+            ]
+          ],
+          ["Glória", ["gloria-gloria-a-deus", "gloria-a-deus-nas-alturas"]],
+          ["Salmo", ["salmo-71-72-os-reis-de-toda-terra-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-o-espirito-do-senhor-salmos-e-aclamacoes-2"]
+          ],
+          [
+            "Ofertório",
+            [
+              "os-santos-reis-prostrados",
+              "bendito-sejais-senhor-comunidade-recado"
+            ]
+          ],
+          [
+            "Santo",
+            [
+              "santo-santo-santo-padre-wallison-rodrigues",
+              "santo-gilson-celerino"
+            ]
+          ],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-de-deus-gilson-celerino",
+              "cordeiro-ministerio-amor-e-adoracao"
+            ]
+          ],
+          [
+            "Comunhão",
+            [
+              "vimos-a-sua-estrela-cantando-antifonas",
+              "vimos-sua-estrela-no-oriente"
+            ]
+          ],
+          ["Final", ["ouro-incenso-e-mirra", "nas-terras-oriente"]]
+        ]
+      }
+    ],
+    "2027-01-06": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/quarta-feira-depois-da-epifania/",
+        "moments": [
+          ["Entrada", ["guiados-pela-estrela", "nas-terras-oriente"]],
+          ["Ato penitencial", ["confessemos", "tende-compaixao-pe-jose-weber"]],
+          [
+            "Glória",
+            ["gloria-a-deus-nas-alturas-orar-e-cantar", "gloria-marcus-lima"]
+          ],
+          ["Salmo", ["salmo-71-72-as-nacoes-de-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-louvai-o-senhor-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            [
+              "vou-levar-ronaldo-pelaquim",
+              "bendito-sejais-senhor-comunidade-recado"
+            ]
+          ],
+          ["Santo", ["santo-andre-zamur", "santo-gilson-celerino"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-irma-miria", "codeiro-de-deus-daniel-de-angeles"]
+          ],
+          [
+            "Comunhão",
+            ["hao-de-adorar-te-com-recado", "vimos-a-sua-estrela--marcus-lima"]
+          ],
+          ["Final", ["ouro-incenso-e-mirra", "nas-terras-oriente"]]
+        ]
+      }
+    ],
+    "2027-01-07": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/quinta-feira-depois-da-epifania/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "levanta-te-jerusalem-fr-jose-moacyr-cadernassi",
+              "eis-que-veio-o-senhor-dos-senhores"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-vieste-salvar",
+              "confesso-a-deus-louvores-ao-santissimo"
+            ]
+          ],
+          ["Glória", ["gloria-leandro-evaristo", "gloria-a-deus-nas-alturas"]],
+          ["Salmo", ["salmo-71-72-as-nacoes-de-toda-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-o-espirito-do-senhor-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            ["os-santos-reis-prostrados", "vou-levar-ronaldo-pelaquim"]
+          ],
+          ["Santo", ["santo-ricardo-sabino", "santo-pedro-ivan"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-com-shalom", "cordeiro-ministerio-amor-e-adoracao"]
+          ],
+          [
+            "Comunhão",
+            ["hao-de-adorar-te-com-recado", "nos-vimos-a-estrela-do-senhor"]
+          ],
+          ["Final", ["ouro-incenso-e-mirra", "nas-terras-oriente"]]
+        ]
+      }
+    ],
+    "2027-01-08": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/sexta-feira-depois-da-epifania/",
+        "moments": [
+          [
+            "Entrada",
+            ["santa-manifestacao-comunidade-recado", "ouro-incenso-e-mirra"]
+          ],
+          [
+            "Ato penitencial",
+            ["confesso-a-deus-todo", "senhor-que-vieste-salvar"]
+          ],
+          ["Glória", ["gloria-marcus-lima", "gloria-a-deus-nas-alturas"]],
+          [
+            "Salmo",
+            ["salmo-147-147b-glorifica-o-senhor-jerusalem-paulo-neto-2"]
+          ],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-jesus-pregava-a-boa-nova-salmos-e-aclamacoes"]
+          ],
+          ["Ofertório", ["a-festa-dos-dons", "os-santos-reis-prostrados"]],
+          [
+            "Santo",
+            ["santo-fatima-souza", "santo-padre-pedro-brito-guimaraes"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-amor-e-adoracao", "cordeiro-de-deus-ricardo-sabino"]
+          ],
+          [
+            "Comunhão",
+            ["hao-de-adorar-te-com-recado", "vimos-sua-estrela-no-oriente"]
+          ],
+          ["Final", ["nas-terras-oriente", "ouro-incenso-e-mirra"]]
+        ]
+      }
+    ],
+    "2027-01-09": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/sabado-depois-da-epifania/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "vinde-adorar-o-misterio-oficina-musica-liturgica",
+              "nas-terras-oriente"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-vieste-salvar-comunidade-recado",
+              "senhor-rei-da-paz-tende"
+            ]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-gloria-ricardo-sabino",
+              "gloria-a-deus-nas-alturas-orar-e-cantar-2"
+            ]
+          ],
+          ["Salmo", ["salmo-149-o-senhor-ama-seu-povo-pocket-terco"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-o-povo-sentado-nas-trevas-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            [
+              "bendito-sejais-senhor-comunidade-recado",
+              "os-santos-reis-prostrados"
+            ]
+          ],
+          [
+            "Santo",
+            [
+              "senhor-deus-do-universo-marcelo-oliveira",
+              "santo-padre-pedro-brito-guimaraes"
+            ]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-douglas-freire", "cordeiro-com-shalom"]
+          ],
+          [
+            "Comunhão",
+            ["nos-vimos-a-estrela-do-senhor", "vimos-sua-estrela-no-oriente"]
+          ],
+          ["Final", ["ouro-incenso-e-mirra", "nas-terras-oriente"]]
+        ]
+      }
+    ],
+    "2027-01-10": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/batismo-do-senhor-ano-b/",
+        "moments": [
+          [
+            "Entrada",
+            ["mergulho-na-agua", "jesus-se-dirigiu-para-as-aguas-do-jordao"]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-viestes-salvar-os-coracoes-juliana-moraes",
+              "senhor-que-viestes-salvar-oficina-da-musica-liturgica"
+            ]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-gloria-gloria-a-deus-nos-ceus",
+              "gloria-a-deus-nas-alturas-orar-e-cantar"
+            ]
+          ],
+          ["Salmo", ["salmo-28-29-que-o-senhor-abencoe-mpm"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-abriram-se-os-ceus-salmos-e-aclamacoes"]
+          ],
+          ["Ofertório", ["espirito-criador", "cantai-ao-senhor-um-canto-novo"]],
+          ["Santo", ["santo-ministerio-servos-do-senhor", "santo-edson-lopes"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-irma-miria", "cordeiro-de-deus-leandro-dim"]
+          ],
+          [
+            "Comunhão",
+            ["sobre-cristo-o-espírito-pousou", "uma-voz-do-ceu-ressoa"]
+          ],
+          ["Final", ["venham-todos-adoremos"]]
+        ]
+      }
+    ],
+    "2027-01-11": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/2a-feira-da-1a-semana-do-tempo-comum-impar/",
+        "moments": [
+          ["Entrada", ["o-senhor-vai-falar-nos-de-paz", "entoai-novo-canto"]],
+          [
+            "Ato penitencial",
+            [
+              "muito-perdoais",
+              "senhor-que-viestes-procurar-quem-estava-perdido"
+            ]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-a-deus-nos-altos-ceus-paz-na-terra",
+              "gloria-a-deus-nas-alturas-marcelo-oliveira"
+            ]
+          ],
+          ["Salmo", ["salmo-96-97-adorai-o-senhor-deus-arq-goiania"]],
+          ["Ofertório", ["na-danca-da-vida", "estar-em-tuas-maos"]],
+          ["Santo", ["santo-gilson-celerino", "santo-leandro-dim"]],
+          [
+            "Cordeiro de Deus",
+            [
+              "codeiro-de-deus-daniel-de-angeles",
+              "cordeiro-de-deus-ricardo-sabino"
+            ]
+          ],
+          [
+            "Comunhão",
+            ["mergulhados-no-misterio", "eis-que-sou-o-pao-da-vida-agnus-dei"]
+          ],
+          ["Final", ["eu-te-exaltarei-meu-deus", "reunidos-aqui"]]
+        ]
+      }
+    ],
+    "2027-01-12": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/3a-feira-da-1a-semana-do-tempo-comum-impar/",
+        "moments": [
+          ["Entrada", ["eis-aqui-senhor", "igreja-reunida"]],
+          [
+            "Ato penitencial",
+            ["muito-perdoais", "senhor-que-sois-o-caminho-que"]
+          ],
+          [
+            "Glória",
+            ["oh-oh-gloria-shalom", "gloria-a-deus-nas-alturas-orar-e-cantar-2"]
+          ],
+          ["Salmo", ["salmo-8-destes-dominio-ao-vosso-filho-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-acolhei-a-palavra-de-deus-salmos-e-aclamacoes-2"]
+          ],
+          ["Ofertório", ["eis-os-dons-marcelo-oliveira", "estar-em-tuas-maos"]],
+          ["Santo", ["santo-fatima-souza", "santo-adolfo-temme"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-com-shalom", "cordeiro-de-deus-gilson-celerino"]
+          ],
+          ["Comunhão", ["aonde-iremos-nos", "fonte-viver"]],
+          ["Final", ["tu-que-renovas", "augusta-rainha"]]
+        ]
+      }
+    ],
+    "2027-01-13": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/4a-feira-da-1a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            ["com-alegria-e-gratidao-ricardo-sabino", "fortes-na-fe"]
+          ],
+          [
+            "Ato penitencial",
+            ["tende-compaixao-2", "confesso-a-deus-marcus-vinicius-lima"]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-a-deus-nas-alturas-irma-miria",
+              "gloria-a-deus-nas-alturas-marcelo-oliveira"
+            ]
+          ],
+          ["Salmo", ["salmo-104-105-o-senhor-se-lembra-salmo-do-dia"]],
+          ["Aclamação ao Evangelho", ["aleluia-minhas-ovelhas-escutam-mpm"]],
+          [
+            "Ofertório",
+            ["missao-e-repertir-flavio-wozniack", "quero-dar-deste-meu-pao"]
+          ],
+          [
+            "Santo",
+            ["santo-santo-santo-padre-wallison-rodrigues", "santo-andre-zamur"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-leandro-dim", "cordeiro-de-deus-gilson-celerino"]
+          ],
+          ["Comunhão", ["fonte-viver", "um-so-corpo"]],
+          ["Final", ["faz-chover", "por-uma-grande-banda-mirabilis"]]
+        ]
+      }
+    ],
+    "2027-01-14": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/5a-feira-da-1a-semana-do-tempo-comum-impar/",
+        "moments": [
+          ["Entrada", ["ergamos-os-nossos-olhos-cantando-antifonas"]],
+          [
+            "Ato penitencial",
+            ["confesso-deus", "senhor-que-vieste-salvar-comunidade-recado"]
+          ],
+          ["Glória", ["gloria-a-deus-3", "gloria-leandro-evaristo"]],
+          ["Salmo", ["salmo-94-95-oxala-ouvisseis-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-jesus-pregava-a-boa-nova-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            ["pao-e-vinho", "recebe-senhor-nossos-dons-leandro-dim"]
+          ],
+          ["Santo", ["santo-jeferson-rodrigo", "santo-hosana"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-irma-miria", "cordeiro-ministerio-amor-e-adoracao"]
+          ],
+          ["Comunhão", ["eu-vim-para-que-tenham-cantando-antifonas"]],
+          ["Final", ["deus-e-bom-e-fiel", "o-que-direi-padre-zezinho"]]
+        ]
+      }
+    ],
+    "2027-01-15": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/6a-feira-da-1a-semana-do-tempo-comum-impar/",
+        "moments": [
+          ["Entrada", ["celebrar", "nos-te-louvamos-juliana-de-paula"]],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-vieste-para-perdoar",
+              "senhor-que-oferecestes-o-vosso-comunidade-recado"
+            ]
+          ],
+          ["Glória", ["gloria-marcus-lima", "gloria-a-deus-nas-alturas"]],
+          ["Salmo", ["salmo-77-78-nao-vos-esquecais-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-um-grande-profeta-salmos-e-aclamacoes-2"]
+          ],
+          [
+            "Ofertório",
+            ["vamos-preparar-a-ceia-coral-palestrina", "grande-e-o-senhor"]
+          ],
+          [
+            "Santo",
+            [
+              "santo-santo-santo-padre-wallison-rodrigues",
+              "santo-gilson-celerino"
+            ]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-ricardo-sabino", "cordeiro-irma-miria"]
+          ],
+          [
+            "Comunhão",
+            [
+              "eis-que-sou-o-pao-da-vida-agnus-dei",
+              "e-comunhao-e-comunhao-coral-palestrina"
+            ]
+          ],
+          [
+            "Final",
+            [
+              "salve-rainha-gen-verde",
+              "salve-rainha-mae-de-deus-marcela-buback"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-01-16": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/sabado-da-1a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            ["celebrar", "de-paz-sao-meus-pensamentos-cantos-liturgicos"]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "kyrie-eleison-senhor-que-sois-a-plenitude",
+              "senhor-que-viestes-salvar-os-coracoes-juliana-moraes"
+            ]
+          ],
+          ["Glória", ["gloria-a-deus-ls", "gloria-a-deus-nas-alturas-2"]],
+          ["Salmo", ["salmo-18-19b-vossas-palavras-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-o-espirito-do-senhor-salmos-e-aclamacoes-2"]
+          ],
+          [
+            "Ofertório",
+            ["eis-os-dons-marcelo-oliveira", "o-tu-que-es-o-senhor"]
+          ],
+          [
+            "Santo",
+            [
+              "senhor-deus-do-universo-marcelo-oliveira",
+              "santo-leandro-evaristo"
+            ]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-douglas-freire", "cordeiro-irma-miria"]
+          ],
+          ["Comunhão", ["um-so-corpo", "vocacao-procuro-abrigo-nos-coracoes"]],
+          ["Final", ["o-senhor-e-rei", "aviagem"]]
+        ]
+      }
+    ],
+    "2027-01-17": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/2o-domingo-do-tempo-comum-ano-b/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "que-toda-a-terra-se-prostre-gilson-celerino",
+              "que-toda-a-terra-se-prostre-marcela-buback"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "kyrie-eleison-danival-santos",
+              "senhor-que-sois-o-caminho-liciana-ponte"
+            ]
+          ],
+          [
+            "Glória",
+            ["gloria-gloria-gloria-a-deus-nos-ceus", "gloria-a-deus-ls"]
+          ],
+          ["Salmo", ["salmo-39-40-eu-disse-eis-que-venho-senhor-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-encontramos-o-messias-cantos-liturgicos"]
+          ],
+          ["Ofertório", ["bendito-seja-deus", "os-dons-que-trago-aqui"]],
+          [
+            "Santo",
+            [
+              "senhor-deus-do-universo-marcelo-oliveira",
+              "santo-ministerio-amor-e-adoracao"
+            ]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-irma-miria", "cordeiro-de-deus-leandro-dim"]
+          ],
+          [
+            "Comunhão",
+            [
+              "jesus-passa-e-o-batista-o-aponta",
+              "sabemos-deus-nos-ama-marcelo-koychi"
+            ]
+          ],
+          ["Final", ["a-alegria-esta-coracao", "ja-e-tempo-de-amar"]]
+        ]
+      }
+    ],
+    "2027-01-18": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/2a-feira-da-2a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "toda-terra-se-prostre-cantando-antifonas",
+              "que-toda-a-terra-se-prostre-marcela-buback"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "kyrie-eleison-danival-santos",
+              "confesso-a-deus-marcus-vinicius-lima"
+            ]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-a-deus-nas-alturas-orar-e-cantar-2",
+              "gloria-oficina-da-musica-liturgica"
+            ]
+          ],
+          ["Salmo", ["salmo-109-110-tu-es-sacerdote-eternamente-mpm"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-a-palavra-do-senhor-e-viva-salmos-e-aclamacoes-2"]
+          ],
+          [
+            "Ofertório",
+            [
+              "missao-e-repertir-flavio-wozniack",
+              "por-vosso-nome-oficina-da-musica-liturgica"
+            ]
+          ],
+          [
+            "Santo",
+            [
+              "santo-ministerio-servos-do-senhor",
+              "senhor-deus-do-universo-marcelo-oliveira"
+            ]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-irma-miria", "cordeiro-ministerio-amor-e-adoracao"]
+          ],
+          [
+            "Comunhão",
+            [
+              "sabemos-deus-nos-ama-marcelo-koychi",
+              "este-e-meu-filho-muito-amado-cf"
+            ]
+          ],
+          [
+            "Final",
+            ["salve-rainha-mae-de-deus-danubia", "quando-o-dia-da-paz-renascer"]
+          ]
+        ]
+      }
+    ],
+    "2027-01-19": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/3a-feira-da-2a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "toda-a-terra-te-adore-2-domingo",
+              "que-toda-a-terra-se-prostre-marcela-buback"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            ["coracao-contrito", "senhor-que-oferecestes-o-vosso"]
+          ],
+          ["Glória", ["gloria-leandro-evaristo", "gloria-amados-por-deus"]],
+          [
+            "Salmo",
+            ["salmo-110-111-o-senhor-se-lembra-sempre-salmos-para-rezar"]
+          ],
+          ["Aclamação ao Evangelho", ["aleluia-que-o-pai-salmos-e-aclamacoes"]],
+          ["Ofertório", ["na-simplicidade", "a-liberdade-havera"]],
+          ["Santo", ["santo-adolfo-temme", "santo-andre-zamur"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-ministerio-amor-e-adoracao", "cordeiro-irma-miria"]
+          ],
+          [
+            "Comunhão",
+            [
+              "preparais-a-minha-frente-cantando-antifonas",
+              "este-e-meu-filho-muito-amado-cf"
+            ]
+          ],
+          ["Final", ["um-novo-caminho", "salve-rainha-mae-de-deus-danubia"]]
+        ]
+      }
+    ],
+    "2027-01-20": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/4a-feira-da-2a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "toda-a-terra-te-adore-2-domingo",
+              "toda-terra-se-prostre-cantando-antifonas"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-sois-o-caminho-liciana-ponte",
+              "confesso-a-deus-marcus-vinicius-lima"
+            ]
+          ],
+          ["Glória", ["gloria-padre-lindomar", "gloria-gloria-ricardo-sabino"]],
+          [
+            "Salmo",
+            ["salmo-109-110-tu-es-sacerdote-eternamente-salmos-para-rezar"]
+          ],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-jesus-pregava-a-boa-nova-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            [
+              "missao-e-repertir-flavio-wozniack",
+              "por-vosso-nome-oficina-da-musica-liturgica"
+            ]
+          ],
+          ["Santo", ["santo-marcelo-oliveira-cr", "santo-andre-zamur"]],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-de-deus-ricardo-sabino",
+              "cordeiro-ministerio-amor-e-adoracao"
+            ]
+          ],
+          [
+            "Comunhão",
+            [
+              "este-e-meu-filho-muito-amado-cf",
+              "sabemos-deus-nos-ama-marcelo-koychi"
+            ]
+          ],
+          [
+            "Final",
+            ["hino-sao-sebastiao-padre-joaozinho", "hino-sao-sebastiao-1"]
+          ]
+        ]
+      }
+    ],
+    "2027-01-21": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/5a-feira-da-2a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "toda-a-terra-te-adore-2-domingo",
+              "que-toda-a-terra-se-prostre-oferenda-de-amor"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            ["senhor-que-vieste-salvar", "kyrie-eleison-adario-cangiani"]
+          ],
+          [
+            "Glória",
+            ["paz-na-terra", "gloria-a-deus-nos-altos-ceus-paz-na-terra"]
+          ],
+          ["Salmo", ["salmo-39-40-eis-que-venho-fazer-com-prazer-paulo-neto"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-jesus-cristo-salvador-arq-goiania"]
+          ],
+          [
+            "Ofertório",
+            [
+              "bendigamos-ao-senhor-marcelo-oliveira",
+              "vamos-preparar-a-ceia-coral-palestrina"
+            ]
+          ],
+          [
+            "Santo",
+            ["santo-ministerio-servos-do-senhor", "santo-adolfo-temme"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-leandro-dim", "cordeiro-amor-e-adoracao"]
+          ],
+          [
+            "Comunhão",
+            [
+              "este-e-meu-filho-muito-amado-cf",
+              "sabemos-deus-nos-ama-marcelo-koychi"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-01-22": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/6a-feira-da-2a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "que-toda-a-terra-se-prostre-marcela-buback",
+              "toda-terra-se-prostre-cantando-antifonas"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-vieste-salvar-comunidade-recado",
+              "confesso-a-deus-cd-na-santa-eucaristia"
+            ]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-oficina-da-musica-liturgica",
+              "gloria-a-deus-nas-alturas-2"
+            ]
+          ],
+          ["Salmo", ["salmo-84-85-a-verdade-e-o-amor-arq-goiania"]],
+          ["Aclamação ao Evangelho", ["aleluia-em-cristo-deus-mpm"]],
+          ["Ofertório", ["licao-de-amor", "os-dons-que-trago-aqui"]],
+          [
+            "Santo",
+            [
+              "santo-ricardo-sabino",
+              "santo-santo-santo-padre-wallison-rodrigues"
+            ]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-leandro-dim", "cordeiro-amor-e-adoracao"]
+          ],
+          [
+            "Comunhão",
+            [
+              "preparais-a-minha-frente-cantando-antifonas",
+              "este-e-meu-filho-muito-amado-cf"
+            ]
+          ],
+          ["Final", ["nova-missao", "hoje-e-tempo-de-louvar"]]
+        ]
+      }
+    ],
+    "2027-01-23": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/sabado-da-2a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "que-toda-a-terra-se-prostre-oferenda-de-amor",
+              "deus-altissimo-marcelo-oliveira"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "tende-compaixao-pe-jose-weber",
+              "em-resgate-de-muitos-marcelo-oliveira"
+            ]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-a-deus-coral-de-nossa-senhora-das-dores",
+              "gloria-a-deus-nas-alturas-2"
+            ]
+          ],
+          [
+            "Salmo",
+            ["salmo-46-47-por-entre-aclamacoes-deus-se-elevou-arq-goiania"]
+          ],
+          [
+            "Ofertório",
+            [
+              "por-vosso-nome-oficina-da-musica-liturgica",
+              "vamos-preparar-a-ceia-coral-palestrina"
+            ]
+          ],
+          ["Santo", ["santo-ministerio-amor-e-adoracao", "santo-andre-zamur"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-irma-miria", "codeiro-de-deus-daniel-de-angeles"]
+          ],
+          [
+            "Comunhão",
+            [
+              "este-e-meu-filho-muito-amado-cf",
+              "sabemos-deus-nos-ama-marcelo-koychi"
+            ]
+          ],
+          ["Final", ["por-uma-grande-banda-mirabilis", "eis-aqui-senhor"]]
+        ]
+      }
+    ],
+    "2027-01-24": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/3o-domingo-do-tempo-comum-ano-b/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "cantai-ao-senhor-salmo-96-eugenio-jorge",
+              "esplendor-majestade-e-beleza-oferenda-de-amor"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            ["senhor-que-vieste-salvar-david-brunorio", "tende-compaixao"]
+          ],
+          ["Glória", ["gloria-marcus-lima", "gloria-gloria-a-deus"]],
+          ["Salmo", ["salmo-24-25-mostrai-me-o-senhor-frutos-da-cruz"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-o-reino-do-ceu-esta-perto-arq-goiania"]
+          ],
+          ["Ofertório", ["cantai-ao-senhor-um-canto-novo"]],
+          ["Santo", ["santo-fatima-souza", "santo-leandro-evaristo"]],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-de-deus-douglas-freire",
+              "cordeiro-ministerio-amor-e-adoracao"
+            ]
+          ],
+          [
+            "Comunhão",
+            [
+              "convertei-vos-e-crede-no-evangelho",
+              "vem-a-mim-e-me-segue-marcus-lima"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-01-25": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/festa-da-conversao-de-sao-paulo-apostolo/",
+        "moments": [
+          [
+            "Entrada",
+            ["vimos-te-louvar-o-senhor", "o-pai-somos-nos-o-povo-eleito"]
+          ],
+          [
+            "Ato penitencial",
+            ["confesso-a-deus-capella-oficial", "confesso-a-deus"]
+          ],
+          [
+            "Glória",
+            ["gloria-a-deus-nas-alturas-shalom", "gloria-amados-por-deus"]
+          ],
+          ["Salmo", ["salmo-116-117-ide-por-todo-o-mundo-o-canto-do-salmo"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-eu-vos-designei-salmos-e-aclamacoes"]
+          ],
+          ["Ofertório", ["licao-de-amor", "bendito-sejais-senhor"]],
+          ["Santo", ["santo-leandro-dim", "santo-pedro-ivan"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-com-shalom", "cordeiro-de-deus-douglas-freire"]
+          ],
+          ["Comunhão", ["perfeita-promessa", "mergulhados-no-misterio"]],
+          ["Final", ["es-razao-jornada", "eu-te-exaltarei-meu-deus"]]
+        ]
+      }
+    ],
+    "2027-01-26": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/memoria-sao-timoteo-e-sao-tito/",
+        "moments": [
+          ["Entrada", ["o-senhor-vai-falar-nos-de-paz", "es-a-nossa-vida"]],
+          ["Ato penitencial", ["confesso-a-deus", "senhor-que-vieste-salvar"]],
+          ["Glória", ["gloria-capella", "paz-na-terra"]],
+          ["Salmo", ["salmo-95-96-anunciai-entre-as-nacoes-marcela-buback"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-o-espirito-do-senhor-salmos-e-aclamacoes-2"]
+          ],
+          ["Ofertório", ["a-hostia-sobre-o-altar", "licao-de-amor"]],
+          ["Santo", ["santo-hosana", "santo-rodolfo-mota-bernardes"]],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-de-deus-gilson-celerino",
+              "codeiro-de-deus-daniel-de-angeles"
+            ]
+          ],
+          ["Comunhão", ["ceia-das-vozes", "pao-da-vida"]],
+          [
+            "Final",
+            ["vida-iluminada-coro-paulus", "louvai-padre-cleidimar-moreira"]
+          ]
+        ]
+      }
+    ],
+    "2027-01-27": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/4a-feira-da-3a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "cantai-ao-senhor-marcelo-oliveira",
+              "cantai-ao-senhor-cantando-antifonas"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-viestes-procurar-quem-estava-perdido",
+              "confesso-a-deus-marcelo-oliveira-2"
+            ]
+          ],
+          [
+            "Glória",
+            ["gloria-gloria-ricardo-sabino", "gloria-leandro-evaristo"]
+          ],
+          ["Salmo", ["salmo-109-110-tu-es-sacerdote-eternamente-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-semente-e-de-deus-paulo-henrique"]
+          ],
+          ["Ofertório", ["muitos-graos-de-trigo", "daqui-do-meu-lugar"]],
+          [
+            "Santo",
+            ["santo-marcelo-oliveira-cr", "santo-ministerio-servos-do-senhor"]
+          ],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-ministerio-amor-e-adoracao",
+              "cordeiro-de-deus-leandro-dim"
+            ]
+          ],
+          ["Comunhão", ["contemplai-a-vossa-face-cantando-a-liturgia"]],
+          ["Final", ["por-uma-grande-banda-mirabilis", "tu-que-renovas"]]
+        ]
+      }
+    ],
+    "2027-01-28": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/5a-feira-da-3a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "cantai-ao-senhor-cantando-antifonas",
+              "esplendor-majestade-e-beleza-oferenda-de-amor"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "confesso-a-deus-louvores-ao-santissimo",
+              "confesso-a-deus-todo-flavio-luiz"
+            ]
+          ],
+          ["Glória", ["gloria-gloria-a-deus", "gloria-marcus-lima"]],
+          [
+            "Salmo",
+            ["salmo-23-24-e-assim-a-geracao-dos-que-buscam-salmos-e-aclamacoes"]
+          ],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-vossa-palavra-e-uma-luz-salmos-e-aclamacoes"]
+          ],
+          ["Ofertório", ["licao-de-amor", "o-tu-que-es-o-senhor"]],
+          [
+            "Santo",
+            ["santo-rodolfo-mota-bernardes", "santo-marcelo-oliveira-cr"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-amor-e-adoracao", "codeiro-de-deus-daniel-de-angeles"]
+          ],
+          ["Comunhão", ["contemplai-a-vossa-face-cantando-a-liturgia"]],
+          ["Final", ["aviagem", "eu-e-minha-casa-serviremos-ao-senhor"]]
+        ]
+      }
+    ],
+    "2027-01-29": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/6a-feira-da-3a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "esplendor-majestade-e-beleza-oferenda-de-amor",
+              "cantai-ao-senhor-marcelo-oliveira"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            ["em-resgate-de-muitos-marcelo-oliveira", "coracao-contrito"]
+          ],
+          [
+            "Glória",
+            ["gloria-gloria-a-deus", "gloria-a-deus-nas-alturas-pe-ney-brasil"]
+          ],
+          ["Salmo", ["salmo-36-37-a-salvacao-de-quem-e-justo-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-gracas-te-dou-o-pai-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            ["na-danca-da-vida", "por-vosso-nome-oficina-da-musica-liturgica"]
+          ],
+          [
+            "Santo",
+            ["santo-santo-santo-padre-wallison-rodrigues", "santo-pedro-ivan"]
+          ],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-de-deus-ricardo-sabino",
+              "cordeiro-de-deus-gilson-celerino"
+            ]
+          ],
+          ["Comunhão", ["contemplai-a-vossa-face-cantando-a-liturgia"]],
+          ["Final", ["faz-chover", "mestre-onde-moras"]]
+        ]
+      }
+    ],
+    "2027-01-30": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/sabado-da-3a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "esplendor-majestade-e-beleza-oferenda-de-amor",
+              "cantai-ao-senhor-marcelo-oliveira"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            ["muito-perdoais", "confesso-a-deus-marcus-vinicius-lima"]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-a-deus-nas-alturas-marcelo-oliveira",
+              "gloria-a-deus-nos-altos-ceus-paz-na-terra"
+            ]
+          ],
+          [
+            "Salmo",
+            ["salmo-lc-1-bendito-seja-o-senhor-deus-salmos-para-rezar"]
+          ],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-deus-o-mundo-tanto-amou-salmos-e-aclamacoes-2"]
+          ],
+          ["Ofertório", ["recebe-senhor-nossa-vida", "muitos-graos-de-trigo"]],
+          ["Santo", ["santo-marcelo-oliveira-cr", "santo-gilson-celerino"]],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-ministerio-amor-e-adoracao",
+              "cordeiro-de-deus-leandro-dim"
+            ]
+          ],
+          ["Comunhão", ["contemplai-a-vossa-face-cantando-a-liturgia"]],
+          ["Final", ["eu-te-exaltarei-meu-deus", "a-alegria-esta-coracao"]]
+        ]
+      }
+    ],
+    "2027-01-31": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/4o-domingo-do-tempo-comum-ano-b/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "salvai-nos-senhor-nosso-deus-cantando-a-liturgia",
+              "salvai-nos-senhor-nosso-deus-oferenda-de-amor"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            ["senhor-que-viestes-procurar-quem-estava-perdido", "confessemos"]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-a-deus-nas-alturas-irma-miria",
+              "gloria-a-deus-nas-alturas-pe-ney-brasil"
+            ]
+          ],
+          ["Salmo", ["salmo-94-95-nao-fecheis-o-coracao-salmodiai"]],
+          ["Aclamação ao Evangelho", ["aleluia-o-povo-que-jazia-arq-goiania"]],
+          [
+            "Ofertório",
+            ["a-mesa-santa-que-preparamos", "missao-e-repertir-flavio-wozniack"]
+          ],
+          ["Santo", ["santo-ricardo-sabino", "santo-marcelo-oliveira-cr"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-irma-miria", "cordeiro-de-deus-douglas-freire"]
+          ],
+          ["Comunhão", ["eis-um-novo-ensinamento", "eu-sei-quem-tu-es"]],
+          ["Final", ["ou-santos-ou-nada", "deus-e-bom-e-fiel"]]
+        ]
+      }
+    ],
+    "2027-02-01": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/2a-feira-da-4a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "salvai-nos-senhor-nosso-deus-cantando-a-liturgia",
+              "gloriai-vos-em-seu-nome-que-e-santo-cantando-antifonas"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-oferecestes-o-vosso-comunidade-recado",
+              "confesso-deus"
+            ]
+          ],
+          ["Glória", ["gloria-a-deus-nas-alturas", "gloria-a-deus-3"]],
+          ["Salmo", ["salmo-30-31-fortalecei-os-coracoes-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-um-grande-profeta-salmos-e-aclamacoes-2"]
+          ],
+          ["Ofertório", ["o-tu-que-es-o-senhor", "quero-dar-deste-meu-pao"]],
+          [
+            "Santo",
+            ["santo-padre-pedro-brito-guimaraes", "santo-jeferson-rodrigo"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-douglas-freire", "cordeiro-de-deus-leandro-dim"]
+          ],
+          [
+            "Comunhão",
+            ["mostrai-serena-a-vossa-face-paulo-neto", "bem-aventurados"]
+          ],
+          ["Final", ["nova-missao", "te-amarei"]]
+        ]
+      }
+    ],
+    "2027-02-02": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/festa-da-apresentacao-do-senhor/",
+        "moments": [
+          [
+            "Entrada",
+            ["ate-os-confins-da-terr-marcelo-oliveira", "cristo-luz"]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-viestes-salvar-os-coracoes-juliana-moraes",
+              "tende-compaixao-pe-jose-weber"
+            ]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-gloria-gloria-a-deus-nos-ceus",
+              "gloria-a-deus-coral-de-nossa-senhora-das-dores"
+            ]
+          ],
+          ["Salmo", ["salmo-23-24-o-rei-da-gloria-e-o-senhor-paulo-neto"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-sois-a-luz-que-brilhara-para-os-gentios"]
+          ],
+          ["Ofertório", ["brilhe-a-vossa-luz"]],
+          [
+            "Santo",
+            ["santo-rodolfo-mota-bernardes", "santo-ministerio-amor-e-adoracao"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-gilson-celerino", "cordeiro-amor-e-adoracao"]
+          ],
+          ["Comunhão", ["sim-eu-quero", "luz-que-vem-do-alto"]],
+          ["Final", ["cantico-de-simeao"]]
+        ]
+      }
+    ],
+    "2027-02-03": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/4a-feira-da-4a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "salvai-nos-senhor-nosso-deus-cantando-antifonas",
+              "salvai-nos-senhor-nosso-deus-cantando-a-liturgia"
+            ]
+          ],
+          ["Ato penitencial", ["confessemos", "tende-compaixao-pe-jose-weber"]],
+          ["Glória", ["gloria-a-deus-nas-alturas", "gloria-capella"]],
+          [
+            "Salmo",
+            ["salmo-102-103-o-amor-do-senhor-por-quem-o-respeita-arq-goiania"]
+          ],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-minhas-ovelhas-escutam-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            ["vamos-preparar-a-ceia-coral-palestrina", "bendito-seja-deus"]
+          ],
+          ["Santo", ["santo-leandro-evaristo", "santo-leo-mantovani"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-ministerio-amor-e-adoracao", "cordeiro-irma-miria"]
+          ],
+          [
+            "Comunhão",
+            ["bem-aventurados", "mostrai-serena-a-vossa-face-paulo-neto"]
+          ],
+          ["Final", ["segura-na-mao-de-deus", "por-uma-grande-banda-mirabilis"]]
+        ]
+      }
+    ],
+    "2027-02-04": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/5a-feira-da-4a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "salvai-nos-senhor-nosso-deus-oferenda-de-amor",
+              "gloriai-vos-em-seu-nome-que-e-santo-cantando-antifonas"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "confesso-a-deus-todo",
+              "senhor-que-viestes-salvar-oficina-da-musica-liturgica"
+            ]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-gloria-ricardo-sabino",
+              "gloria-oficina-da-musica-liturgica"
+            ]
+          ],
+          ["Salmo", ["salmo-47-48-recordamos-o-senhor-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-convertei-vos-e-crede-no-evangelho-salmos-e-aclamacoes"]
+          ],
+          ["Ofertório", ["os-dons-que-trago-aqui", "pao-e-vinho"]],
+          ["Santo", ["santo-hosana", "santo-leo-mantovani"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-amor-e-adoracao", "cordeiro-de-deus-gilson-celerino"]
+          ],
+          [
+            "Comunhão",
+            ["mostrai-serena-a-vossa-face-paulo-neto", "bem-aventurados"]
+          ],
+          ["Final", ["deixa-a-luz-do-ceu-entrar", "ja-e-tempo-de-amar"]]
+        ]
+      }
+    ],
+    "2027-02-05": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/6a-feira-da-4a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "salvai-nos-senhor-nosso-deus-oferenda-de-amor",
+              "salvai-nos-senhor-nosso-deus-cantando-a-liturgia"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "confessemos",
+              "senhor-que-viestes-nao-para-condenar-mas-para-perdoar"
+            ]
+          ],
+          ["Glória", ["gloria-a-deus-nas-alturas", "gloria-2"]],
+          ["Salmo", ["salmo-26-o-senhor-e-minha-luz-e-salvacao-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-felizes-os-que-observam-cantos-liturgicos"]
+          ],
+          [
+            "Ofertório",
+            ["eis-os-dons-marcelo-oliveira", "bendito-seja-deus-pai"]
+          ],
+          [
+            "Santo",
+            ["santo-marcelo-oliveira-cr", "santo-ministerio-servos-do-senhor"]
+          ],
+          ["Cordeiro de Deus", ["cordeiro-irma-miria", "cordeiro-com-shalom"]],
+          [
+            "Comunhão",
+            ["bem-aventurados", "mostrai-serena-a-vossa-face-paulo-neto"]
+          ],
+          ["Final", ["ja-e-tempo-de-amar", "segura-na-mao-de-deus"]]
+        ]
+      }
+    ],
+    "2027-02-06": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/sabado-da-4a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "salvai-nos-senhor-nosso-deus-cantando-antifonas",
+              "salvai-nos-senhor-nosso-deus-cantando-a-liturgia"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-viestes-nao-para-condenar-mas-para-perdoar",
+              "senhor-que-vieste-para-perdoar"
+            ]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-a-deus-coral-de-nossa-senhora-das-dores",
+              "gloria-a-deus-nos-altos-ceus-paz-na-terra"
+            ]
+          ],
+          [
+            "Salmo",
+            ["salmo-22-23-o-senhor-e-o-pastor-que-me-conduz-arq-goiania"]
+          ],
+          ["Aclamação ao Evangelho", ["aleluia-minhas-ovelhas-escutam-mpm"]],
+          ["Ofertório", ["grande-e-o-senhor", "estar-em-tuas-maos"]],
+          ["Santo", ["santo-leandro-dim", "santo-leo-mantovani"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-ministerio-amor-e-adoracao", "cordeiro-com-shalom"]
+          ],
+          [
+            "Comunhão",
+            ["mostrai-serena-a-vossa-face-paulo-neto", "bem-aventurados"]
+          ],
+          ["Final", ["o-senhor-e-rei", "vida-iluminada-coro-paulus"]]
+        ]
+      }
+    ],
+    "2027-02-07": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/5o-domingo-do-tempo-comum-ano-b/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "toda-a-terra-te-adore-5-domingo",
+              "o-senhor-e-o-nosso-deus-oferenda-de-amor"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-viestes-procurar-quem-estava-perdido",
+              "confesso-a-deus-todo-flavio-luiz"
+            ]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-a-deus-nas-alturas-orar-e-cantar-2",
+              "gloria-gloria-a-deus"
+            ]
+          ],
+          [
+            "Salmo",
+            ["salmo-146-147-louvai-a-deus-porque-ele-e-bom-paulo-neto"]
+          ],
+          [
+            "Aclamação ao Evangelho",
+            ["aclamacao-o-cristo-tomou-sobre-arq-goiania"]
+          ],
+          [
+            "Ofertório",
+            ["bendito-sejais-coral-palestrina", "os-dons-que-trago-aqui"]
+          ],
+          ["Santo", ["santo-andre-zamur", "santo-rodolfo-mota-bernardes"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-ricardo-sabino", "cordeiro-irma-miria"]
+          ],
+          [
+            "Comunhão",
+            [
+              "vamos-tambem-a-outros-lugares",
+              "jesus-nos-disse-sois-o-sal-da-terra"
+            ]
+          ],
+          ["Final", ["mestre-onde-moras", "segura-na-mao-de-deus"]]
+        ]
+      }
+    ],
+    "2027-02-08": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/2a-feira-da-5a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "entrai-inclinai-vos-e-prostrai-vos-cantando-a-liturgia",
+              "o-senhor-e-o-nosso-deus-oferenda-de-amor"
+            ]
+          ],
+          ["Ato penitencial", ["senhor-que-vieste-salvar", "kyrie-eleison"]],
+          [
+            "Glória",
+            [
+              "gloria-amados-por-deus",
+              "gloria-a-deus-nas-alturas-orar-e-cantar-2"
+            ]
+          ],
+          ["Salmo", ["salmo-103-104-alegre-se-o-senhor-salmos-para-rezar"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-jesus-pregava-a-boa-nova-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            ["por-vosso-nome-oficina-da-musica-liturgica", "na-danca-da-vida"]
+          ],
+          [
+            "Santo",
+            ["santo-fatima-souza", "santo-ministerio-servos-do-senhor"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-irma-miria", "cordeiro-de-deus-gilson-celerino"]
+          ],
+          [
+            "Comunhão",
+            [
+              "sal-da-terra-e-luz-do-mundo-marcelo-koychi",
+              "demos-gracas-ao-senhor-cantando-antifonas"
+            ]
+          ],
+          [
+            "Final",
+            ["salve-rainha-mae-de-deus-danubia", "a-alegria-esta-coracao"]
+          ]
+        ]
+      }
+    ],
+    "2027-02-09": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/3a-feira-da-5a-semana-do-tempo-comum-impar/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "entrai-inclinai-vos-e-prostrai-vos-cantando-a-liturgia",
+              "o-senhor-e-o-nosso-deus-oferenda-de-amor"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-viestes-salvar-os-coracoes-juliana-moraes",
+              "coracao-contrito"
+            ]
+          ],
+          [
+            "Glória",
+            [
+              "gloria-a-deus-nas-alturas-orar-e-cantar",
+              "gloria-a-deus-nas-alturas-2"
+            ]
+          ],
+          ["Salmo", ["salmo-8,4-o-senhor-nosso-deus-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["aleluia-inclinai-meu-coracao-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            ["o-tu-que-es-o-senhor", "eis-os-dons-marcelo-oliveira"]
+          ],
+          ["Santo", ["santo-adolfo-temme", "santo-leo-mantovani"]],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-com-shalom", "cordeiro-de-deus-douglas-freire"]
+          ],
+          [
+            "Comunhão",
+            [
+              "demos-gracas-ao-senhor-cantando-antifonas",
+              "demos-gracas-ao-senhor-paulo-neto"
+            ]
+          ],
+          ["Final", ["vem-vem-louvar", "desde-o-nascer-ao-por-do-sol"]]
+        ]
+      }
+    ],
+    "2027-02-10": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/quarta-feira-de-cinzas/",
+        "moments": [
+          [
+            "Entrada",
+            ["e-agora-o-tempo-favoravel", "senhor-eis-aqui-o-teu-povo"]
+          ],
+          [
+            "Salmo",
+            ["salmo-50-51-misericordia-o-senhor-pois-pecamos-paulo-neto"]
+          ],
+          [
+            "Aclamação ao Evangelho",
+            ["louvor-e-gloria-oxala-ouvisseis-arq-goiania"]
+          ],
+          [
+            "Imposição das cinzas",
+            ["lembra-te-que-es-po", "troquemos-nossa-veste-marcelo-oliveia"]
+          ],
+          ["Ofertório", ["nossos-dons-apresentamos", "recebe-deus-amigo"]],
+          [
+            "Santo",
+            [
+              "santo-gilson-celerino",
+              "santo-santo-santo-padre-wallison-rodrigues"
+            ]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-amor-e-adoracao", "cordeiro-com-shalom"]
+          ],
+          [
+            "Comunhão",
+            [
+              "o-que-medita-dia-e-noite-na-lei-do-senhor",
+              "quando-orardes-marcus-lima"
+            ]
+          ],
+          [
+            "Final",
+            [
+              "lembra-senhor-o-teu-amor",
+              "senhor-tende-compaixão-wallison-rodrigues"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-11": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/5a-feira-depois-das-cinzas/",
+        "moments": [
+          [
+            "Entrada",
+            ["volta-meu-povo-ao-teu-senhor", "e-agora-o-tempo-favoravel"]
+          ],
+          [
+            "Ato penitencial",
+            ["senhor-que-na-agua-e-no-espirito-david-brunorio", "kyrie-eleison"]
+          ],
+          ["Salmo", ["salmo-1-e-feliz-quem-a-deus-se-confia-entoai-louvores"]],
+          ["Aclamação ao Evangelho", ["gloria-a-vos-convertei-vos-paulo-neto"]],
+          [
+            "Ofertório",
+            ["a-abstinencia-quaresmal", "este-sacrificio-de-louvor"]
+          ],
+          [
+            "Santo",
+            ["santo-ministerio-servos-do-senhor", "santo-cantando-antifonas"]
+          ],
+          [
+            "Cordeiro de Deus",
+            [
+              "codeiro-de-deus-daniel-de-angeles",
+              "cordeiro-de-deus-ricardo-sabino"
+            ]
+          ],
+          [
+            "Comunhão",
+            ["agora-o-tempo-se-cumpriu", "no-deserto-da-vida-marcus-lima"]
+          ],
+          [
+            "Final",
+            [
+              "senhor-tende-compaixão-wallison-rodrigues",
+              "lembra-senhor-o-teu-amor"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-12": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/6a-feira-depois-das-cinzas/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "volta-meu-povo-ao-teu-senhor",
+              "sois-o-senhor-nosso-deus-marcelo-oliveira"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "tende-compaixao-de-nos-marcus-lima",
+              "confessemos-os-nossos-pecados-jake-trevisan"
+            ]
+          ],
+          ["Salmo", ["salmo-50-51-o-senhor-nao-desprezeis-pocket-terco"]],
+          [
+            "Aclamação ao Evangelho",
+            ["salve-cristo-luz-buscai-o-bem-paulo-neto"]
+          ],
+          [
+            "Ofertório",
+            ["a-abstinencia-quaresmal", "o-vosso-coracao-de-pedra-paulus"]
+          ],
+          [
+            "Santo",
+            ["santo-cantando-antifonas", "santo-ministerio-servos-do-senhor"]
+          ],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-de-deus-ricardo-sabino",
+              "cordeiro-de-deus-douglas-freire"
+            ]
+          ],
+          [
+            "Comunhão",
+            [
+              "caminharei-na-presenca-do-senhor-ewerton-aires",
+              "agora-o-tempo-se-cumpriu"
+            ]
+          ],
+          [
+            "Final",
+            [
+              "senhor-tende-compaixão-wallison-rodrigues",
+              "lembra-senhor-o-teu-amor"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-13": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/sabado-depois-das-cinzas/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "sois-o-senhor-nosso-deus-marcelo-oliveira",
+              "o-deus-tu-tens-compaixao-gilson-celerino"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-fazeis-passar-da-morte-daniel-de-angeles",
+              "senhor-que-viestes-salvar"
+            ]
+          ],
+          ["Salmo", ["salmo-85-86-ensinai-me-os-vossos-caminhos-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["gloria-a-vos-senhor-nao-quero-a-paulo-neto"]
+          ],
+          ["Ofertório", ["escuta-senhor", "bendito-és-tu-o-deus-criador"]],
+          [
+            "Santo",
+            ["santo-cantando-antifonas", "santo-ministerio-servos-do-senhor"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-ricardo-sabino", "cordeiro-com-shalom"]
+          ],
+          [
+            "Comunhão",
+            ["agora-o-tempo-se-cumpriu", "no-deserto-da-vida-marcus-lima"]
+          ],
+          [
+            "Final",
+            [
+              "lembra-senhor-o-teu-amor",
+              "senhor-tende-compaixão-wallison-rodrigues"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-14": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/1o-domingo-da-quaresma-ano-b/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "quando-meu-servo-chamar-cantando-antifonas",
+              "quando-meu-servo-chamar-frei-wanderson"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "tende-compaixao-2",
+              "senhor-que-viestes-salvar-oficina-da-musica-liturgica"
+            ]
+          ],
+          ["Salmo", ["salmo-24-25-verdade-e-amor-paulo-neto"]],
+          ["Aclamação ao Evangelho", ["gloria-vos-o-cristo-ano-b"]],
+          ["Ofertório", ["escuta-senhor", "nossos-dons-apresentamos"]],
+          [
+            "Santo",
+            ["santo-ministerio-servos-do-senhor", "santo-cantando-antifonas"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-ministerio-amor-e-adoracao", "cordeiro-com-shalom"]
+          ],
+          [
+            "Comunhão",
+            ["conversao-capella-oficial", "o-senhor-te-cobrira-frei-wanderson"]
+          ],
+          [
+            "Final",
+            [
+              "senhor-tende-compaixão-wallison-rodrigues",
+              "lembra-senhor-o-teu-amor"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-15": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/2a-feira-da-1a-semana-da-quaresma/",
+        "moments": [
+          ["Entrada", ["canto-da-conversao", "no-senhor-esta-a-misericordia"]],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-nos-mandastes-com-recado",
+              "tende-compaixao-de-nos-marcus-lima"
+            ]
+          ],
+          ["Salmo", ["salmo-18-19-o-senhor-vossas-palavras-marcela-buback"]],
+          [
+            "Aclamação ao Evangelho",
+            ["salve-cristo-luz-da-vida-companheiro-salmos-e-aclamacoes"]
+          ],
+          ["Ofertório", ["se-bendito-senhor", "queremos-oferecer"]],
+          [
+            "Santo",
+            ["santo-cantando-antifonas", "santo-ministerio-servos-do-senhor"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-amor-e-adoracao", "cordeiro-de-deus-leandro-dim"]
+          ],
+          [
+            "Comunhão",
+            [
+              "vosso-jejum-esmola-e-oracao",
+              "vem-o-meu-povo-partilhar-da-minha-mesa"
+            ]
+          ],
+          [
+            "Final",
+            [
+              "lembra-senhor-o-teu-amor",
+              "senhor-tende-compaixão-wallison-rodrigues"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-16": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/3a-feira-da-1a-semana-da-quaresma/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "acolhe-o-deus-o-nosso-canto",
+              "deus-fiel-guarda-sempre-sua-alianca-ewerton-aires"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            ["senhor-que-nos-mandastes-perdoar-nos-cf", "tende-compaixao-2"]
+          ],
+          ["Salmo", ["salmo-33-34-o-senhor-liberta-os-justos-arq-goiania"]],
+          ["Aclamação ao Evangelho", ["gloria-a-cristo-salmos-e-aclamacoes"]],
+          [
+            "Ofertório",
+            ["bendito-és-tu-o-deus-criador", "pela-compaixao-tocados"]
+          ],
+          [
+            "Santo",
+            ["santo-cantando-antifonas", "santo-ministerio-servos-do-senhor"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-irma-miria", "cordeiro-de-deus-ricardo-sabino"]
+          ],
+          [
+            "Comunhão",
+            [
+              "vosso-jejum-esmola-e-oracao",
+              "caminharei-na-presenca-do-senhor-ewerton-aires"
+            ]
+          ],
+          [
+            "Final",
+            [
+              "lembra-senhor-o-teu-amor",
+              "senhor-tende-compaixão-wallison-rodrigues"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-17": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/4a-feira-da-1a-semana-da-quaresma/",
+        "moments": [
+          ["Entrada", ["canto-da-conversao", "lembra-senhor-o-teu-amor"]],
+          [
+            "Ato penitencial",
+            [
+              "confessemos-os-nossos-pecados-jake-trevisan",
+              "confesso-a-deus-marcelo-oliveira"
+            ]
+          ],
+          ["Salmo", ["salmo-50-51-o-senhor-nao-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["jesus-cristo-sois-bendito-gilson-pedrosa"]
+          ],
+          [
+            "Ofertório",
+            ["pela-compaixao-tocados", "este-sacrificio-de-louvor"]
+          ],
+          [
+            "Santo",
+            ["santo-ministerio-servos-do-senhor", "santo-cantando-antifonas"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-douglas-freire", "cordeiro-irma-miria"]
+          ],
+          [
+            "Comunhão",
+            [
+              "vosso-jejum-esmola-e-oracao",
+              "vem-o-meu-povo-partilhar-da-minha-mesa"
+            ]
+          ],
+          [
+            "Final",
+            [
+              "senhor-tende-compaixão-wallison-rodrigues",
+              "lembra-senhor-o-teu-amor"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-18": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/5a-feira-da-1a-semana-da-quaresma/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "no-senhor-esta-a-misericordia",
+              "deus-fiel-guarda-sempre-sua-alianca-ewerton-aires"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "confesso-a-deus-louvores-ao-santissimo",
+              "senhor-que-nos-mandastes"
+            ]
+          ],
+          ["Salmo", ["salmo-137-138-naquele-dia-em-que-gritei-marcela-buback"]],
+          [
+            "Aclamação ao Evangelho",
+            ["salve-o-cristo-criai-em-mim-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            ["somos-guardados-para-a-salvacao-marcus-lima", "se-bendito-senhor"]
+          ],
+          [
+            "Santo",
+            ["santo-cantando-antifonas", "santo-ministerio-servos-do-senhor"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-de-deus-ricardo-sabino", "cordeiro-de-deus-leandro-dim"]
+          ],
+          [
+            "Comunhão",
+            [
+              "caminharei-na-presenca-do-senhor-ewerton-aires",
+              "no-deserto-da-vida-marcus-lima"
+            ]
+          ],
+          [
+            "Final",
+            [
+              "senhor-tende-compaixão-wallison-rodrigues",
+              "lembra-senhor-o-teu-amor"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-19": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/6a-feira-da-1a-semana-da-quaresma/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "pecamos-contra-vos-marcus-vinicius-lima",
+              "e-agora-o-tempo-favoravel"
+            ]
+          ],
+          ["Ato penitencial", ["coracao-contrito", "tende-compaixao-2"]],
+          ["Salmo", ["salmo-129-130-se-levardes-em-conta-pocket-terco"]],
+          [
+            "Aclamação ao Evangelho",
+            ["salve-o-cristo-lancai-para-bem-paulo-neto"]
+          ],
+          ["Ofertório", ["recebe-deus-amigo", "aceita-senhor-com-prazer"]],
+          [
+            "Santo",
+            ["santo-ministerio-servos-do-senhor", "santo-cantando-antifonas"]
+          ],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-de-deus-gilson-celerino",
+              "cordeiro-ministerio-amor-e-adoracao"
+            ]
+          ],
+          [
+            "Comunhão",
+            [
+              "vem-o-meu-povo-partilhar-da-minha-mesa",
+              "no-deserto-da-vida-marcus-lima"
+            ]
+          ],
+          [
+            "Final",
+            [
+              "senhor-tende-compaixão-wallison-rodrigues",
+              "lembra-senhor-o-teu-amor"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-20": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/sabado-da-1a-semana-da-quaresma/",
+        "moments": [
+          ["Entrada", ["canto-da-conversao", "eis-o-tempo-de-conversao"]],
+          [
+            "Ato penitencial",
+            ["tende-compaixao", "senhor-que-nos-mandastes-perdoar-nos-cf"]
+          ],
+          [
+            "Salmo",
+            ["salmo-118-119-feliz-e-quem-na-lei-do-senhor-salmos-e-aclamacoes"]
+          ],
+          ["Aclamação ao Evangelho", ["salve-o-cristo-eis-o-tempo-paulo-neto"]],
+          [
+            "Ofertório",
+            ["este-sacrificio-de-louvor", "a-abstinencia-quaresmal"]
+          ],
+          [
+            "Santo",
+            ["santo-ministerio-servos-do-senhor", "santo-cantando-antifonas"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-ministerio-amor-e-adoracao", "cordeiro-irma-miria"]
+          ],
+          [
+            "Comunhão",
+            [
+              "no-deserto-da-vida-marcus-lima",
+              "vem-o-meu-povo-partilhar-da-minha-mesa"
+            ]
+          ],
+          [
+            "Final",
+            [
+              "lembra-senhor-o-teu-amor",
+              "senhor-tende-compaixão-wallison-rodrigues"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-21": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/2o-domingo-da-quaresma-ano-b/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "lembrai-vos-senhor-cantando-antifonas",
+              "meu-coracao-disse-pe-silvio-milanez"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            ["senhor-que-nos-mandastes-com-recado", "coracao-contrito"]
+          ],
+          ["Salmo", ["salmo-115-116b-andarei-na-presenca-paulo-neto"]],
+          [
+            "Aclamação ao Evangelho",
+            ["louvor-a-vós-o-cristo-gilson-celerino-ano-b"]
+          ],
+          ["Ofertório", ["escuta-senhor", "pra-sempre-se-bendito"]],
+          [
+            "Santo",
+            ["santo-cantando-antifonas", "santo-ministerio-servos-do-senhor"]
+          ],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-de-deus-leandro-dim",
+              "codeiro-de-deus-daniel-de-angeles"
+            ]
+          ],
+          [
+            "Comunhão",
+            [
+              "este-e-o-meu-filho-cantando-antifonas",
+              "este-e-o-meu-filho-pe-silvio-milanez"
+            ]
+          ],
+          [
+            "Final",
+            [
+              "lembra-senhor-o-teu-amor",
+              "senhor-tende-compaixão-wallison-rodrigues"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-22": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/festa-da-catedra-de-sao-pedro-apostolo/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "eis-os-santos-oficina-da-musica-liturgica",
+              "com-pedro-e-com-paulo"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            ["senhor-que-sois-o-caminho-que", "confesso-a-deus-ricardo-sabino"]
+          ],
+          ["Glória", ["gloria-amados-por-deus", "oh-oh-gloria-shalom"]],
+          ["Salmo", ["salmo-22-23-o-senhor-e-o-pastor-que-me-conduz-mpm"]],
+          ["Aclamação ao Evangelho", ["aleluia-tu-es-pedro-coral-palestrina"]],
+          ["Ofertório", ["quem-nos-separara", "bendito-seja-deus-pai"]],
+          [
+            "Santo",
+            ["santo-cantando-antifonas", "santo-ministerio-servos-do-senhor"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-com-shalom", "cordeiro-ministerio-amor-e-adoracao"]
+          ],
+          ["Comunhão", ["tu-es-pedro-marcelo-oliveira"]],
+          ["Final", ["aleluia-aleluia", "a-edificar-a-igreja"]]
+        ]
+      }
+    ],
+    "2027-02-23": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/3a-feira-da-2a-semana-da-quaresma/",
+        "moments": [
+          ["Entrada", ["canto-da-conversao", "volta-meu-povo-ao-teu-senhor"]],
+          [
+            "Ato penitencial",
+            [
+              "confesso-a-deus-cd-na-santa-eucaristia",
+              "senhor-que-fazeis-passar-da-morte-andre-zamur"
+            ]
+          ],
+          ["Salmo", ["salmo-49-50-a-todos-que-procedem-arq-goiania"]],
+          [
+            "Aclamação ao Evangelho",
+            ["salve-o-cristo-lancai-para-bem-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            [
+              "este-sacrificio-de-louvor",
+              "criai-em-nos-um-coracao-que-seja-puro"
+            ]
+          ],
+          [
+            "Santo",
+            ["santo-ministerio-servos-do-senhor", "santo-cantando-antifonas"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-irma-miria", "cordeiro-de-deus-douglas-freire"]
+          ],
+          [
+            "Comunhão",
+            [
+              "vem-o-meu-povo-partilhar-da-minha-mesa",
+              "vosso-jejum-esmola-e-oracao"
+            ]
+          ],
+          [
+            "Final",
+            [
+              "lembra-senhor-o-teu-amor",
+              "senhor-tende-compaixão-wallison-rodrigues"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-24": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/4a-feira-da-2a-semana-da-quaresma/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "e-agora-o-tempo-favoravel",
+              "senhor-tende-compaixão-wallison-rodrigues"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-na-agua-e-no-espirito-david-brunorio",
+              "confesso-a-deus"
+            ]
+          ],
+          ["Salmo", ["salmo-30-salvai-me-pela-vossa-compaixao-marcela-buback"]],
+          ["Aclamação ao Evangelho", ["salve-cristo-luz-salmos-e-aclamacoes"]],
+          ["Ofertório", ["aceita-senhor-com-prazer", "recebe-deus-amigo"]],
+          [
+            "Santo",
+            ["santo-cantando-antifonas", "santo-ministerio-servos-do-senhor"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-amor-e-adoracao", "cordeiro-de-deus-douglas-freire"]
+          ],
+          [
+            "Comunhão",
+            ["no-deserto-da-vida-marcus-lima", "vosso-jejum-esmola-e-oracao"]
+          ],
+          [
+            "Final",
+            [
+              "senhor-tende-compaixão-wallison-rodrigues",
+              "lembra-senhor-o-teu-amor"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-25": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/5a-feira-da-2a-semana-da-quaresma/",
+        "moments": [
+          ["Entrada", ["novo-exodo-se-faz", "acolhe-o-deus-o-nosso-canto"]],
+          [
+            "Ato penitencial",
+            [
+              "senhor-que-nos-mandastes-com-recado",
+              "senhor-que-viestes-salvar-oficina-da-musica-liturgica"
+            ]
+          ],
+          ["Salmo", ["salmo-1-e-feliz-quem-a-deus-se-confia-paulo-neto-2"]],
+          [
+            "Aclamação ao Evangelho",
+            ["gloria-a-cristo-felizes-os-que-observam-paulo-neto"]
+          ],
+          [
+            "Ofertório",
+            [
+              "somos-guardados-para-a-salvacao-marcus-lima",
+              "criai-em-nos-um-coracao-que-seja-puro"
+            ]
+          ],
+          [
+            "Santo",
+            ["santo-ministerio-servos-do-senhor", "santo-cantando-antifonas"]
+          ],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-de-deus-douglas-freire",
+              "cordeiro-de-deus-ricardo-sabino"
+            ]
+          ],
+          [
+            "Comunhão",
+            ["vosso-jejum-esmola-e-oracao", "agora-o-tempo-se-cumpriu"]
+          ],
+          [
+            "Final",
+            [
+              "lembra-senhor-o-teu-amor",
+              "senhor-tende-compaixão-wallison-rodrigues"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-26": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/6a-feira-da-2a-semana-da-quaresma/",
+        "moments": [
+          ["Entrada", ["eis-o-tempo-de-conversao", "canto-da-conversao"]],
+          [
+            "Ato penitencial",
+            ["confesso-a-deus-marcelo-oliveira-2", "senhor-que-nos-mandastes"]
+          ],
+          ["Salmo", ["salmo-104-105-lembrai-sempre-as-maravilhas-arq-goiania"]],
+          ["Aclamação ao Evangelho", ["jesus-cristo-deus-o-mundo-paulo-neto"]],
+          ["Ofertório", ["a-abstinencia-quaresmal", "pra-sempre-se-bendito"]],
+          [
+            "Santo",
+            ["santo-cantando-antifonas", "santo-ministerio-servos-do-senhor"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-irma-miria", "cordeiro-ministerio-amor-e-adoracao"]
+          ],
+          [
+            "Comunhão",
+            [
+              "vem-o-meu-povo-partilhar-da-minha-mesa",
+              "caminharei-na-presenca-do-senhor-ewerton-aires"
+            ]
+          ],
+          [
+            "Final",
+            [
+              "senhor-tende-compaixão-wallison-rodrigues",
+              "lembra-senhor-o-teu-amor"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-27": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/sabado-da-2a-semana-da-quaresma/",
+        "moments": [
+          ["Entrada", ["canto-da-conversao", "no-senhor-esta-a-misericordia"]],
+          [
+            "Ato penitencial",
+            ["coracao-contrito", "senhor-que-vieste-salvar-david-brunorio"]
+          ],
+          [
+            "Salmo",
+            ["salmo-102-103-o-senhor-e-indulgente-e-favoravel-marcela-buback"]
+          ],
+          [
+            "Aclamação ao Evangelho",
+            ["salve-o-cristo-imagem-vou-voltar-salmos-e-aclamacoes"]
+          ],
+          [
+            "Ofertório",
+            ["a-abstinencia-quaresmal", "o-vosso-coracao-de-pedra-paulus"]
+          ],
+          [
+            "Santo",
+            ["santo-cantando-antifonas", "santo-ministerio-servos-do-senhor"]
+          ],
+          [
+            "Cordeiro de Deus",
+            ["cordeiro-com-shalom", "codeiro-de-deus-daniel-de-angeles"]
+          ],
+          [
+            "Comunhão",
+            ["agora-o-tempo-se-cumpriu", "no-deserto-da-vida-marcus-lima"]
+          ],
+          [
+            "Final",
+            [
+              "lembra-senhor-o-teu-amor",
+              "senhor-tende-compaixão-wallison-rodrigues"
+            ]
+          ]
+        ]
+      }
+    ],
+    "2027-02-28": [
+      {
+        "name": "",
+        "url": "https://musicasparamissa.com.br/sugestoes-para/3o-domingo-da-quaresma-ano-b/",
+        "moments": [
+          [
+            "Entrada",
+            [
+              "tenho-os-olhos-sempre-fitos-cantando-antifonas",
+              "tenho-os-olhos-sempre-fitos-gilson-celerino"
+            ]
+          ],
+          [
+            "Ato penitencial",
+            [
+              "confesso-a-deus-todo-flavio-luiz",
+              "confessemos-os-nossos-pecados-jake-trevisan"
+            ]
+          ],
+          ["Salmo", ["salmo-18-senhor-tens-palavras-de-vida-paulo-thayssa"]],
+          ["Aclamação ao Evangelho", ["gloria-e-louvor-a-vos-paulo-neto"]],
+          [
+            "Ofertório",
+            ["bendito-és-tu-o-deus-criador", "o-vosso-coracao-de-pedra-paulus"]
+          ],
+          [
+            "Santo",
+            ["santo-cantando-antifonas", "santo-ministerio-servos-do-senhor"]
+          ],
+          [
+            "Cordeiro de Deus",
+            [
+              "cordeiro-ministerio-amor-e-adoracao",
+              "cordeiro-de-deus-douglas-freire"
+            ]
+          ],
+          [
+            "Comunhão",
+            ["conversao-capella-oficial", "ate-o-passaro-frei-wanderson"]
+          ],
+          [
+            "Final",
+            [
+              "senhor-tende-compaixão-wallison-rodrigues",
+              "lembra-senhor-o-teu-amor"
+            ]
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -8,7 +8,6 @@ import {
   parseIsoDate,
   todayIso,
 } from "../utils/liturgy";
-import { massSongs } from "../utils/massSongs";
 
 const longDate = new Intl.DateTimeFormat("pt-BR", {
   dateStyle: "full",
@@ -28,7 +27,6 @@ const Liturgy = () => {
   const today = todayIso();
   const date = parseIsoDate(params.get("date")) ?? today;
   const day = liturgicalDay(date);
-  const moments = massSongs(day);
   const hasReadings =
     date >= FIRST_READINGS && date <= addDays(today, READINGS_AHEAD);
 
@@ -132,23 +130,9 @@ const Liturgy = () => {
 
       <section className="mt-12">
         <h2 className="font-display mb-4 text-3xl font-semibold">
-          Sugestões de cantos
+          Músicas da missa
         </h2>
-        {moments.length > 0 ? (
-          <MassRepertoire moments={moments} />
-        ) : (
-          <p className="text-muted">
-            No Sábado Santo não há missa durante o dia. A Vigília Pascal, à
-            noite, já é celebração da{" "}
-            <Link
-              to={`/liturgy?date=${addDays(date, 1)}`}
-              className="text-gold underline underline-offset-4"
-            >
-              Páscoa
-            </Link>
-            .
-          </p>
-        )}
+        <MassRepertoire date={date} />
       </section>
     </>
   );

@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import { findAuthor } from "../data/songs";
 import type { Recording } from "../data/recordings";
+import { findAuthor, findSong } from "../data/songs";
 import { loadSheet } from "../utils/savedSheets";
 import AuthorImage from "./AuthorImage";
 
@@ -9,6 +9,7 @@ const RecordingList = ({ recordings }: { recordings: Recording[] }) => {
     <ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
       {recordings.map((recording) => {
         const author = findAuthor(recording.author);
+        const hasSheet = findSong(recording.slug) || loadSheet(recording.slug);
         return (
           <li key={recording.slug}>
             <Link
@@ -22,16 +23,20 @@ const RecordingList = ({ recordings }: { recordings: Recording[] }) => {
                 />
               )}
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-semibold">
+                <span className="line-clamp-2 font-semibold">
                   {recording.title}
                 </span>
-                <span className="text-muted block truncate text-sm">
-                  {author?.name}, {recording.album}
+                {recording.artist && (
+                  <span className="text-muted block truncate text-sm">
+                    {recording.artist}
+                  </span>
+                )}
+              </span>
+              {hasSheet && (
+                <span className="text-gold text-sm font-semibold">
+                  Cifra pronta
                 </span>
-              </span>
-              <span className="text-gold text-sm font-semibold">
-                {loadSheet(recording.slug) ? "Ver cifra" : "Colar cifra"}
-              </span>
+              )}
             </Link>
           </li>
         );

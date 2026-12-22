@@ -15,13 +15,31 @@ npm run dev
 Cada envio para a branch `main` publica o site em https://gutoseitz.github.io/santa-cifra/,
 pelo fluxo `.github/workflows/deploy.yml`.
 
+## Páginas
+
+- `/`: início, com a liturgia, os cantos do dia, os momentos da missa e os artistas.
+- `/liturgy`: liturgia diária, com as músicas de cada missa.
+- `/songs`: cifras litúrgicas, por momento da missa e tempo litúrgico.
+- `/login`: só a tela. Ainda não há servidor, então nada é enviado nem salvo.
+
 ## Onde editar
 
-Músicas, autores e categorias ficam em `FRONT-END/src/data/songs.ts`.
+Cantos tradicionais com a cifra completa e autores ficam em `FRONT-END/src/data/songs.ts`.
 
-Artistas atuais ficam no mesmo arquivo, e as músicas deles em `FRONT-END/src/data/recordings.ts`,
-só com título, álbum e link oficial, porque as letras têm direitos autorais.
-Quem usa o site cola a cifra na página da música, e ela fica salva apenas naquele navegador.
+As músicas dos artistas ficam em `FRONT-END/src/data/recordings.ts`, só com título e links,
+porque as letras e as cifras têm direitos autorais. A página de cada música leva ao Cifra Club
+ou ao Músicas para Missa. Quem usa o site pode colar a cifra ali, e ela fica salva apenas naquele navegador.
+
+### Músicas do dia
+
+As sugestões de cada missa vêm do [Músicas para Missa](https://musicasparamissa.com.br/) e ficam em
+`FRONT-END/src/data/dailySongs.json`. O arquivo guarda só títulos, autores e links, e cobre os dias
+que aquele site já publicou. Para buscar os próximos dias:
+
+```
+cd FRONT-END
+npm run update-songs
+```
 
 Os acordes são escritos entre colchetes, logo antes da sílaba em que entram:
 
@@ -38,7 +56,7 @@ A página `/liturgy` calcula o tempo, a cor e a celebração de cada dia pelo ca
 
 - `FRONT-END/src/data/feasts.ts`: solenidades, festas e memórias obrigatórias de data fixa.
 - `FRONT-END/src/utils/liturgy.ts`: tempos litúrgicos e celebrações móveis, a partir da Páscoa.
-- `FRONT-END/src/utils/massSongs.ts`: cantos sugeridos para cada tempo e momento da missa.
+- `FRONT-END/src/utils/dailyMasses.ts`: músicas de cada missa, a partir de `dailySongs.json`.
 
 As leituras têm direitos autorais, por isso a página leva ao Vatican News.
 
@@ -47,4 +65,4 @@ As leituras têm direitos autorais, por isso a página leva ao Vatican News.
 As fotos vêm do Wikimedia Commons, com autor e licença indicados na página de cada artista.
 A imagem da Fraternidade São João Paulo II é a capa oficial de um álbum, carregada do Apple Music.
 
-As letras são hinos e orações tradicionais. As harmonizações são arranjos simples feitos para este projeto.
+As letras completas são de hinos e orações tradicionais. As harmonizações são arranjos simples feitos para este projeto.

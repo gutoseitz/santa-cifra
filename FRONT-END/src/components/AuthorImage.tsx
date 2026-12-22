@@ -21,10 +21,7 @@ const AuthorImage = ({ author, className = "" }: Props) => {
 
   const song = songs.find((item) => item.author === author.slug);
   return (
-    <StainedGlass
-      category={song?.category ?? "Orações"}
-      className={className}
-    />
+    <StainedGlass design={song?.category ?? "Orações"} className={className} />
   );
 };
 

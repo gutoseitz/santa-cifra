@@ -1,26 +1,29 @@
+import type { Color } from "../data/feasts";
 import type { Category } from "../data/songs";
 
 type Window = { petals: number; colors: [string, string, string] };
 
-const windows: Record<Category, Window> = {
-  "Santa Missa": { petals: 9, colors: ["#7a1f3d", "#d9a441", "#fff1cf"] },
+type Design = Category | Color;
+
+const windows: Record<Design, Window> = {
   Natal: { petals: 8, colors: ["#b3263a", "#1f7a55", "#f0b93f"] },
-  Quaresma: { petals: 5, colors: ["#4b2a75", "#9a6fc9", "#d9c7ee"] },
-  Páscoa: { petals: 11, colors: ["#d99a1e", "#fff4d6", "#e2574c"] },
   Maria: { petals: 12, colors: ["#2457b8", "#6fb3e8", "#f3e6c4"] },
-  Adoração: { petals: 6, colors: ["#8f2f6b", "#e08a2e", "#f6d774"] },
-  "Espírito Santo": { petals: 7, colors: ["#c8401f", "#f08a2c", "#ffe08a"] },
   Orações: { petals: 10, colors: ["#54389c", "#2f9a9a", "#e9c46a"] },
+  verde: { petals: 9, colors: ["#1d6b3e", "#7cc48a", "#f0d98a"] },
+  roxo: { petals: 8, colors: ["#4b2a75", "#9a6fc9", "#f0b93f"] },
+  rosa: { petals: 8, colors: ["#b84d7c", "#f3a9c6", "#fff1cf"] },
+  branco: { petals: 12, colors: ["#d8c9a3", "#fbf7ec", "#f0b93f"] },
+  vermelho: { petals: 7, colors: ["#a3211d", "#f08a2c", "#ffe08a"] },
 };
 
 const StainedGlass = ({
-  category,
+  design,
   className = "",
 }: {
-  category: Category;
+  design: Design;
   className?: string;
 }) => {
-  const { petals, colors } = windows[category];
+  const { petals, colors } = windows[design];
   const angles = Array.from({ length: petals }, (_, i) => (360 / petals) * i);
   const petalWidth = 74 / petals;
 

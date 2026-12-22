@@ -1,11 +1,18 @@
-import { Link, Outlet, ScrollRestoration } from "react-router";
+import { Link, NavLink, Outlet, ScrollRestoration } from "react-router";
 import SearchForm from "./SearchForm";
+
+const pages = [
+  { to: "/", label: "Início" },
+  { to: "/liturgy", label: "Liturgia diária" },
+  { to: "/songs", label: "Cifras litúrgicas" },
+  { to: "/login", label: "Login" },
+];
 
 const Layout = () => {
   return (
     <>
       <header className="border-line border-b">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-4">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-3 px-5 py-4">
           <Link
             to="/"
             className="font-display flex items-center gap-2 text-3xl leading-none font-bold"
@@ -17,12 +24,20 @@ const Layout = () => {
             />
             SantaCifra
           </Link>
-          <Link
-            to="/liturgy"
-            className="hover:text-gold font-semibold sm:mr-auto"
+          <nav
+            aria-label="Páginas"
+            className="flex w-full flex-wrap gap-x-4 gap-y-1 text-sm sm:gap-x-5 sm:text-base md:mr-auto md:w-auto"
           >
-            Liturgia diária
-          </Link>
+            {pages.map(({ to, label }) => (
+              <NavLink
+                key={to}
+                to={to}
+                className="hover:text-gold aria-[current]:text-gold font-semibold whitespace-nowrap"
+              >
+                {label}
+              </NavLink>
+            ))}
+          </nav>
           <SearchForm />
         </div>
       </header>

@@ -40,8 +40,8 @@ const SheetForm = ({ initialText, onSave, onCancel }: Props) => {
         Cole a cifra aqui
       </label>
       <p id="sheet-help" className="text-muted mt-1 mb-4">
-        Use os acordes na linha acima da letra. Ela fica salva só neste
-        navegador, para seu uso.
+        Abra a cifra em um dos sites acima, copie e cole com os acordes na linha
+        acima da letra. Ela fica salva só neste navegador, para seu uso.
       </p>
       <textarea
         id="sheet"

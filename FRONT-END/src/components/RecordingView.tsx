@@ -8,6 +8,9 @@ import SongView from "./SongView";
 
 const buttonStyle = "bg-panel hover:bg-line rounded-lg px-4 py-2 font-semibold";
 
+const cifraClubSearch = ({ title, artist }: Recording) =>
+  `https://www.cifraclub.com.br/?q=${encodeURIComponent(`${title} ${artist}`.trim())}`;
+
 const RecordingView = ({ recording }: { recording: Recording }) => {
   const [text, setText] = useState(() => loadSheet(recording.slug));
   const [editing, setEditing] = useState(false);
@@ -27,22 +30,38 @@ const RecordingView = ({ recording }: { recording: Recording }) => {
     setText("");
   };
 
-  const listenLink = (
-    <a
-      href={recording.url}
-      target="_blank"
-      rel="noreferrer"
-      className={buttonStyle}
-    >
-      Ouvir no Apple Music
-    </a>
+  const links = [
+    { label: "Ver cifra no Músicas para Missa", url: recording.massUrl },
+    { label: "Ver cifra no Cifra Club", url: recording.cifraClubUrl },
+    {
+      label: "Procurar no Cifra Club",
+      url: recording.cifraClubUrl ? undefined : cifraClubSearch(recording),
+    },
+    { label: "Ouvir no Apple Music", url: recording.listenUrl },
+  ].map(
+    ({ label, url }) =>
+      url && (
+        <a
+          key={label}
+          href={url}
+          target="_blank"
+          rel="noreferrer"
+          className={buttonStyle}
+        >
+          {label}
+        </a>
+      ),
   );
 
   if (!sheet || editing)
     return (
       <>
-        <SongHeading title={recording.title} author={recording.author} />
-        <div className="mt-5 flex">{listenLink}</div>
+        <SongHeading
+          title={recording.title}
+          artist={recording.artist}
+          author={recording.author}
+        />
+        <div className="mt-5 flex flex-wrap gap-2">{links}</div>
         <SheetForm
           initialText={text}
           onSave={save}
@@ -54,10 +73,15 @@ const RecordingView = ({ recording }: { recording: Recording }) => {
   return (
     <SongView
       key={text}
-      song={{ title: recording.title, author: recording.author, ...sheet }}
+      song={{
+        title: recording.title,
+        artist: recording.artist,
+        author: recording.author,
+        ...sheet,
+      }}
     >
       <div className="mt-5 flex flex-wrap gap-2">
-        {listenLink}
+        {links}
         <button
           type="button"
           onClick={() => setEditing(true)}
