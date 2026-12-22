@@ -1,6 +1,7 @@
 # SantaCifra
 
 Site de cifras de músicas católicas, feito com React, TypeScript, Vite e Tailwind CSS.
+A API usa Node, Express e SQLite.
 
 ## Como rodar
 
@@ -9,6 +10,27 @@ cd FRONT-END
 npm install
 npm run dev
 ```
+
+Para ter contas e cifras no banco, abra outro terminal e rode a API (Node 24 ou mais novo):
+
+```
+cd BACK-END
+npm install
+npm run dev
+```
+
+O banco fica em `BACK-END/data/santa-cifra.db`, fora do GitHub. Faça cópia dessa pasta com a API parada.
+As opções estão em `BACK-END/.env.example`. Os testes rodam com `npm test`.
+
+## Contas e cifras
+
+- Cada pessoa guarda as próprias cifras na conta, e só ela vê.
+- Para uma cifra aparecer a todos, quem enviou declara que compôs, tem autorização ou que está em
+  domínio público. Depois, quem administra o site aprova em `/review`.
+- Para administrar, crie a conta no site e rode na pasta `BACK-END`: `npm run make-admin -- seu@email.com`.
+
+O site só usa a API quando `VITE_API_URL` existe no build. Sem ela, como hoje no GitHub Pages,
+as cifras ficam apenas no navegador e o login avisa que não está disponível.
 
 ## Publicação
 
@@ -20,8 +42,9 @@ pelo fluxo `.github/workflows/deploy.yml`.
 - `/`: início, com a liturgia, os cantos do dia, os momentos da missa e os artistas.
 - `/liturgy`: liturgia diária, com as músicas de cada missa.
 - `/songs`: cifras litúrgicas, por momento da missa e tempo litúrgico.
-- `/saved`: cifras coladas neste navegador, com backup em arquivo.
-- `/login`: só a tela. Ainda não há servidor, então nada é enviado nem salvo.
+- `/saved`: cifras da pessoa, com backup em arquivo.
+- `/login`: entrada, criação e dados da conta.
+- `/review`: aprovação das cifras enviadas, só para quem administra.
 
 ## Onde editar
 

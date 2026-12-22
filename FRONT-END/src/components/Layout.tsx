@@ -1,14 +1,17 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from "react-router";
+import { useAccount } from "../utils/account";
 import SearchForm from "./SearchForm";
 
 const pages = [
   { to: "/", label: "Início" },
   { to: "/liturgy", label: "Liturgia diária" },
   { to: "/songs", label: "Cifras litúrgicas" },
-  { to: "/login", label: "Login" },
 ];
 
 const Layout = () => {
+  const { session } = useAccount();
+  const loginLabel = session ? "Conta" : "Login";
+
   return (
     <>
       <header className="border-line border-b">
@@ -28,15 +31,17 @@ const Layout = () => {
             aria-label="Páginas"
             className="flex w-full flex-wrap gap-x-4 gap-y-1 text-sm sm:gap-x-5 sm:text-base md:mr-auto md:w-auto"
           >
-            {pages.map(({ to, label }) => (
-              <NavLink
-                key={to}
-                to={to}
-                className="hover:text-gold aria-[current]:text-gold font-semibold whitespace-nowrap"
-              >
-                {label}
-              </NavLink>
-            ))}
+            {[...pages, { to: "/login", label: loginLabel }].map(
+              ({ to, label }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  className="hover:text-gold aria-[current]:text-gold font-semibold whitespace-nowrap"
+                >
+                  {label}
+                </NavLink>
+              ),
+            )}
           </nav>
           <SearchForm />
         </div>

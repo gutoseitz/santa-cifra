@@ -1,37 +1,75 @@
 import { useState } from "react";
+import AccountPanel from "../components/AccountPanel";
+import { enter, useAccount } from "../utils/account";
+import { errorMessage, hasApi } from "../utils/api";
 
 const inputStyle =
   "border-line bg-panel mt-1 w-full rounded-lg border px-4 py-2.5";
 
 const Login = () => {
-  const [sent, setSent] = useState(false);
+  const { session } = useAccount();
+  const [creating, setCreating] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  if (session && !busy) return <AccountPanel />;
+
+  const submit = async (data: FormData) => {
+    if (!hasApi) {
+      setError(
+        "O login ainda não está disponível. Seus dados não foram enviados nem salvos.",
+      );
+      return;
+    }
+    setBusy(true);
+    setError("");
+    try {
+      await enter(
+        creating ? "/auth/register" : "/auth/login",
+        Object.fromEntries(data) as Record<string, string>,
+      );
+    } catch (problem) {
+      setError(errorMessage(problem));
+    }
+    setBusy(false);
+  };
 
   return (
     <div className="mx-auto max-w-sm pt-6">
-      <title>Login | SantaCifra</title>
+      <title>{`${creating ? "Criar conta" : "Login"} | SantaCifra`}</title>
       <img
         src={`${import.meta.env.BASE_URL}favicon.svg`}
         alt=""
         className="mx-auto size-16"
       />
       <h1 className="font-display mt-4 text-center text-4xl leading-none font-semibold">
-        Entrar no SantaCifra
+        {creating ? "Criar conta no SantaCifra" : "Entrar no SantaCifra"}
       </h1>
 
-      {/* Sem servidor ainda: o formulário valida os campos e não guarda nem envia nada. */}
       <form
         className="mt-8 flex flex-col gap-4"
-        onChange={() => setSent(false)}
         onSubmit={(event) => {
           event.preventDefault();
-          event.currentTarget.reset();
-          setSent(true);
+          submit(new FormData(event.currentTarget));
         }}
       >
+        {creating && (
+          <label className="font-semibold">
+            Nome
+            <input
+              name="name"
+              autoComplete="name"
+              required
+              maxLength={80}
+              className={inputStyle}
+            />
+          </label>
+        )}
         <label className="font-semibold">
           E-mail
           <input
             type="email"
+            name="email"
             autoComplete="email"
             required
             className={inputStyle}
@@ -39,21 +77,46 @@ const Login = () => {
         </label>
         <label className="font-semibold">
           Senha
+          {creating && (
+            <span className="text-muted font-normal">
+              , com pelo menos 8 caracteres
+            </span>
+          )}
           <input
             type="password"
-            autoComplete="current-password"
+            name="password"
+            autoComplete={creating ? "new-password" : "current-password"}
             required
+            minLength={creating ? 8 : undefined}
             className={inputStyle}
           />
         </label>
-        <button className="bg-gold text-nave mt-2 rounded-lg px-5 py-2.5 font-semibold hover:bg-white">
-          Entrar
+        <button
+          disabled={busy}
+          className="bg-gold text-nave mt-2 rounded-lg px-5 py-2.5 font-semibold hover:bg-white disabled:opacity-60"
+        >
+          {busy ? "Aguarde…" : creating ? "Criar conta" : "Entrar"}
         </button>
-        <p role="status" className="text-muted text-center">
-          {sent &&
-            "O login ainda não está disponível. Seus dados não foram enviados nem salvos."}
+        <p role="alert" className="text-center text-[#ff9b8f]">
+          {error}
         </p>
       </form>
+
+      {hasApi && (
+        <p className="text-muted text-center">
+          {creating ? "Já tem conta?" : "Ainda não tem conta?"}{" "}
+          <button
+            type="button"
+            onClick={() => {
+              setCreating(!creating);
+              setError("");
+            }}
+            className="text-gold font-semibold underline underline-offset-4"
+          >
+            {creating ? "Entrar" : "Criar conta"}
+          </button>
+        </p>
+      )}
     </div>
   );
 };

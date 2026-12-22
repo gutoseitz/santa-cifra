@@ -1,7 +1,10 @@
 import { useState } from "react";
 import type { Recording } from "../data/recordings";
 import { parseSheet } from "../utils/parseSheet";
-import { deleteSheet, loadSheet, saveSheet } from "../utils/savedSheets";
+import { syncSheets } from "../utils/account";
+import { rightsLabels, usePublishedSheet } from "../utils/publishedSheets";
+import { deleteSheet, saveSheet, useSheet } from "../utils/savedSheets";
+import PublishPanel from "./PublishPanel";
 import SheetForm from "./SheetForm";
 import SongHeading from "./SongHeading";
 import SongView from "./SongView";
@@ -12,13 +15,16 @@ const cifraClubSearch = ({ title, artist }: Recording) =>
   `https://www.cifraclub.com.br/?q=${encodeURIComponent(`${title} ${artist}`.trim())}`;
 
 const RecordingView = ({ recording }: { recording: Recording }) => {
-  const [text, setText] = useState(() => loadSheet(recording.slug));
+  const text = useSheet(recording.slug);
+  const published = usePublishedSheet(recording.slug);
   const [editing, setEditing] = useState(false);
-  const sheet = parseSheet(text);
+  const ownSheet = parseSheet(text);
+  // A cifra da própria pessoa vem antes da publicada.
+  const sheet = ownSheet ?? (published && parseSheet(published.text));
 
   const save = (newText: string) => {
     if (!saveSheet(recording.slug, newText)) return false;
-    setText(newText);
+    syncSheets();
     setEditing(false);
     window.scrollTo(0, 0);
     return true;
@@ -27,7 +33,7 @@ const RecordingView = ({ recording }: { recording: Recording }) => {
   const remove = () => {
     if (!window.confirm(`Apagar a cifra de ${recording.title}?`)) return;
     deleteSheet(recording.slug);
-    setText("");
+    syncSheets();
   };
 
   const links = [
@@ -72,7 +78,7 @@ const RecordingView = ({ recording }: { recording: Recording }) => {
 
   return (
     <SongView
-      key={text}
+      key={ownSheet ? text : published?.text}
       song={{
         title: recording.title,
         artist: recording.artist,
@@ -87,12 +93,24 @@ const RecordingView = ({ recording }: { recording: Recording }) => {
           onClick={() => setEditing(true)}
           className={buttonStyle}
         >
-          Editar cifra
+          {ownSheet ? "Editar cifra" : "Colar outra versão"}
         </button>
-        <button type="button" onClick={remove} className={buttonStyle}>
-          Apagar cifra
-        </button>
+        {ownSheet && (
+          <button type="button" onClick={remove} className={buttonStyle}>
+            Apagar cifra
+          </button>
+        )}
       </div>
+      {ownSheet ? (
+        <PublishPanel slug={recording.slug} />
+      ) : (
+        published && (
+          <p className="text-muted mt-4 max-w-2xl wrap-anywhere">
+            Cifra enviada por {published.sender}.{" "}
+            {rightsLabels[published.rights]}: {published.note}
+          </p>
+        )
+      )}
     </SongView>
   );
 };
