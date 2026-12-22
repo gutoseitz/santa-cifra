@@ -1,0 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=Grenze:wght@500;600;700&family=Hanken+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Hanken Grotesk", sans-serif;
+  --font-display: "Grenze", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-nave: #17131f;
+  --color-panel: #231d2e;
+  --color-line: #3a3149;
+  --color-ink: #f4eff8;
+  --color-muted: #b3a8c2;
+  --color-gold: #f0b93f;
+}
+
+body {
+  background-color: var(--color-nave);
+  color: var(--color-ink);
+  color-scheme: dark;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
