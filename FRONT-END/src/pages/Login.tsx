@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AccountPanel from "../components/AccountPanel";
 import { enter, useAccount } from "../utils/account";
 import { errorMessage, hasApi } from "../utils/api";
@@ -10,7 +10,18 @@ const Login = () => {
   const { session } = useAccount();
   const [creating, setCreating] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [slow, setSlow] = useState(false);
   const [error, setError] = useState("");
+
+  // A hospedagem gratuita desliga a API parada, e ela demora a acordar.
+  useEffect(() => {
+    if (!busy) return;
+    const timer = setTimeout(() => setSlow(true), 4000);
+    return () => {
+      clearTimeout(timer);
+      setSlow(false);
+    };
+  }, [busy]);
 
   if (session && !busy) return <AccountPanel />;
 
@@ -97,6 +108,9 @@ const Login = () => {
         >
           {busy ? "Aguarde…" : creating ? "Criar conta" : "Entrar"}
         </button>
+        <p role="status" className="text-muted text-center">
+          {slow && "O servidor está acordando. Pode levar cerca de um minuto."}
+        </p>
         <p role="alert" className="text-center text-[#ff9b8f]">
           {error}
         </p>

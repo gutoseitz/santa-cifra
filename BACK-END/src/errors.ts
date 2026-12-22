@@ -1,6 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
 
+const UNIQUE_VIOLATION = "23505";
+
 export class HttpError extends Error {
   status: number;
 
@@ -27,6 +29,11 @@ export const handleError = (
   }
   if (error instanceof HttpError) {
     response.status(error.status).json({ message: error.message });
+    return;
+  }
+  // Dois pedidos ao mesmo tempo tentaram gravar a mesma coisa.
+  if ((error as { code?: string }).code === UNIQUE_VIOLATION) {
+    response.status(409).json({ message: "Isto já foi cadastrado." });
     return;
   }
   // Erros do próprio Express, como JSON inválido ou texto grande demais.

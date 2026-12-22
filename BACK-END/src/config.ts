@@ -1,6 +1,8 @@
 export const config = {
   port: Number(process.env.PORT ?? 3333),
-  databaseFile: process.env.DATABASE_FILE ?? "data/santa-cifra.db",
+  databaseUrl: process.env.DATABASE_URL || undefined,
+  databaseDirectory: process.env.DATABASE_DIRECTORY ?? "data/postgres",
+  adminEmail: process.env.ADMIN_EMAIL || undefined,
   allowedOrigins: (
     process.env.ALLOWED_ORIGINS ??
     "http://localhost:5173,http://localhost:5174,http://localhost:5175"

@@ -56,39 +56,42 @@ export const authRoutes = (database: Database, attemptLimit: number) => {
     message: { message: "Muitas tentativas. Espere 15 minutos." },
   });
 
-  const findByEmail = (address: string) =>
-    database.prepare("SELECT * FROM users WHERE email = ?").get(address) as
-      (User & { password_hash: string }) | undefined;
+  const findByEmail = async (address: string) => {
+    const [user] = await database.query<User & { password_hash: string }>(
+      "SELECT * FROM users WHERE email = $1",
+      [address],
+    );
+    return user;
+  };
 
   router.post("/register", limiter, async (request, response) => {
     const body = registerBody.parse(request.body);
     const hash = await hashPassword(body.password);
-    if (findByEmail(body.email))
+    if (await findByEmail(body.email))
       throw new HttpError(409, "Já existe uma conta com este e-mail.");
-    const user = database
-      .prepare(
-        "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?) RETURNING *",
-      )
-      .get(body.name, body.email, hash) as User;
+    const [user] = await database.query<User>(
+      "INSERT INTO users (name, email, password_hash) VALUES ($1, $2, $3) RETURNING *",
+      [body.name, body.email, hash],
+    );
     response.status(201).json({
-      token: createSession(database, user.id),
+      token: await createSession(database, user.id),
       user: publicUser(user),
     });
   });
 
   router.post("/login", limiter, async (request, response) => {
     const body = loginBody.parse(request.body);
-    const user = findByEmail(body.email);
+    const user = await findByEmail(body.email);
     if (!(await checkPassword(body.password, user?.password_hash)) || !user)
       throw new HttpError(401, "E-mail ou senha incorretos.");
     response.json({
-      token: createSession(database, user.id),
+      token: await createSession(database, user.id),
       user: publicUser(user),
     });
   });
 
-  router.post("/logout", (request, response) => {
-    endSession(database, request);
+  router.post("/logout", async (request, response) => {
+    await endSession(database, request);
     response.status(204).end();
   });
 
@@ -101,13 +104,13 @@ export const authRoutes = (database: Database, attemptLimit: number) => {
     limiter,
     requireUser(database),
     async (request, response) => {
-      const user = findByEmail(currentUser(response).email);
+      const user = await findByEmail(currentUser(response).email);
       const body = deleteBody.parse(request.body);
       if (!(await checkPassword(body.password, user?.password_hash)))
         throw new HttpError(403, "Senha incorreta.");
-      database
-        .prepare("DELETE FROM users WHERE id = ?")
-        .run(currentUser(response).id);
+      await database.query("DELETE FROM users WHERE id = $1", [
+        currentUser(response).id,
+      ]);
       response.status(204).end();
     },
   );
