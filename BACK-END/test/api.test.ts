@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
 import { createApp } from "../src/app.ts";
-import { openDatabase } from "../src/database.ts";
+import { openDatabase, promoteAdmin } from "../src/database.ts";
 
 const ORIGIN = "http://localhost:5173";
-const database = openDatabase(":memory:");
+// TEST_DATABASE_URL roda os mesmos testes em um PostgreSQL vazio.
+const database = await openDatabase({ url: process.env.TEST_DATABASE_URL });
 const start = (attemptLimit: number) =>
   createApp({ database, allowedOrigins: [ORIGIN], attemptLimit }).listen(0);
 const server = start(1000);
@@ -16,7 +17,10 @@ before(async () => {
     await new Promise((resolve) => server.once("listening", resolve));
   base = `http://localhost:${(server.address() as AddressInfo).port}`;
 });
-after(() => server.close());
+after(async () => {
+  server.close();
+  await database.close();
+});
 
 const call = async (
   method: string,
@@ -69,10 +73,10 @@ test("cria a conta, entra e sai", async () => {
   assert.equal((await call("GET", "/auth/me", data)).status, 401);
 });
 
-test("não guarda senha nem token em texto puro", () => {
+test("não guarda senha nem token em texto puro", async () => {
   const saved = JSON.stringify([
-    database.prepare("SELECT * FROM users").all(),
-    database.prepare("SELECT * FROM sessions").all(),
+    await database.query("SELECT * FROM users"),
+    await database.query("SELECT * FROM sessions"),
   ]);
   assert.ok(!saved.includes("senha-de-teste"));
 });
@@ -128,7 +132,8 @@ test("só publica depois da declaração e da revisão", async () => {
   assert.equal((await call("GET", "/sheets/hino")).status, 404);
 
   assert.equal((await call("GET", "/review", { token: author })).status, 403);
-  database.exec("UPDATE users SET role = 'admin' WHERE name = 'adm'");
+  assert.equal(await promoteAdmin(database, "ninguem@exemplo.com"), false);
+  assert.equal(await promoteAdmin(database, " ADM@exemplo.com"), true);
   const [pending] = (await call("GET", "/review", { token: admin })).data;
   const review = (body: unknown) =>
     call("POST", `/review/${pending.id}`, { token: admin, body });
@@ -176,10 +181,10 @@ test("excluir a conta apaga cifras e sessões", async () => {
   const right = { token, body: { password: "senha-de-teste" } };
   assert.equal((await call("DELETE", "/auth/me", right)).status, 204);
   assert.equal((await call("GET", "/auth/me", { token })).status, 401);
-  const count = database
-    .prepare("SELECT count(*) AS total FROM sheets WHERE slug = 'musica'")
-    .get();
-  assert.equal(count?.total, 0);
+  const [{ total }] = await database.query<{ total: number }>(
+    "SELECT count(*)::int AS total FROM sheets WHERE slug = 'musica'",
+  );
+  assert.equal(total, 0);
 });
 
 test("libera só os endereços do site e limita tentativas", async () => {
@@ -206,4 +211,16 @@ test("libera só os endereços do site e limita tentativas", async () => {
   }
   limited.close();
   assert.deepEqual(statuses, [401, 401, 429]);
+});
+
+test("cadastros simultâneos com o mesmo e-mail criam uma conta só", async () => {
+  const body = {
+    name: "igor",
+    email: "igor@exemplo.com",
+    password: "senha-de-teste",
+  };
+  const answers = await Promise.all(
+    [1, 2, 3].map(() => call("POST", "/auth/register", { body })),
+  );
+  assert.deepEqual(answers.map(({ status }) => status).sort(), [201, 409, 409]);
 });

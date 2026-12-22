@@ -4,6 +4,7 @@ import {
   clearSheets,
   loadAllSheets,
   loadSheet,
+  markAllUnsynced,
   markSynced,
   replaceSyncedSheets,
   unsyncedSlugs,
@@ -75,8 +76,10 @@ export const callAccountApi = async <T>(
       error instanceof ApiError &&
       error.status === 401 &&
       state.session?.token === session.token
-    )
+    ) {
+      markAllUnsynced();
       setSession();
+    }
     throw error;
   }
 };

@@ -44,14 +44,14 @@ export const checkPassword = async (password: string, stored?: string) => {
 const hashToken = (token: string) =>
   createHash("sha256").update(token).digest("hex");
 
-export const createSession = (database: Database, userId: number) => {
+export const createSession = async (database: Database, userId: number) => {
   const token = randomBytes(32).toString("base64url");
-  database.prepare("DELETE FROM sessions WHERE expires_at < ?").run(Date.now());
-  database
-    .prepare(
-      "INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)",
-    )
-    .run(hashToken(token), userId, Date.now() + SESSION_DAYS * 86_400_000);
+  await database.query("DELETE FROM sessions WHERE expires_at < now()");
+  await database.query(
+    `INSERT INTO sessions (token_hash, user_id, expires_at)
+     VALUES ($1, $2, now() + make_interval(days => $3))`,
+    [hashToken(token), userId, SESSION_DAYS],
+  );
   return token;
 };
 
@@ -59,20 +59,19 @@ const tokenOf = (request: Request) =>
   request.headers.authorization?.match(/^Bearer (\S+)$/)?.[1] ?? "";
 
 export const endSession = (database: Database, request: Request) =>
-  database
-    .prepare("DELETE FROM sessions WHERE token_hash = ?")
-    .run(hashToken(tokenOf(request)));
+  database.query("DELETE FROM sessions WHERE token_hash = $1", [
+    hashToken(tokenOf(request)),
+  ]);
 
 export const requireUser =
   (database: Database) =>
-  (request: Request, response: Response, next: NextFunction) => {
-    const user = database
-      .prepare(
-        `SELECT users.id, name, email, role
-         FROM sessions JOIN users ON users.id = user_id
-         WHERE token_hash = ? AND expires_at > ?`,
-      )
-      .get(hashToken(tokenOf(request)), Date.now());
+  async (request: Request, response: Response, next: NextFunction) => {
+    const [user] = await database.query<User>(
+      `SELECT users.id, name, email, role
+       FROM sessions JOIN users ON users.id = user_id
+       WHERE token_hash = $1 AND expires_at > now()`,
+      [hashToken(tokenOf(request))],
+    );
     if (!user) throw new HttpError(401, "Entre na sua conta para continuar.");
     response.locals.user = user;
     next();

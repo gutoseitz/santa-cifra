@@ -1,7 +1,7 @@
 # SantaCifra
 
 Site de cifras de músicas católicas, feito com React, TypeScript, Vite e Tailwind CSS.
-A API usa Node, Express e SQLite.
+A API usa Node, Express e PostgreSQL.
 
 ## Como rodar
 
@@ -19,7 +19,9 @@ npm install
 npm run dev
 ```
 
-O banco fica em `BACK-END/data/santa-cifra.db`, fora do GitHub. Faça cópia dessa pasta com a API parada.
+Sem configuração, a API usa um PostgreSQL embutido, guardado em `BACK-END/data/postgres` e fora do GitHub.
+Para usar outro servidor, preencha `DATABASE_URL`. O projeto está ligado ao Neon: `neon env pull` na pasta `BACK-END`
+grava o endereço em `.env.local`, e a API passa a usar o mesmo banco do site publicado. Faça cópia da pasta do banco com a API parada.
 As opções estão em `BACK-END/.env.example`. Os testes rodam com `npm test`.
 
 ## Contas e cifras
@@ -27,10 +29,22 @@ As opções estão em `BACK-END/.env.example`. Os testes rodam com `npm test`.
 - Cada pessoa guarda as próprias cifras na conta, e só ela vê.
 - Para uma cifra aparecer a todos, quem enviou declara que compôs, tem autorização ou que está em
   domínio público. Depois, quem administra o site aprova em `/review`.
-- Para administrar, crie a conta no site e rode na pasta `BACK-END`: `npm run make-admin -- seu@email.com`.
+- Para administrar, crie a conta no site, preencha `ADMIN_EMAIL` com o e-mail dela e reinicie a API.
+  Crie a conta antes: quem se cadastrar primeiro com aquele e-mail vira administrador.
 
 O site só usa a API quando `VITE_API_URL` existe no build. Sem ela, como hoje no GitHub Pages,
 as cifras ficam apenas no navegador e o login avisa que não está disponível.
+
+## Hospedagem da API
+
+1. Crie um banco no [Neon](https://neon.com), na região US East (N. Virginia), e copie o endereço de conexão.
+2. No [Render](https://render.com), crie um Blueprint com este repositório. O arquivo `render.yaml` já traz a configuração.
+3. Cole o endereço do banco em `DATABASE_URL` e deixe `ADMIN_EMAIL` vazio.
+4. No GitHub, em Settings > Secrets and variables > Actions > Variables, crie `VITE_API_URL` com o endereço
+   da API, sem barra no fim, e rode de novo o fluxo de publicação.
+5. Crie a sua conta no site, preencha `ADMIN_EMAIL` no Render e espere a API reiniciar.
+
+O endereço do banco dá acesso a tudo: ele fica só no painel do Render, nunca no código.
 
 ## Publicação
 

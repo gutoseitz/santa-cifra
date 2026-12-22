@@ -1,48 +1,128 @@
 import { mkdirSync } from "node:fs";
-import { dirname } from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import type { PGlite } from "@electric-sql/pglite";
+import type { Pool } from "pg";
 
 // Uma cifra nasce particular. Só fica visível para todos depois da revisão.
 const schema = `
   CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY,
-    name TEXT NOT NULL,
-    email TEXT NOT NULL UNIQUE COLLATE NOCASE,
-    password_hash TEXT NOT NULL,
-    role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin')),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-  ) STRICT;
+    id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name text NOT NULL,
+    email text NOT NULL UNIQUE CHECK (email = lower(email)),
+    password_hash text NOT NULL,
+    role text NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin')),
+    created_at timestamptz NOT NULL DEFAULT now()
+  );
 
   CREATE TABLE IF NOT EXISTS sessions (
-    token_hash TEXT PRIMARY KEY,
-    user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
-    expires_at INTEGER NOT NULL
-  ) STRICT;
+    token_hash text PRIMARY KEY,
+    user_id integer NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    expires_at timestamptz NOT NULL
+  );
 
   CREATE TABLE IF NOT EXISTS sheets (
-    id INTEGER PRIMARY KEY,
-    user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
-    slug TEXT NOT NULL,
-    text TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'private'
+    id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id integer NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    slug text NOT NULL,
+    text text NOT NULL,
+    status text NOT NULL DEFAULT 'private'
       CHECK (status IN ('private', 'pending', 'published', 'rejected')),
-    rights TEXT CHECK (rights IN ('own', 'authorized', 'public-domain')),
-    rights_note TEXT,
-    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    rights text CHECK (rights IN ('own', 'authorized', 'public-domain')),
+    rights_note text,
+    updated_at timestamptz NOT NULL DEFAULT now(),
     UNIQUE (user_id, slug),
     CHECK (status = 'private' OR (rights IS NOT NULL AND rights_note IS NOT NULL))
-  ) STRICT;
+  );
 
   CREATE UNIQUE INDEX IF NOT EXISTS one_published_per_song
     ON sheets (slug) WHERE status = 'published';
 `;
 
-export const openDatabase = (file: string) => {
-  if (file !== ":memory:") mkdirSync(dirname(file), { recursive: true });
-  const database = new DatabaseSync(file);
-  database.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;");
-  database.exec(schema);
+type Query = <Row>(text: string, values?: unknown[]) => Promise<Row[]>;
+
+export type Database = {
+  query: Query;
+  transaction: <Result>(
+    run: (query: Query) => Promise<Result>,
+  ) => Promise<Result>;
+  close: () => Promise<void>;
+};
+
+const fromPool = (pool: Pool): Database => ({
+  query: async <Row>(text: string, values?: unknown[]) =>
+    (await pool.query(text, values)).rows as Row[],
+  transaction: async (run) => {
+    const client = await pool.connect();
+    try {
+      await client.query("BEGIN");
+      const result = await run(
+        async <Row>(text: string, values?: unknown[]) =>
+          (await client.query(text, values)).rows as Row[],
+      );
+      await client.query("COMMIT");
+      client.release();
+      return result;
+    } catch (error) {
+      // Se nem o ROLLBACK funcionar, a conexão é descartada.
+      await client.query("ROLLBACK").then(
+        () => client.release(),
+        () => client.release(true),
+      );
+      throw error;
+    }
+  },
+  close: () => pool.end(),
+});
+
+const fromEmbedded = (embedded: PGlite): Database => ({
+  query: async <Row>(text: string, values?: unknown[]) =>
+    (await embedded.query<Row>(text, values)).rows,
+  transaction: (run) =>
+    embedded.transaction((transaction) =>
+      run(
+        async <Row>(text: string, values?: unknown[]) =>
+          (await transaction.query<Row>(text, values)).rows,
+      ),
+    ),
+  close: () => embedded.close(),
+});
+
+// Na hospedagem usa o PostgreSQL de DATABASE_URL. Sem ele, usa um PostgreSQL
+// embutido, que guarda os dados em uma pasta e não precisa de instalação.
+const connect = async (url: string | undefined, directory?: string) => {
+  if (url) {
+    const { default: pg } = await import("pg");
+    const pool = new pg.Pool({
+      connectionString: url,
+      max: 5,
+      connectionTimeoutMillis: 20_000,
+    });
+    // O banco gratuito dorme e derruba conexões paradas. A próxima consulta reconecta.
+    pool.on("error", (error) =>
+      console.warn("Conexão perdida:", error.message),
+    );
+    return fromPool(pool);
+  }
+  const { PGlite } = await import("@electric-sql/pglite");
+  if (directory) mkdirSync(directory, { recursive: true });
+  return fromEmbedded(await PGlite.create(directory));
+};
+
+export const openDatabase = async ({
+  url,
+  directory,
+}: { url?: string; directory?: string } = {}) => {
+  const database = await connect(url, directory);
+  await database.transaction(async (query) => {
+    for (const statement of schema.split(";\n\n")) await query(statement);
+  });
   return database;
 };
 
-export type Database = ReturnType<typeof openDatabase>;
+// Só promove quem já tem conta, então crie a conta antes de definir o e-mail.
+export const promoteAdmin = async (database: Database, email: string) => {
+  const [user] = await database.query(
+    "UPDATE users SET role = 'admin' WHERE email = $1 RETURNING id",
+    [email.trim().toLowerCase()],
+  );
+  return user !== undefined;
+};

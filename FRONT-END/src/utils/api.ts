@@ -26,7 +26,7 @@ export const callApi = async <T>(
         ...(token && { Authorization: `Bearer ${token}` }),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(60_000),
+      signal: AbortSignal.timeout(90_000),
     });
   } catch {
     throw new ApiError(0, "Não consegui falar com o servidor. Tente de novo.");

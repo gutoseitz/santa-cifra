@@ -69,6 +69,10 @@ export const unsyncedSlugs = (): string[] => {
 const setUnsynced = (slugs: Iterable<string>) =>
   localStorage.setItem(UNSYNCED, JSON.stringify([...new Set(slugs)]));
 
+// Sem a conta, nada garante que o servidor ainda tem estas cifras.
+export const markAllUnsynced = () =>
+  setUnsynced([...unsyncedSlugs(), ...Object.keys(loadAllSheets())]);
+
 export const saveSheet = (slug: string, text: string) => {
   try {
     const pending = unsyncedSlugs();
