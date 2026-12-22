@@ -19,7 +19,7 @@ const SheetForm = ({ initialText, onSave, onCancel }: Props) => {
   const [text, setText] = useState(initialText);
   const [error, setError] = useState("");
 
-  const save = () => {
+  const save = (text: string) => {
     if (!parseSheet(text)) {
       setError("Não encontrei acordes no texto. Cole a letra com os acordes.");
       return;
@@ -28,21 +28,53 @@ const SheetForm = ({ initialText, onSave, onCancel }: Props) => {
       setError("O navegador não deixou salvar. Verifique se há espaço livre.");
   };
 
+  const paste = async () => {
+    let copied = "";
+    try {
+      copied = await navigator.clipboard.readText();
+    } catch {
+      setError(
+        "O navegador não deixou ler o que você copiou. Cole no campo com Ctrl+V.",
+      );
+      return;
+    }
+    if (!copied.trim()) {
+      setError("Não há texto copiado. Copie a cifra e tente de novo.");
+      return;
+    }
+    if (
+      text.trim() &&
+      text !== copied &&
+      !window.confirm("Trocar o texto do campo pela cifra copiada?")
+    )
+      return;
+    setText(copied);
+    setError("");
+    save(copied);
+  };
+
   return (
     <form
       className="mt-8 max-w-3xl"
       onSubmit={(event) => {
         event.preventDefault();
-        save();
+        save(text);
       }}
     >
       <label htmlFor="sheet" className="text-xl font-semibold">
-        Cole a cifra aqui
+        Cole a cifra
       </label>
       <p id="sheet-help" className="text-muted mt-1 mb-4">
-        Abra a cifra em um dos sites acima, copie e cole com os acordes na linha
-        acima da letra. Ela fica salva só neste navegador, para seu uso.
+        Abra a cifra no site que preferir, copie a letra com os acordes e volte
+        aqui. Ela fica salva só neste navegador, para seu uso.
       </p>
+      <button
+        type="button"
+        onClick={paste}
+        className="bg-gold text-nave mb-4 rounded-lg px-5 py-2.5 font-semibold hover:bg-white"
+      >
+        Colar cifra copiada
+      </button>
       <textarea
         id="sheet"
         value={text}
@@ -61,7 +93,7 @@ const SheetForm = ({ initialText, onSave, onCancel }: Props) => {
         {error}
       </p>
       <div className="mt-3 flex gap-3">
-        <button className="bg-gold text-nave rounded-lg px-5 py-2.5 font-semibold hover:bg-white">
+        <button className="bg-panel hover:bg-line rounded-lg px-5 py-2.5 font-semibold">
           Salvar cifra
         </button>
         {onCancel && (

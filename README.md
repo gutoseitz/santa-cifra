@@ -20,6 +20,7 @@ pelo fluxo `.github/workflows/deploy.yml`.
 - `/`: início, com a liturgia, os cantos do dia, os momentos da missa e os artistas.
 - `/liturgy`: liturgia diária, com as músicas de cada missa.
 - `/songs`: cifras litúrgicas, por momento da missa e tempo litúrgico.
+- `/saved`: cifras coladas neste navegador, com backup em arquivo.
 - `/login`: só a tela. Ainda não há servidor, então nada é enviado nem salvo.
 
 ## Onde editar

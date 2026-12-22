@@ -33,6 +33,12 @@ const LiturgicalSongs = () => {
       <p className="text-muted mt-3 text-lg">
         Escolha o momento da missa e o tempo litúrgico.
       </p>
+      <Link
+        to="/saved"
+        className="text-gold mt-2 inline-block font-semibold underline underline-offset-4"
+      >
+        Ver minhas cifras salvas
+      </Link>
 
       <nav aria-label="Momento da missa" className="mt-6 flex flex-wrap gap-2">
         {moments.map((item) => (
