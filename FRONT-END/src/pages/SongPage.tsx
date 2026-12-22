@@ -1,8 +1,9 @@
 import { useParams } from "react-router";
 import RecordingView from "../components/RecordingView";
 import SongView from "../components/SongView";
-import { findRecording } from "../data/recordings";
+import { findRecording, findSavedRecording } from "../data/recordings";
 import { authorName, findSong } from "../data/songs";
+import { loadSheet } from "../utils/savedSheets";
 import NotFound from "./NotFound";
 
 const SongPage = () => {
@@ -11,7 +12,9 @@ const SongPage = () => {
   if (song)
     return <SongView key={slug} song={{ ...song, artist: authorName(song) }} />;
 
-  const recording = findRecording(slug);
+  const recording =
+    findRecording(slug) ??
+    (slug && loadSheet(slug) ? findSavedRecording(slug) : undefined);
   if (recording) return <RecordingView key={slug} recording={recording} />;
 
   return <NotFound />;

@@ -194,3 +194,11 @@ const bySlug = new Map(
 );
 
 export const findRecording = (slug = "") => bySlug.get(slug);
+
+// Uma música pode sair das sugestões do dia depois que a cifra foi salva.
+export const findSavedRecording = (slug: string): Recording =>
+  bySlug.get(slug) ?? {
+    slug,
+    title: slug.charAt(0).toUpperCase() + slug.slice(1).replaceAll("-", " "),
+    artist: "",
+  };

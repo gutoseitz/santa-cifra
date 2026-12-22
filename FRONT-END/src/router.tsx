@@ -6,6 +6,7 @@ import LiturgicalSongs from "./pages/LiturgicalSongs";
 import Liturgy from "./pages/Liturgy";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
+import SavedSheets from "./pages/SavedSheets";
 import Search from "./pages/Search";
 import SongPage from "./pages/SongPage";
 
@@ -19,6 +20,7 @@ export const router = createBrowserRouter(
         { path: "/author/:slug", element: <AuthorPage /> },
         { path: "/liturgy", element: <Liturgy /> },
         { path: "/songs", element: <LiturgicalSongs /> },
+        { path: "/saved", element: <SavedSheets /> },
         { path: "/login", element: <Login /> },
         { path: "/search", element: <Search /> },
         { path: "*", element: <NotFound /> },
