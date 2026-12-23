@@ -1,6 +1,7 @@
 import { Link, useNavigate, useSearchParams } from "react-router";
 import LiturgicalColor from "../components/LiturgicalColor";
 import MassRepertoire from "../components/MassRepertoire";
+import ReadingsLink from "../components/ReadingsLink";
 import WeekNav from "../components/WeekNav";
 import {
   addDays,
@@ -14,10 +15,6 @@ const longDate = new Intl.DateTimeFormat("pt-BR", {
   timeZone: "UTC",
 });
 
-// O Vatican News publica as leituras com cerca de duas semanas de antecedência.
-const READINGS_AHEAD = 14;
-const FIRST_READINGS = "2019-01-01";
-
 const buttonStyle =
   "bg-panel hover:bg-line rounded-lg px-4 py-2 font-semibold whitespace-nowrap";
 
@@ -27,8 +24,6 @@ const Liturgy = () => {
   const today = todayIso();
   const date = parseIsoDate(params.get("date")) ?? today;
   const day = liturgicalDay(date);
-  const hasReadings =
-    date >= FIRST_READINGS && date <= addDays(today, READINGS_AHEAD);
 
   return (
     <>
@@ -111,20 +106,9 @@ const Liturgy = () => {
               </div>
             ))}
           </dl>
-          {hasReadings ? (
-            <a
-              href={`https://www.vaticannews.va/pt/palavra-do-dia/${date.replaceAll("-", "/")}.html`}
-              target="_blank"
-              rel="noreferrer"
-              className="bg-gold text-nave mt-6 inline-block rounded-lg px-5 py-2.5 font-semibold hover:bg-white"
-            >
-              Ler as leituras no Vatican News
-            </a>
-          ) : (
-            <p className="text-muted mt-6">
-              O link para as leituras aparece de 2019 até duas semanas à frente.
-            </p>
-          )}
+          <div className="mt-6">
+            <ReadingsLink date={date} />
+          </div>
         </div>
       </section>
 

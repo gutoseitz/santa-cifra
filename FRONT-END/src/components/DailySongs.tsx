@@ -46,10 +46,10 @@ const DailySongs = ({ date }: { date: string }) => {
         </section>
       ))}
       <Link
-        to="/liturgy"
+        to={`/liturgy?date=${date}`}
         className="text-gold self-start font-semibold underline underline-offset-4"
       >
-        Ver todas as opções de hoje
+        Ver todas as opções deste dia
       </Link>
     </div>
   );
