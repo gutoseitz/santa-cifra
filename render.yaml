@@ -14,8 +14,9 @@ services:
         value: 26.13.1
       - key: ALLOWED_ORIGINS
         value: https://gutoseitz.github.io
+      # Cloudflare, proxy do Render e o servidor: com 3, a API vê o IP do visitante.
       - key: TRUSTED_PROXIES
-        value: 2
+        value: 3
       # Preenchidos no painel do Render, nunca aqui.
       - key: DATABASE_URL
         sync: false
