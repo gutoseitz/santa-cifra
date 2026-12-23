@@ -8,6 +8,22 @@
       name="description"
       content="Cifras de músicas católicas para violão, com troca de tom e rolagem automática."
     />
+    <script>
+      // Uma página antiga guardada pode pedir um arquivo que já não existe e ficar em branco.
+      addEventListener(
+        "error",
+        ({ target }) => {
+          if (!(target instanceof HTMLScriptElement)) return;
+          const key = "santacifra:missing-script";
+          if (sessionStorage.getItem(key) === target.src) return;
+          sessionStorage.setItem(key, target.src);
+          fetch(location.href, { cache: "reload" }).finally(() =>
+            location.reload(),
+          );
+        },
+        true,
+      );
+    </script>
   </head>
 
   <body>
