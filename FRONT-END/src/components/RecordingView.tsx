@@ -1,7 +1,9 @@
 import { useState } from "react";
 import type { Recording } from "../data/recordings";
 import { parseSheet } from "../utils/parseSheet";
-import { syncSheets } from "../utils/account";
+import { Link } from "react-router";
+import { syncSheets, useAccount } from "../utils/account";
+import { hasApi } from "../utils/api";
 import { rightsLabels, usePublishedSheet } from "../utils/publishedSheets";
 import { deleteSheet, saveSheet, useSheet } from "../utils/savedSheets";
 import PublishPanel from "./PublishPanel";
@@ -15,6 +17,7 @@ const cifraClubSearch = ({ title, artist }: Recording) =>
   `https://www.cifraclub.com.br/?q=${encodeURIComponent(`${title} ${artist}`.trim())}`;
 
 const RecordingView = ({ recording }: { recording: Recording }) => {
+  const { session } = useAccount();
   const text = useSheet(recording.slug);
   const published = usePublishedSheet(recording.slug);
   const [editing, setEditing] = useState(false);
@@ -68,6 +71,18 @@ const RecordingView = ({ recording }: { recording: Recording }) => {
           author={recording.author}
         />
         <div className="mt-5 flex flex-wrap gap-2">{links}</div>
+        {hasApi && !session && (
+          <p className="mt-6 max-w-3xl">
+            Já colou esta cifra em outro aparelho?{" "}
+            <Link
+              to="/login"
+              className="text-gold font-semibold underline underline-offset-4"
+            >
+              Entre na sua conta
+            </Link>{" "}
+            para ela aparecer aqui.
+          </p>
+        )}
         <SheetForm
           initialText={text}
           onSave={save}
