@@ -82,8 +82,9 @@ const AccountPanel = () => {
           }}
         >
           <p>
-            Isto apaga sua conta e todas as suas cifras, inclusive as
-            publicadas. Não dá para desfazer.
+            Isto apaga sua conta e suas cifras e listas. As cifras já publicadas
+            continuam nas músicas, sem o seu nome; se quiser, tire do ar antes.
+            Não dá para desfazer.
           </p>
           <label className="mt-4 block font-semibold">
             Sua senha

@@ -1,12 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Rights } from "./account";
-import { callApi, hasApi } from "./api";
+import { ApiError, callApi, hasApi } from "./api";
 
 export type PublishedSheet = {
   text: string;
   rights: Rights;
   note: string;
-  sender: string;
+  // Vazio quando quem enviou excluiu a conta. A cifra continua na música.
+  sender: string | null;
 };
 
 export const rightsLabels: Record<Rights, string> = {
@@ -16,6 +17,8 @@ export const rightsLabels: Record<Rights, string> = {
 };
 
 let slugsRequest: Promise<Set<string>> | undefined;
+let version = 0;
+const listeners = new Set<() => void>();
 
 const loadSlugs = () => {
   slugsRequest ??= callApi<string[]>("/sheets").then(
@@ -29,31 +32,48 @@ const loadSlugs = () => {
   return slugsRequest;
 };
 
-export const forgetPublishedSlugs = () => {
+// Busca de novo depois de publicar, corrigir ou tirar uma cifra do ar.
+export const refreshPublished = () => {
   slugsRequest = undefined;
+  version += 1;
+  for (const listener of listeners) listener();
 };
 
+const usePublishedVersion = () =>
+  useSyncExternalStore(
+    (listener) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+    () => version,
+  );
+
 export const usePublishedSlugs = () => {
+  const currentVersion = usePublishedVersion();
   const [slugs, setSlugs] = useState<Set<string>>(new Set());
   useEffect(() => {
     if (hasApi) loadSlugs().then(setSlugs);
-  }, []);
+  }, [currentVersion]);
   return slugs;
 };
 
 export const usePublishedSheet = (slug: string) => {
+  const currentVersion = usePublishedVersion();
   const [sheet, setSheet] = useState<PublishedSheet>();
   useEffect(() => {
     if (!hasApi) return;
     let active = true;
     callApi<PublishedSheet>(`/sheets/${encodeURIComponent(slug)}`).then(
       (found) => active && setSheet(found),
-      // A maioria das músicas não tem cifra publicada, e isso não é um erro.
-      () => undefined,
+      (error) => {
+        // A maioria das músicas não tem cifra publicada, e isso não é um erro.
+        if (active && error instanceof ApiError && error.status === 404)
+          setSheet(undefined);
+      },
     );
     return () => {
       active = false;
     };
-  }, [slug]);
+  }, [slug, currentVersion]);
   return sheet;
 };

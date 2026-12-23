@@ -27,8 +27,11 @@ As opções estão em `BACK-END/.env.example`. Os testes rodam com `npm test`.
 ## Contas e cifras
 
 - Cada pessoa guarda as próprias cifras na conta, e só ela vê.
+- Cada música tem uma cifra pública, que pertence à música: continua no ar se quem enviou mudar
+  ou excluir a conta. Uma correção só substitui a atual depois de aprovada.
 - Para uma cifra aparecer a todos, quem enviou declara que compôs, tem autorização ou que está em
-  domínio público. Depois, quem administra o site aprova em `/review`.
+  domínio público. Depois, quem administra o site aprova em `/review`,
+  e pode tirar qualquer cifra do ar na página da música.
 - Para administrar, crie a conta no site, preencha `ADMIN_EMAIL` com o e-mail dela e reinicie a API.
   Crie a conta antes: quem se cadastrar primeiro com aquele e-mail vira administrador.
 

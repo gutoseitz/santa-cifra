@@ -1,8 +1,9 @@
 import { Router } from "express";
 import { z } from "zod";
-import { currentUser, requireUser } from "../auth.ts";
+import { currentUser, requireAdmin, requireUser } from "../auth.ts";
 import type { Database } from "../database.ts";
 import { HttpError } from "../errors.ts";
+import { publishToSong } from "../songSheets.ts";
 
 const MAX_SHEETS = 2000;
 
@@ -37,7 +38,7 @@ export const publicSheetRoutes = (database: Database) => {
 
   router.get("/", async (_request, response) => {
     const sheets = await database.query<Sheet>(
-      "SELECT slug FROM sheets WHERE status = 'published' ORDER BY slug",
+      "SELECT slug FROM song_sheets ORDER BY slug",
     );
     response.json(sheets.map(({ slug }) => slug));
   });
@@ -45,14 +46,31 @@ export const publicSheetRoutes = (database: Database) => {
   router.get("/:slug", async (request, response) => {
     const [sheet] = await database.query(
       `SELECT slug, text, rights, rights_note AS note, users.name AS sender
-       FROM sheets JOIN users ON users.id = user_id
-       WHERE slug = $1 AND status = 'published'`,
+       FROM song_sheets LEFT JOIN users ON users.id = contributor_id
+       WHERE slug = $1`,
       [slugParam.parse(request.params.slug)],
     );
     if (!sheet)
       throw new HttpError(404, "Esta música não tem cifra publicada.");
     response.json(sheet);
   });
+
+  router.delete(
+    "/:slug",
+    requireUser(database),
+    requireAdmin,
+    async (request, response) => {
+      const slug = slugParam.parse(request.params.slug);
+      await database.transaction(async (query) => {
+        await query("DELETE FROM song_sheets WHERE slug = $1", [slug]);
+        await query(
+          "UPDATE sheets SET status = 'private' WHERE slug = $1 AND status = 'published'",
+          [slug],
+        );
+      });
+      response.status(204).end();
+    },
+  );
 
   return router;
 };
@@ -94,20 +112,26 @@ export const mySheetRoutes = (database: Database) => {
           `O limite é de ${MAX_SHEETS} cifras por conta.`,
         );
     }
-    // Quem muda uma cifra já aprovada precisa de nova revisão.
-    const [sheet] = await database.query(
-      `INSERT INTO sheets (user_id, slug, text) VALUES ($1, $2, $3)
-       ON CONFLICT (user_id, slug) DO UPDATE SET
-         text = excluded.text,
-         updated_at = now(),
-         status = CASE
-           WHEN sheets.text = excluded.text OR $4 = 'admin' THEN sheets.status
-           WHEN sheets.status = 'private' THEN 'private'
-           ELSE 'pending'
-         END
-       RETURNING ${columns}`,
-      [user.id, slug, text, user.role],
-    );
+    // A música continua com a versão aprovada até a mudança passar pela revisão.
+    const sheet = await database.transaction(async (query) => {
+      const [saved] = await query<Sheet & { id: number }>(
+        `INSERT INTO sheets (user_id, slug, text) VALUES ($1, $2, $3)
+         ON CONFLICT (user_id, slug) DO UPDATE SET
+           text = excluded.text,
+           updated_at = now(),
+           status = CASE
+             WHEN sheets.text = excluded.text OR $4 = 'admin' THEN sheets.status
+             WHEN sheets.status = 'private' THEN 'private'
+             ELSE 'pending'
+           END
+         RETURNING id, ${columns}`,
+        [user.id, slug, text, user.role],
+      );
+      if (user.role === "admin" && saved.status === "published")
+        await publishToSong(query, saved.id);
+      const { id: _id, ...visible } = saved;
+      return visible;
+    });
     response.json(sheet);
   });
 
@@ -122,25 +146,37 @@ export const mySheetRoutes = (database: Database) => {
   router.post("/:slug/publish", async (request, response) => {
     const slug = slugParam.parse(request.params.slug);
     const { rights, note } = publishBody.parse(request.body);
-    const userId = currentUser(response).id;
-    const existing = await find(userId, slug);
+    const user = currentUser(response);
+    const existing = await find(user.id, slug);
     if (!existing) throw new HttpError(404, "Salve a cifra antes de publicar.");
     if (existing.status === "published")
       throw new HttpError(409, "Esta cifra já está publicada.");
-    const [sheet] = await database.query(
-      `UPDATE sheets SET status = 'pending', rights = $1, rights_note = $2
-       WHERE user_id = $3 AND slug = $4 RETURNING ${columns}`,
-      [rights, note, userId, slug],
-    );
-    response.json(sheet);
+    await database.transaction(async (query) => {
+      const [{ id }] = await query<{ id: number }>(
+        `UPDATE sheets SET status = 'pending', rights = $1, rights_note = $2
+         WHERE user_id = $3 AND slug = $4 RETURNING id`,
+        [rights, note, user.id, slug],
+      );
+      // Quem administra já é quem revisa.
+      if (user.role === "admin") await publishToSong(query, id);
+    });
+    response.json(await find(user.id, slug));
   });
 
   router.delete("/:slug/publish", async (request, response) => {
-    const [sheet] = await database.query(
-      `UPDATE sheets SET status = 'private'
-       WHERE user_id = $1 AND slug = $2 RETURNING ${columns}`,
-      [currentUser(response).id, slugParam.parse(request.params.slug)],
-    );
+    const slug = slugParam.parse(request.params.slug);
+    const userId = currentUser(response).id;
+    await database.transaction(async (query) => {
+      await query(
+        "DELETE FROM song_sheets WHERE slug = $1 AND contributor_id = $2",
+        [slug, userId],
+      );
+      await query(
+        "UPDATE sheets SET status = 'private' WHERE slug = $1 AND user_id = $2",
+        [slug, userId],
+      );
+    });
+    const sheet = await find(userId, slug);
     if (!sheet) throw new HttpError(404, "Cifra não encontrada.");
     response.json(sheet);
   });

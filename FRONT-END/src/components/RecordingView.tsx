@@ -1,12 +1,13 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import type { Recording } from "../data/recordings";
 import { parseSheet } from "../utils/parseSheet";
-import { Link } from "react-router";
 import { syncSheets, useAccount } from "../utils/account";
 import { hasApi } from "../utils/api";
-import { rightsLabels, usePublishedSheet } from "../utils/publishedSheets";
+import { refreshPublished, usePublishedSheet } from "../utils/publishedSheets";
 import { deleteSheet, saveSheet, useSheet } from "../utils/savedSheets";
 import AddToList from "./AddToList";
+import PublishedNotice from "./PublishedNotice";
 import PublishPanel from "./PublishPanel";
 import SheetForm from "./SheetForm";
 import SongHeading from "./SongHeading";
@@ -18,7 +19,7 @@ const cifraClubSearch = ({ title, artist }: Recording) =>
   `https://www.cifraclub.com.br/?q=${encodeURIComponent(`${title} ${artist}`.trim())}`;
 
 const RecordingView = ({ recording }: { recording: Recording }) => {
-  const { session } = useAccount();
+  const { session, statuses } = useAccount();
   const text = useSheet(recording.slug);
   const published = usePublishedSheet(recording.slug);
   const [editing, setEditing] = useState(false);
@@ -28,14 +29,20 @@ const RecordingView = ({ recording }: { recording: Recording }) => {
 
   const save = (newText: string) => {
     if (!saveSheet(recording.slug, newText)) return false;
-    syncSheets();
+    // Se a cifra da pessoa é a da música, a mudança pode ter ido ao ar.
+    syncSheets().then(refreshPublished);
     setEditing(false);
     window.scrollTo(0, 0);
     return true;
   };
 
   const remove = () => {
-    if (!window.confirm(`Apagar a cifra de ${recording.title}?`)) return;
+    const warning =
+      statuses[recording.slug] === "published"
+        ? " Só a sua cópia será apagada; a cifra da música continua no ar."
+        : "";
+    if (!window.confirm(`Apagar a cifra de ${recording.title}?${warning}`))
+      return;
     deleteSheet(recording.slug);
     syncSheets();
   };
@@ -88,7 +95,7 @@ const RecordingView = ({ recording }: { recording: Recording }) => {
           </p>
         )}
         <SheetForm
-          initialText={text}
+          initialText={text || (published?.text ?? "")}
           onSave={save}
           onCancel={sheet ? () => setEditing(false) : undefined}
         />
@@ -113,7 +120,7 @@ const RecordingView = ({ recording }: { recording: Recording }) => {
           onClick={() => setEditing(true)}
           className={buttonStyle}
         >
-          {ownSheet ? "Editar cifra" : "Colar outra versão"}
+          {ownSheet ? "Editar cifra" : "Corrigir cifra"}
         </button>
         {ownSheet && (
           <button type="button" onClick={remove} className={buttonStyle}>
@@ -125,10 +132,11 @@ const RecordingView = ({ recording }: { recording: Recording }) => {
         <PublishPanel slug={recording.slug} />
       ) : (
         published && (
-          <p className="text-muted mt-4 max-w-2xl wrap-anywhere">
-            Cifra enviada por {published.sender}.{" "}
-            {rightsLabels[published.rights]}: {published.note}
-          </p>
+          <PublishedNotice
+            slug={recording.slug}
+            title={recording.title}
+            sheet={published}
+          />
         )
       )}
     </SongView>
