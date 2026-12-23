@@ -4,14 +4,18 @@ import SongList from "../components/SongList";
 import {
   searchMassRecordings,
   searchRecordings,
+  searchSavedSheets,
   searchSongs,
 } from "../utils/search";
+import { useSheetsVersion } from "../utils/savedSheets";
 
 const Search = () => {
   const [params] = useSearchParams();
   const query = params.get("q") ?? "";
   const songs = searchSongs(query);
+  useSheetsVersion();
   const groups = [
+    { title: "Minhas cifras", recordings: searchSavedSheets(query) },
     { title: "Artistas de hoje", recordings: searchRecordings(query) },
     { title: "Músicas para a missa", recordings: searchMassRecordings(query) },
   ].filter(({ recordings }) => recordings.length > 0);

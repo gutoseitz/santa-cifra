@@ -1,6 +1,8 @@
 // Músicas com direitos autorais: o projeto guarda só título, autor e links.
 // A cifra é colada por quem usa o site e fica no navegador dessa pessoa.
 import dailySongs from "./dailySongs.json";
+import { loadSheet } from "../utils/savedSheets";
+import { readHeader } from "../utils/sheetHeader";
 import { authorName } from "./songs";
 
 export type Recording = {
@@ -195,10 +197,19 @@ const bySlug = new Map(
 
 export const findRecording = (slug = "") => bySlug.get(slug);
 
-// Uma música pode sair das sugestões do dia depois que a cifra foi salva.
-export const findSavedRecording = (slug: string): Recording =>
-  bySlug.get(slug) ?? {
+// Músicas fora do catálogo: o nome vem da cifra ou, na falta dele, do endereço.
+export const findSavedRecording = (
+  slug: string,
+  text = loadSheet(slug),
+): Recording => {
+  const known = bySlug.get(slug);
+  if (known) return known;
+  const { title, artist } = readHeader(text);
+  return {
     slug,
-    title: slug.charAt(0).toUpperCase() + slug.slice(1).replaceAll("-", " "),
-    artist: "",
+    title:
+      title ||
+      slug.charAt(0).toUpperCase() + slug.slice(1).replaceAll("-", " "),
+    artist,
   };
+};

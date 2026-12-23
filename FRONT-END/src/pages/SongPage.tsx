@@ -3,7 +3,7 @@ import AddToList from "../components/AddToList";
 import ListNavigator from "../components/ListNavigator";
 import RecordingView from "../components/RecordingView";
 import SongView from "../components/SongView";
-import { findRecording, findSavedRecording } from "../data/recordings";
+import { findRecording } from "../data/recordings";
 import { authorName, findSong } from "../data/songs";
 import { usePublishedSlugs } from "../utils/publishedSheets";
 import { loadSheet } from "../utils/savedSheets";
@@ -32,16 +32,13 @@ const SongPage = () => {
       </>
     );
 
-  const recording =
-    findRecording(slug) ??
-    (loadSheet(slug) || publishedSlugs.has(slug) || list
-      ? findSavedRecording(slug)
-      : undefined);
-  if (recording)
+  const exists =
+    findRecording(slug) || loadSheet(slug) || publishedSlugs.has(slug) || list;
+  if (exists)
     return (
       <>
         {navigator}
-        <RecordingView key={slug} recording={recording} />
+        <RecordingView key={slug} slug={slug} />
       </>
     );
 

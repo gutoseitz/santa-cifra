@@ -1,5 +1,12 @@
-import { massRecordings, recordings, type Recording } from "../data/recordings";
+import {
+  findRecording,
+  findSavedRecording,
+  massRecordings,
+  recordings,
+  type Recording,
+} from "../data/recordings";
 import { authorName, findSong, songs } from "../data/songs";
+import { loadAllSheets } from "./savedSheets";
 
 const normalize = (text: string) =>
   text
@@ -42,3 +49,12 @@ export const searchRecordings = (query: string) => matching(recordings, query);
 
 export const searchMassRecordings = (query: string) =>
   matching(massRecordings, query);
+
+// Cifras salvas de músicas que não estão no catálogo do site.
+export const searchSavedSheets = (query: string) =>
+  matching(
+    Object.entries(loadAllSheets())
+      .filter(([slug]) => !findRecording(slug))
+      .map(([slug, text]) => findSavedRecording(slug, text)),
+    query,
+  );

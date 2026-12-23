@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import type { Recording } from "../data/recordings";
+import { findSavedRecording, type Recording } from "../data/recordings";
 import { parseSheet } from "../utils/parseSheet";
 import { syncSheets, useAccount } from "../utils/account";
 import { hasApi } from "../utils/api";
@@ -18,10 +18,12 @@ const buttonStyle = "bg-panel hover:bg-line rounded-lg px-4 py-2 font-semibold";
 const cifraClubSearch = ({ title, artist }: Recording) =>
   `https://www.cifraclub.com.br/?q=${encodeURIComponent(`${title} ${artist}`.trim())}`;
 
-const RecordingView = ({ recording }: { recording: Recording }) => {
+const RecordingView = ({ slug }: { slug: string }) => {
   const { session, statuses } = useAccount();
-  const text = useSheet(recording.slug);
-  const published = usePublishedSheet(recording.slug);
+  const text = useSheet(slug);
+  const published = usePublishedSheet(slug);
+  // Fora do catálogo, o título vem da própria cifra.
+  const recording = findSavedRecording(slug, text || published?.text);
   const [editing, setEditing] = useState(false);
   const ownSheet = parseSheet(text);
   // A cifra da própria pessoa vem antes da publicada.
