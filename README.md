@@ -75,7 +75,8 @@ ou ao Músicas para Missa. Quem usa o site pode colar a cifra ali, e ela fica sa
 
 As sugestões de cada missa vêm do [Músicas para Missa](https://musicasparamissa.com.br/) e ficam em
 `FRONT-END/src/data/dailySongs.json`. O arquivo guarda só títulos, autores e links, e cobre os dias
-que aquele site já publicou. Para buscar os próximos dias:
+que aquele site já publicou. O GitHub busca os novos dias toda segunda-feira, pelo fluxo
+`.github/workflows/update-songs.yml`, e avisa por e-mail se algo falhar. Para buscar na hora:
 
 ```
 cd FRONT-END
