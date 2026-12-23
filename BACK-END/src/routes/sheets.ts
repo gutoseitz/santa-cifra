@@ -6,7 +6,7 @@ import { HttpError } from "../errors.ts";
 
 const MAX_SHEETS = 2000;
 
-const slugParam = z
+export const slugParam = z
   .string()
   .regex(/^[\p{L}\p{N}-]{1,150}$/u, "Endereço da música inválido.");
 const textBody = z.object({

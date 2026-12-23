@@ -6,6 +6,7 @@ import { syncSheets, useAccount } from "../utils/account";
 import { hasApi } from "../utils/api";
 import { rightsLabels, usePublishedSheet } from "../utils/publishedSheets";
 import { deleteSheet, saveSheet, useSheet } from "../utils/savedSheets";
+import AddToList from "./AddToList";
 import PublishPanel from "./PublishPanel";
 import SheetForm from "./SheetForm";
 import SongHeading from "./SongHeading";
@@ -70,7 +71,10 @@ const RecordingView = ({ recording }: { recording: Recording }) => {
           artist={recording.artist}
           author={recording.author}
         />
-        <div className="mt-5 flex flex-wrap gap-2">{links}</div>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {links}
+          <AddToList slug={recording.slug} />
+        </div>
         {hasApi && !session && (
           <p className="mt-6 max-w-3xl">
             Já colou esta cifra em outro aparelho?{" "}
@@ -103,6 +107,7 @@ const RecordingView = ({ recording }: { recording: Recording }) => {
     >
       <div className="mt-5 flex flex-wrap gap-2">
         {links}
+        <AddToList slug={recording.slug} />
         <button
           type="button"
           onClick={() => setEditing(true)}

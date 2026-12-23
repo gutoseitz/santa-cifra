@@ -9,6 +9,15 @@ import {
   replaceSyncedSheets,
   unsyncedSlugs,
 } from "./savedSheets";
+import {
+  clearSetlists,
+  findSetlist,
+  markAllListsUnsynced,
+  markListSynced,
+  replaceSyncedLists,
+  unsyncedListIds,
+  type Setlist,
+} from "./setlists";
 
 export type User = {
   id: number;
@@ -78,6 +87,7 @@ export const callAccountApi = async <T>(
       state.session?.token === session.token
     ) {
       markAllUnsynced();
+      markAllListsUnsynced();
       setSession();
     }
     throw error;
@@ -94,12 +104,23 @@ const sendChanges = async () => {
     else await callAccountApi(sheetPath(slug), { method: "DELETE" });
     markSynced(slug, text);
   }
+  for (const id of unsyncedListIds()) {
+    const list = findSetlist(id);
+    if (list)
+      await callAccountApi(`/my/lists/${id}`, {
+        method: "PUT",
+        body: { name: list.name, slugs: list.slugs },
+      });
+    else await callAccountApi(`/my/lists/${id}`, { method: "DELETE" });
+    markListSynced(id, list);
+  }
 };
 
-const receiveSheets = async () => {
+const receiveChanges = async () => {
   const token = state.session?.token;
-  const [sheets, user] = await Promise.all([
+  const [sheets, lists, user] = await Promise.all([
     callAccountApi<AccountSheet[]>("/my/sheets"),
+    callAccountApi<Setlist[]>("/my/lists"),
     callAccountApi<User>("/auth/me"),
   ]);
   // A pessoa pode ter saído ou trocado de conta durante a resposta.
@@ -107,6 +128,7 @@ const receiveSheets = async () => {
   replaceSyncedSheets(
     Object.fromEntries(sheets.map(({ slug, text }) => [slug, text])),
   );
+  replaceSyncedLists(lists);
   const session = { token, user };
   localStorage.setItem(SESSION, JSON.stringify(session));
   setState({
@@ -125,7 +147,7 @@ export const syncSheets = () => {
     if (!state.session) return false;
     try {
       await sendChanges();
-      await receiveSheets();
+      await receiveChanges();
       setState({ syncError: "" });
       return true;
     } catch (error) {
@@ -177,15 +199,16 @@ export const enter = async (
 export const leave = async () => {
   if (
     !(await syncSheets()) &&
-    unsyncedSlugs().length > 0 &&
+    unsyncedSlugs().length + unsyncedListIds().length > 0 &&
     !window.confirm(
-      "Há cifras que ainda não foram para a sua conta. Sair e apagar deste aparelho mesmo assim?",
+      "Há cifras ou listas que ainda não foram para a sua conta. Sair e apagar deste aparelho mesmo assim?",
     )
   )
     return;
   const token = state.session?.token;
   setSession();
   clearSheets();
+  clearSetlists();
   // O aparelho já esqueceu a sessão; o servidor também a encerra quando possível.
   callApi("/auth/logout", { method: "POST", token }).catch(() => undefined);
 };
@@ -194,6 +217,7 @@ export const deleteAccount = async (password: string) => {
   await callAccountApi("/auth/me", { method: "DELETE", body: { password } });
   setSession();
   clearSheets();
+  clearSetlists();
 };
 
 const setStatus = ({ slug, status }: AccountSheet) =>

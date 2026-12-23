@@ -2,10 +2,14 @@ import { Link, NavLink, Outlet, ScrollRestoration } from "react-router";
 import { useAccount } from "../utils/account";
 import SearchForm from "./SearchForm";
 
-const pages = [
+type Page = { to: string; label: string; short?: string };
+
+const pages: Page[] = [
   { to: "/", label: "Início" },
-  { to: "/liturgy", label: "Liturgia diária" },
-  { to: "/songs", label: "Cifras litúrgicas" },
+  { to: "/liturgy", label: "Liturgia diária", short: "Liturgia" },
+  { to: "/songs", label: "Cifras litúrgicas", short: "Cifras" },
+  { to: "/lists", label: "Listas" },
+  { to: "/tuner", label: "Afinador" },
 ];
 
 const Layout = () => {
@@ -29,16 +33,23 @@ const Layout = () => {
           </Link>
           <nav
             aria-label="Páginas"
-            className="flex w-full flex-wrap gap-x-4 gap-y-1 text-sm sm:gap-x-5 sm:text-base md:mr-auto md:w-auto"
+            className="flex w-full flex-wrap gap-x-3 gap-y-1 text-sm sm:gap-x-5 sm:text-base md:mr-auto md:w-auto"
           >
             {[...pages, { to: "/login", label: loginLabel }].map(
-              ({ to, label }) => (
+              ({ to, label, short }: Page) => (
                 <NavLink
                   key={to}
                   to={to}
                   className="hover:text-gold aria-[current]:text-gold font-semibold whitespace-nowrap"
                 >
-                  {label}
+                  {short ? (
+                    <>
+                      <span className="sm:hidden">{short}</span>
+                      <span className="max-sm:hidden">{label}</span>
+                    </>
+                  ) : (
+                    label
+                  )}
                 </NavLink>
               ),
             )}

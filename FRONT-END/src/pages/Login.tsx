@@ -39,6 +39,8 @@ const Login = () => {
         creating ? "/auth/register" : "/auth/login",
         Object.fromEntries(data) as Record<string, string>,
       );
+      // Ao sair da conta, a pessoa volta para a tela de entrar.
+      setCreating(false);
     } catch (problem) {
       setError(errorMessage(problem));
     }

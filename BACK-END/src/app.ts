@@ -3,6 +3,7 @@ import express from "express";
 import type { Database } from "./database.ts";
 import { handleError, notFound } from "./errors.ts";
 import { authRoutes } from "./routes/auth.ts";
+import { listRoutes } from "./routes/lists.ts";
 import { reviewRoutes } from "./routes/review.ts";
 import { mySheetRoutes, publicSheetRoutes } from "./routes/sheets.ts";
 
@@ -32,6 +33,7 @@ export const createApp = ({
   app.use("/auth", authRoutes(database, attemptLimit));
   app.use("/sheets", publicSheetRoutes(database));
   app.use("/my/sheets", mySheetRoutes(database));
+  app.use("/my/lists", listRoutes(database));
   app.use("/review", reviewRoutes(database));
   app.use(notFound);
   app.use(handleError);
