@@ -1,12 +1,17 @@
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import AuthorGrid from "../components/AuthorGrid";
 import DailySongs from "../components/DailySongs";
-import TodayBanner from "../components/TodayBanner";
+import DaySummary from "../components/DaySummary";
+import LiturgicalCalendar from "../components/LiturgicalCalendar";
 import { authors } from "../data/songs";
 import { moments } from "../utils/liturgicalSongs";
-import { todayIso } from "../utils/liturgy";
+import { parseIsoDate, todayIso } from "../utils/liturgy";
 
 const Home = () => {
+  const [params] = useSearchParams();
+  const today = todayIso();
+  const date = parseIsoDate(params.get("date")) ?? today;
+
   return (
     <>
       <title>SantaCifra | Cifras de músicas católicas</title>
@@ -14,9 +19,22 @@ const Home = () => {
         Cifras católicas para tocar na missa e em casa
       </h1>
 
-      <TodayBanner />
+      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
+        <DaySummary date={date} today={today} />
+        {/* Outro mês escolhido, ou a volta para hoje, abre o calendário nele. */}
+        <LiturgicalCalendar key={date.slice(0, 7)} date={date} today={today} />
+      </div>
 
       <section className="mt-12">
+        <h2 className="font-display mb-4 text-3xl font-semibold">
+          {date === today
+            ? "Cantos do dia para a missa"
+            : `Cantos para a missa de ${date.split("-").reverse().join("/")}`}
+        </h2>
+        <DailySongs date={date} />
+      </section>
+
+      <section className="mt-14">
         <h2 className="font-display mb-4 text-3xl font-semibold">
           Cifras para cada momento da missa
         </h2>
@@ -34,18 +52,11 @@ const Home = () => {
         </ul>
       </section>
 
-      <section className="mt-12">
+      <section className="mt-14">
         <h2 className="font-display mb-4 text-3xl font-semibold">
           Artistas católicos de hoje
         </h2>
         <AuthorGrid authors={authors.filter((author) => author.contemporary)} />
-      </section>
-
-      <section className="mt-14">
-        <h2 className="font-display mb-4 text-3xl font-semibold">
-          Cantos do dia para a missa
-        </h2>
-        <DailySongs date={todayIso()} />
       </section>
     </>
   );

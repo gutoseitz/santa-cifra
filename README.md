@@ -54,7 +54,7 @@ pelo fluxo `.github/workflows/deploy.yml`.
 
 ## Páginas
 
-- `/`: início, com a liturgia, os cantos do dia, os momentos da missa e os artistas.
+- `/`: início, com o calendário litúrgico, os cantos do dia escolhido, os momentos da missa e os artistas.
 - `/liturgy`: liturgia diária, com as músicas de cada missa.
 - `/songs`: cifras litúrgicas, por momento da missa e tempo litúrgico.
 - `/lists`: listas de músicas em sequência, para tocar uma depois da outra.
