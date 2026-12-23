@@ -100,7 +100,8 @@ A página `/liturgy` calcula o tempo, a cor e a celebração de cada dia pelo ca
 - `FRONT-END/src/utils/liturgy.ts`: tempos litúrgicos e celebrações móveis, a partir da Páscoa.
 - `FRONT-END/src/utils/dailyMasses.ts`: músicas de cada missa, a partir de `dailySongs.json`.
 
-As leituras têm direitos autorais, por isso a página leva ao Vatican News.
+As leituras vêm do [leitor do Evangelizo](http://feed.evangelizo.org/v2/reader.php), que esse projeto oferece para uso em outros sites.
+O navegador busca o texto direto deles, com crédito, e o projeto não guarda cópia. Elas existem para até 30 dias antes e depois de hoje.
 
 ## Conteúdo
 

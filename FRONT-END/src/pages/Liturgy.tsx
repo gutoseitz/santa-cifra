@@ -1,7 +1,7 @@
 import { Link, useNavigate, useSearchParams } from "react-router";
 import LiturgicalColor from "../components/LiturgicalColor";
 import MassRepertoire from "../components/MassRepertoire";
-import ReadingsLink from "../components/ReadingsLink";
+import Readings from "../components/Readings";
 import WeekNav from "../components/WeekNav";
 import {
   addDays,
@@ -106,10 +106,12 @@ const Liturgy = () => {
               </div>
             ))}
           </dl>
-          <div className="mt-6">
-            <ReadingsLink date={date} />
-          </div>
         </div>
+      </section>
+
+      <section id="readings" className="mt-12 scroll-mt-6">
+        <h2 className="font-display mb-4 text-3xl font-semibold">Leituras</h2>
+        <Readings date={date} />
       </section>
 
       <section className="mt-12">

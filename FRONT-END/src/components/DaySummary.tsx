@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import { liturgicalDay } from "../utils/liturgy";
 import LiturgicalColor from "./LiturgicalColor";
-import ReadingsLink from "./ReadingsLink";
 
 const longDate = new Intl.DateTimeFormat("pt-BR", {
   dateStyle: "full",
@@ -29,14 +28,17 @@ const DaySummary = ({ date, today }: { date: string; today: string }) => {
             .filter(Boolean)
             .join(", ")}
         </p>
-        <div className="mt-5">
-          <ReadingsLink date={date} />
-        </div>
+        <Link
+          to={`/liturgy?date=${date}#readings`}
+          className="bg-gold text-nave mt-5 inline-block rounded-lg px-5 py-2.5 font-semibold hover:bg-white"
+        >
+          Ler as leituras
+        </Link>
         {date !== today && (
           <Link
             to="/"
             preventScrollReset
-            className="text-gold mt-4 inline-block font-semibold underline underline-offset-4"
+            className="text-gold mt-4 block w-fit font-semibold underline underline-offset-4"
           >
             Voltar para hoje
           </Link>
