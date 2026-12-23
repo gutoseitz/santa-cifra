@@ -90,6 +90,8 @@ const fromEmbedded = (embedded: PGlite): Database => ({
 // embutido, que guarda os dados em uma pasta e não precisa de instalação.
 const connect = async (url: string | undefined, directory?: string) => {
   if (url) {
+    if (!/^postgres(ql)?:\/\//.test(url))
+      throw new Error("DATABASE_URL precisa começar com postgresql://");
     const { default: pg } = await import("pg");
     const pool = new pg.Pool({
       connectionString: url,

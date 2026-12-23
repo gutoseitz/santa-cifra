@@ -35,7 +35,7 @@ jobs:
       - run: npm run build -- --base=/santa-cifra/
         env:
           # Vazio, o site é publicado sem contas.
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_API_URL: https://santa-cifra-api.onrender.com
       # O GitHub Pages abre o 404.html nos links diretos, e o site mostra a página certa.
       - run: cp dist/index.html dist/404.html
       - uses: actions/configure-pages@v6

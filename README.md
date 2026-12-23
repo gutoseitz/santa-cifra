@@ -32,16 +32,14 @@ As opções estão em `BACK-END/.env.example`. Os testes rodam com `npm test`.
 - Para administrar, crie a conta no site, preencha `ADMIN_EMAIL` com o e-mail dela e reinicie a API.
   Crie a conta antes: quem se cadastrar primeiro com aquele e-mail vira administrador.
 
-O site só usa a API quando `VITE_API_URL` existe no build. Sem ela, como hoje no GitHub Pages,
-as cifras ficam apenas no navegador e o login avisa que não está disponível.
+O site só usa a API quando `VITE_API_URL` existe no build. Sem ela, as cifras ficam apenas no navegador e o login avisa que não está disponível.
 
 ## Hospedagem da API
 
 1. Crie um banco no [Neon](https://neon.com), na região US East (N. Virginia), e copie o endereço de conexão.
 2. No [Render](https://render.com), crie um Blueprint com este repositório. O arquivo `render.yaml` já traz a configuração.
 3. Cole o endereço do banco em `DATABASE_URL` e deixe `ADMIN_EMAIL` vazio.
-4. No GitHub, em Settings > Secrets and variables > Actions > Variables, crie `VITE_API_URL` com o endereço
-   da API, sem barra no fim, e rode de novo o fluxo de publicação.
+4. Coloque o endereço da API, sem barra no fim, em `VITE_API_URL` no arquivo `.github/workflows/deploy.yml`.
 5. Crie a sua conta no site, preencha `ADMIN_EMAIL` no Render e espere a API reiniciar.
 
 O endereço do banco dá acesso a tudo: ele fica só no painel do Render, nunca no código.

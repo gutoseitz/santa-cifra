@@ -25,8 +25,9 @@ export const createApp = ({
   app.use(cors({ origin: allowedOrigins }));
   app.use(express.json({ limit: "250kb" }));
 
-  app.get("/health", (_request, response) => {
-    response.json({ ok: true });
+  // O IP de quem pergunta mostra se TRUSTED_PROXIES está certo.
+  app.get("/health", (request, response) => {
+    response.json({ ok: true, ip: request.ip });
   });
   app.use("/auth", authRoutes(database, attemptLimit));
   app.use("/sheets", publicSheetRoutes(database));
