@@ -64,7 +64,7 @@ const Review = () => {
       )}
       <ul className="mt-6 flex flex-col gap-10">
         {sheets?.map((sheet) => {
-          const { title, artist } = findSavedRecording(sheet.slug);
+          const { title, artist } = findSavedRecording(sheet.slug, sheet.text);
           return (
             <li key={sheet.id} className="border-line border-t pt-6">
               <h2 className="text-2xl font-semibold">

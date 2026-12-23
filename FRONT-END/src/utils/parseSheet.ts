@@ -1,6 +1,7 @@
 import type { Section } from "../data/songs";
 import { isChord } from "./chords";
 import { guessKey } from "./guessKey";
+import { readHeader } from "./sheetHeader";
 
 type Sheet = { key: string; sections: Section[] };
 
@@ -98,9 +99,8 @@ const markInlineChords = (line: string) => {
 };
 
 export const parseSheet = (text: string): Sheet | undefined => {
-  const lines = text
-    .replace(/\r/g, "")
-    .replace(/\u00a0/g, " ")
+  const lines = readHeader(text.replace(/\r/g, ""))
+    .body.replace(/\u00a0/g, " ")
     .replace(/\t/g, "    ")
     .replace(/♯/g, "#")
     .replace(/♭/g, "b")

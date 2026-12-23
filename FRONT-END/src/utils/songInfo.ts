@@ -1,7 +1,12 @@
 import { findSavedRecording } from "../data/recordings";
 import { authorName, findSong } from "../data/songs";
 import { loadSheet } from "./savedSheets";
-import { searchMassRecordings, searchRecordings, searchSongs } from "./search";
+import {
+  searchMassRecordings,
+  searchRecordings,
+  searchSavedSheets,
+  searchSongs,
+} from "./search";
 
 export type SongInfo = { slug: string; title: string; artist: string };
 
@@ -18,6 +23,7 @@ export const hasSheet = (slug: string, publishedSlugs: Set<string>) =>
 export const searchAll = (query: string): SongInfo[] =>
   [
     ...searchSongs(query),
+    ...searchSavedSheets(query),
     ...searchRecordings(query),
     ...searchMassRecordings(query),
   ].map(({ slug }) => songInfo(slug));

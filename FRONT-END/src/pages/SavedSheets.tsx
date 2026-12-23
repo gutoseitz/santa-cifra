@@ -25,8 +25,8 @@ const SavedSheets = () => {
   const sheets = loadAllSheets();
   const [message, setMessage] = useState("");
 
-  const recordings = Object.keys(sheets)
-    .map(findSavedRecording)
+  const recordings = Object.entries(sheets)
+    .map(([slug, text]) => findSavedRecording(slug, text))
     .sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
 
   const download = () => {
