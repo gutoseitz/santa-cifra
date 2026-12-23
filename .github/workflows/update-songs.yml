@@ -1,0 +1,59 @@
+name: Buscar músicas dos próximos dias
+
+on:
+  schedule:
+    # Segunda-feira, 6h17 em Mato Grosso do Sul.
+    - cron: "17 10 * * 1"
+  workflow_dispatch:
+  # Mudar este fluxo já mostra se ele funciona.
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/update-songs.yml
+      - FRONT-END/scripts/update-daily-songs.mjs
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-songs
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: FRONT-END
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: FRONT-END/package-lock.json
+      - run: npm run update-songs
+      - id: changes
+        run: |
+          if git diff --quiet -- src/data/dailySongs.json; then
+            echo "Nenhum dia novo."
+          else
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          fi
+      # Só grava se o site continua compilando com os dados novos.
+      - if: steps.changes.outputs.found
+        run: npm ci && npm run build
+      - if: steps.changes.outputs.found
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # O envio feito por um fluxo não dispara outro, por isso a publicação é chamada aqui.
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza as músicas dos próximos dias" -- src/data/dailySongs.json
+          git pull --rebase
+          git push
+          gh workflow run deploy.yml
+      # Falha de propósito, para o GitHub avisar por e-mail.
+      - run: npm run update-songs -- --check

@@ -1,11 +1,19 @@
 // Atualiza src/data/dailySongs.json com as sugestões do Músicas para Missa.
 // Guarda só título, autor e endereço: a letra e a cifra ficam no site de origem.
+// Busca só os dias que ainda não estão no arquivo, para não trocar o que já foi publicado.
 // Uso: npm run update-songs
+//      npm run update-songs -- --check   avisa se faltam poucos dias para a lista acabar
 import { readFileSync, writeFileSync } from "node:fs";
 
 const SITE = "https://musicasparamissa.com.br";
 const FILE = new URL("../src/data/dailySongs.json", import.meta.url);
 const PARALLEL_REQUESTS = 3;
+const ATTEMPTS = 3;
+const DAYS_BACK = 7;
+const DAYS_KEPT = 365;
+const MIN_DAYS_AHEAD = 10;
+// Uma missa com menos momentos que isto é buscada de novo na próxima vez.
+const COMPLETE_MASS = 7;
 
 // início do título na página de origem, nome no SantaCifra, quantidade, prefere quem tem autor
 const MOMENTS = [
@@ -98,12 +106,38 @@ const parseTitle = (raw, moment) => {
 };
 
 const fetchText = async (url) => {
-  const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
-  if (!response.ok) throw new Error(`${url} respondeu ${response.status}`);
-  return response.text();
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        signal: AbortSignal.timeout(20_000),
+      });
+      if (!response.ok) throw new Error(`${url} respondeu ${response.status}`);
+      return await response.text();
+    } catch (error) {
+      if (attempt === ATTEMPTS) throw error;
+      await new Promise((resolve) => setTimeout(resolve, attempt * 3000));
+    }
+  }
 };
 
-const songs = {};
+const dateFromToday = (days) =>
+  new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+
+const saved = JSON.parse(readFileSync(FILE, "utf8"));
+
+if (process.argv.includes("--check")) {
+  const last = Object.keys(saved.days).sort().at(-1);
+  console.log(`As músicas vão até ${last}.`);
+  if (last < dateFromToday(MIN_DAYS_AHEAD)) {
+    console.error(
+      "A lista está acabando, e o Músicas para Missa ainda não publicou novos dias.",
+    );
+    process.exit(1);
+  }
+  process.exit(0);
+}
+
+const songs = { ...saved.songs };
 const absolute = (url) =>
   new URL(url, SITE).href.replace("http://", "https://").replace(/\/?$/, "/");
 
@@ -167,50 +201,60 @@ const readDay = async (date, page) => {
   return masses.length > 0 ? masses : [{ name: "", url, moments }];
 };
 
-const calendar = JSON.parse(await fetchText(`${SITE}/datas.json`));
-const firstDate = new Date(Date.now() - 7 * 86_400_000)
-  .toISOString()
-  .slice(0, 10);
-const pending = Object.entries(calendar)
-  .map(([key, day]) => [key.split("/").reverse().join("-"), day.url])
-  .filter(([date]) => date >= firstDate)
-  .sort(([a], [b]) => a.localeCompare(b));
+const isComplete = (masses) =>
+  masses.every(({ moments }) => moments.length >= COMPLETE_MASS);
+const hasSongs = (masses) => masses.some(({ moments }) => moments.length > 0);
 
-const results = {};
-const queue = [...pending];
+const calendar = JSON.parse(await fetchText(`${SITE}/datas.json`));
+const today = dateFromToday(0);
+const firstDate = dateFromToday(-DAYS_BACK);
+const queue = Object.entries(calendar)
+  .map(([key, day]) => [key.split("/").reverse().join("-"), day.url])
+  .filter(([date]) => {
+    const masses = saved.days[date];
+    return masses ? date >= today && !isComplete(masses) : date >= firstDate;
+  })
+  .sort(([a], [b]) => a.localeCompare(b));
+if (Object.keys(calendar).length === 0)
+  throw new Error("O calendário do Músicas para Missa veio vazio.");
+
+const found = {};
+const expected = queue.length;
 await Promise.all(
   Array.from({ length: PARALLEL_REQUESTS }, async () => {
     for (let next = queue.shift(); next; next = queue.shift())
-      results[next[0]] = await readDay(...next);
+      found[next[0]] = await readDay(...next);
   }),
 );
 
-const incomplete = Object.entries(results).filter(([, masses]) =>
-  masses.some(({ moments }) => moments.length < 7),
-);
-const days = Object.fromEntries(
-  Object.entries(results).sort(([a], [b]) => a.localeCompare(b)),
-);
-if (Object.keys(days).length === 0) throw new Error("Nenhum dia encontrado.");
+// Se a maioria vier vazia, a página de origem mudou, e gravar estragaria a lista.
+const filled = Object.entries(found).filter(([, masses]) => hasSongs(masses));
+if (filled.length < expected / 2)
+  throw new Error(
+    `Só ${filled.length} de ${expected} dias vieram com músicas. A página de origem pode ter mudado.`,
+  );
 
+const oldest = dateFromToday(-DAYS_KEPT);
+const days = Object.fromEntries(
+  Object.entries({ ...saved.days, ...Object.fromEntries(filled) })
+    .filter(([date]) => date >= oldest)
+    .sort(([a], [b]) => a.localeCompare(b)),
+);
+// As músicas ficam mesmo quando o dia sai: elas podem estar em listas e cifras salvas.
 const sorted = Object.fromEntries(
   Object.entries(songs).sort(([a], [b]) => a.localeCompare(b)),
 );
-const text = JSON.stringify({ songs: sorted, days }, null, 1) + "\n";
-let previous = "";
-try {
-  previous = readFileSync(FILE, "utf8").replaceAll("\r\n", "\n");
-} catch {
-  // Primeira execução: o arquivo ainda não existe.
-}
-writeFileSync(FILE, text);
+const updated = { songs: sorted, days };
+if (JSON.stringify(updated) !== JSON.stringify(saved))
+  writeFileSync(FILE, JSON.stringify(updated, null, 1) + "\n");
 
 const dates = Object.keys(days);
+const newSongs = Object.keys(sorted).length - Object.keys(saved.songs).length;
 console.log(
-  `${dates.length} dias, de ${dates[0]} a ${dates.at(-1)}, e ${Object.keys(sorted).length} músicas.`,
+  `${filled.length} dias buscados e ${newSongs} músicas novas. A lista vai de ${dates[0]} a ${dates.at(-1)}.`,
 );
-console.log(previous === text ? "Nada mudou." : "Arquivo atualizado.");
-for (const [date, masses] of incomplete)
-  console.log(
-    `Confira ${date}: ${masses.map(({ name, moments }) => `${name || "missa"} com ${moments.length} momentos`).join("; ")}`,
-  );
+for (const [date, masses] of Object.entries(found))
+  if (!isComplete(masses))
+    console.log(
+      `Confira ${date}: ${masses.map(({ name, moments }) => `${name || "missa"} com ${moments.length} momentos`).join("; ")}`,
+    );
