@@ -6,7 +6,7 @@ import {
   type Rights,
 } from "../utils/account";
 import { errorMessage } from "../utils/api";
-import { forgetPublishedSlugs } from "../utils/publishedSheets";
+import { refreshPublished } from "../utils/publishedSheets";
 
 const options: { value: Rights; label: string; hint: string }[] = [
   {
@@ -28,8 +28,9 @@ const options: { value: Rights; label: string; hint: string }[] = [
 
 const statusTexts = {
   private: "",
-  pending: "Em revisão. Depois de aprovada, todos vão ver esta cifra.",
-  published: "Publicada. Todos podem ver esta cifra.",
+  pending:
+    "Em revisão. Depois de aprovada, ela passa a ser a cifra da música para todos.",
+  published: "Esta é a cifra da música que todos veem.",
   rejected: "Não foi aprovada. Só você vê esta cifra.",
 };
 
@@ -44,6 +45,7 @@ const PublishPanel = ({ slug }: { slug: string }) => {
   if (!session) return null;
 
   const status = statuses[slug] ?? "private";
+  const isAdmin = session.user.role === "admin";
   const isPublic = status === "pending" || status === "published";
 
   const run = async (action: () => Promise<void>) => {
@@ -51,7 +53,7 @@ const PublishPanel = ({ slug }: { slug: string }) => {
     setError("");
     try {
       await action();
-      forgetPublishedSlugs();
+      refreshPublished();
       setOpen(false);
     } catch (problem) {
       setError(errorMessage(problem));
@@ -69,7 +71,7 @@ const PublishPanel = ({ slug }: { slug: string }) => {
             onClick={() => run(() => withdrawPublication(slug))}
             className={buttonStyle}
           >
-            Deixar só para mim
+            {status === "published" ? "Tirar do ar" : "Cancelar envio"}
           </button>
         ) : (
           !open && (
@@ -135,7 +137,7 @@ const PublishPanel = ({ slug }: { slug: string }) => {
               disabled={busy}
               className="bg-gold text-nave rounded-lg px-5 py-2.5 font-semibold hover:bg-white"
             >
-              Enviar para revisão
+              {isAdmin ? "Publicar agora" : "Enviar para revisão"}
             </button>
             <button
               type="button"

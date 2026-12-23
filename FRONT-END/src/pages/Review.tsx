@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { findSavedRecording } from "../data/recordings";
 import { callAccountApi, useAccount, type Rights } from "../utils/account";
 import { errorMessage } from "../utils/api";
-import { forgetPublishedSlugs, rightsLabels } from "../utils/publishedSheets";
+import { refreshPublished, rightsLabels } from "../utils/publishedSheets";
 import NotFound from "./NotFound";
 
 type PendingSheet = {
@@ -39,7 +39,7 @@ const Review = () => {
         method: "POST",
         body: { approve, text },
       });
-      forgetPublishedSlugs();
+      refreshPublished();
       setSheets(await callAccountApi<PendingSheet[]>("/review"));
     } catch (problem) {
       setError(errorMessage(problem));

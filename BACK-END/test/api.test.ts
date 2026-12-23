@@ -142,10 +142,10 @@ test("só publica depois da declaração e da revisão", async () => {
   assert.equal((await call("GET", "/sheets/hino")).data.sender, "eva");
   assert.deepEqual((await call("GET", "/sheets")).data, ["hino"]);
 
-  // Mudar o texto tira do ar até a próxima revisão.
+  // A música mantém a versão aprovada até a mudança passar pela revisão.
   const changed = { token: author, body: { text: `${text} nova` } };
   assert.equal((await call("PUT", path, changed)).data.status, "pending");
-  assert.equal((await call("GET", "/sheets/hino")).status, 404);
+  assert.equal((await call("GET", "/sheets/hino")).data.text, text);
 });
 
 test("aprovar outra cifra da mesma música substitui a anterior", async () => {
@@ -254,4 +254,70 @@ test("guarda as listas na ordem escolhida, separadas por conta", async () => {
   await call("DELETE", path, { token: joana });
   assert.deepEqual((await call("GET", "/my/lists", { token: joana })).data, []);
   assert.equal((await call("GET", "/my/lists", { token: lia })).data.length, 1);
+});
+
+const enterAsAdmin = async () =>
+  (
+    await call("POST", "/auth/login", {
+      body: { email: "adm@exemplo.com", password: "senha-de-teste" },
+    })
+  ).data.token as string;
+
+const declared = { rights: "authorized", note: "Autorizada pelo autor." };
+
+test("a cifra aprovada pertence à música, não à conta", async () => {
+  const [author, admin] = [await register("kaio"), await enterAsAdmin()];
+  const publish = async (slug: string) => {
+    const path = `/my/sheets/${slug}`;
+    await call("PUT", path, { token: author, body: { text } });
+    await call("POST", `${path}/publish`, { token: author, body: declared });
+    const list = (await call("GET", "/review", { token: admin })).data;
+    const { id } = list.find((sheet: { slug: string }) => sheet.slug === slug);
+    const body = { approve: true, text };
+    await call("POST", `/review/${id}`, { token: admin, body });
+  };
+  await publish("gloria");
+  await publish("retirada");
+
+  // Apagar a cópia da conta não mexe na música; pedir para retirar, sim.
+  await call("DELETE", "/my/sheets/gloria", { token: author });
+  assert.equal((await call("GET", "/sheets/gloria")).data.sender, "kaio");
+  await call("DELETE", "/my/sheets/retirada/publish", { token: author });
+  assert.equal((await call("GET", "/sheets/retirada")).status, 404);
+
+  // Outra pessoa não retira a cifra de quem enviou.
+  const other = await register("lara");
+  await call("PUT", "/my/sheets/gloria", { token: other, body: { text } });
+  await call("DELETE", "/my/sheets/gloria/publish", { token: other });
+  assert.equal((await call("GET", "/sheets/gloria")).status, 200);
+  assert.equal(
+    (await call("DELETE", "/sheets/gloria", { token: other })).status,
+    403,
+  );
+
+  const password = { token: author, body: { password: "senha-de-teste" } };
+  await call("DELETE", "/auth/me", password);
+  const { data } = await call("GET", "/sheets/gloria");
+  assert.equal(data.text, text);
+  assert.equal(data.sender, null);
+
+  await call("DELETE", "/sheets/gloria", { token: admin });
+  assert.equal((await call("GET", "/sheets/gloria")).status, 404);
+});
+
+test("quem administra publica e corrige sem fila, com declaração", async () => {
+  const admin = await enterAsAdmin();
+  const path = "/my/sheets/direta";
+  await call("PUT", path, { token: admin, body: { text } });
+  assert.equal(
+    (await call("POST", `${path}/publish`, { token: admin, body: {} })).status,
+    400,
+  );
+  const { data } = await call("POST", `${path}/publish`, {
+    token: admin,
+    body: declared,
+  });
+  assert.equal(data.status, "published");
+  await call("PUT", path, { token: admin, body: { text: "D\nnova" } });
+  assert.equal((await call("GET", "/sheets/direta")).data.text, "D\nnova");
 });

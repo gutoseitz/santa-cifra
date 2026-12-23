@@ -2,7 +2,8 @@ import { mkdirSync } from "node:fs";
 import type { PGlite } from "@electric-sql/pglite";
 import type { Pool } from "pg";
 
-// Uma cifra nasce particular. Só fica visível para todos depois da revisão.
+// Em sheets ficam as cifras de cada conta, que só a própria pessoa vê.
+// Em song_sheets fica a cifra da música, que todos veem depois da revisão.
 const schema = `
   CREATE TABLE IF NOT EXISTS users (
     id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -33,6 +34,15 @@ const schema = `
     CHECK (status = 'private' OR (rights IS NOT NULL AND rights_note IS NOT NULL))
   );
 
+  CREATE TABLE IF NOT EXISTS song_sheets (
+    slug text PRIMARY KEY,
+    text text NOT NULL,
+    rights text NOT NULL CHECK (rights IN ('own', 'authorized', 'public-domain')),
+    rights_note text NOT NULL,
+    contributor_id integer REFERENCES users (id) ON DELETE SET NULL,
+    updated_at timestamptz NOT NULL DEFAULT now()
+  );
+
   CREATE TABLE IF NOT EXISTS lists (
     user_id integer NOT NULL REFERENCES users (id) ON DELETE CASCADE,
     id uuid NOT NULL,
@@ -46,7 +56,7 @@ const schema = `
     ON sheets (slug) WHERE status = 'published';
 `;
 
-type Query = <Row>(text: string, values?: unknown[]) => Promise<Row[]>;
+export type Query = <Row>(text: string, values?: unknown[]) => Promise<Row[]>;
 
 export type Database = {
   query: Query;
