@@ -100,8 +100,15 @@ A página `/liturgy` calcula o tempo, a cor e a celebração de cada dia pelo ca
 - `FRONT-END/src/utils/liturgy.ts`: tempos litúrgicos e celebrações móveis, a partir da Páscoa.
 - `FRONT-END/src/utils/dailyMasses.ts`: músicas de cada missa, a partir de `dailySongs.json`.
 
-As leituras vêm do [leitor do Evangelizo](http://feed.evangelizo.org/v2/reader.php), que esse projeto oferece para uso em outros sites.
-O navegador busca o texto direto deles, com crédito, e o projeto não guarda cópia. Elas existem para até 30 dias antes e depois de hoje.
+As leituras existem para qualquer data e ficam em `FRONT-END/public/readings`, um arquivo por celebração.
+Elas são geradas por `npm run build-readings` a partir de `scripts/lectionary.json`, que tem só as passagens.
+
+- Texto: Bíblia Figueiredo, edição Toma e Lê (tomaele.com.br), licença CC BY 4.0.
+- Passagens: tabelas do Lecionário de [Felix Just, S.J.](https://catholic-resources.org/Lectionary/), conferidas com fontes do Brasil. Uso sem fins lucrativos.
+- Numeração dos versículos: [Copenhagen Alliance](https://github.com/Copenhagen-Alliance/versification-specification).
+
+Até 30 dias antes ou depois de hoje, a página usa o [leitor do Evangelizo](http://feed.evangelizo.org/v2/reader.php), que esse projeto
+oferece para outros sites, por ter tradução mais atual. Se ele falhar, ou se a festa for própria do Brasil, valem as nossas.
 
 ## Conteúdo
 
