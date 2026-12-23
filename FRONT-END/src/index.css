@@ -23,3 +23,8 @@ body {
   outline: 2px solid var(--color-gold);
   outline-offset: 2px;
 }
+
+/* Dentro da borda, para o botão colado ao campo não cobrir o contorno. */
+:is(input:not([type="checkbox"], [type="radio"]), textarea):focus-visible {
+  outline-offset: -2px;
+}
