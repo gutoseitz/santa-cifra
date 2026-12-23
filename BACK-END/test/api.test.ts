@@ -224,3 +224,34 @@ test("cadastros simultâneos com o mesmo e-mail criam uma conta só", async () =
   );
   assert.deepEqual(answers.map(({ status }) => status).sort(), [201, 409, 409]);
 });
+
+test("guarda as listas na ordem escolhida, separadas por conta", async () => {
+  const [joana, lia] = [await register("joana"), await register("lia")];
+  const id = crypto.randomUUID();
+  const path = `/my/lists/${id}`;
+  const save = (token: string, body: unknown) =>
+    call("PUT", path, { token, body });
+
+  await save(joana, { name: " Missa ", slugs: ["santo", "canção", "abencoa"] });
+  await save(joana, { name: "Missa", slugs: ["abencoa", "santo"] });
+  // O mesmo identificador em outra conta é outra lista.
+  await save(lia, { name: "Ensaio", slugs: [] });
+  assert.deepEqual((await call("GET", "/my/lists", { token: joana })).data, [
+    { id, name: "Missa", slugs: ["abencoa", "santo"] },
+  ]);
+
+  for (const body of [
+    { name: "", slugs: [] },
+    { name: "x", slugs: ["a", "a"] },
+    { name: "x", slugs: ["../x"] },
+    { name: "x" },
+  ])
+    assert.equal((await save(joana, body)).status, 400);
+  const wrongId = { token: joana, body: { name: "x", slugs: [] } };
+  assert.equal((await call("PUT", "/my/lists/abc", wrongId)).status, 400);
+  assert.equal((await call("GET", "/my/lists")).status, 401);
+
+  await call("DELETE", path, { token: joana });
+  assert.deepEqual((await call("GET", "/my/lists", { token: joana })).data, []);
+  assert.equal((await call("GET", "/my/lists", { token: lia })).data.length, 1);
+});

@@ -33,6 +33,15 @@ const schema = `
     CHECK (status = 'private' OR (rights IS NOT NULL AND rights_note IS NOT NULL))
   );
 
+  CREATE TABLE IF NOT EXISTS lists (
+    user_id integer NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    id uuid NOT NULL,
+    name text NOT NULL,
+    slugs text[] NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, id)
+  );
+
   CREATE UNIQUE INDEX IF NOT EXISTS one_published_per_song
     ON sheets (slug) WHERE status = 'published';
 `;
