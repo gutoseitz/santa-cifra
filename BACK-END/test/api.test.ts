@@ -3,12 +3,20 @@ import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
 import { createApp } from "../src/app.ts";
 import { openDatabase, promoteAdmin } from "../src/database.ts";
+import type { Email } from "../src/email.ts";
 
 const ORIGIN = "http://localhost:5173";
 // TEST_DATABASE_URL roda os mesmos testes em um PostgreSQL vazio.
 const database = await openDatabase({ url: process.env.TEST_DATABASE_URL });
+const sent: Email[] = [];
 const start = (attemptLimit: number) =>
-  createApp({ database, allowedOrigins: [ORIGIN], attemptLimit }).listen(0);
+  createApp({
+    database,
+    allowedOrigins: [ORIGIN],
+    attemptLimit,
+    siteUrl: "https://site.exemplo",
+    sendEmail: async (email) => void sent.push(email),
+  }).listen(0);
 const server = start(1000);
 let base = "";
 
@@ -320,4 +328,78 @@ test("quem administra publica e corrige sem fila, com declaração", async () =>
   assert.equal(data.status, "published");
   await call("PUT", path, { token: admin, body: { text: "D\nnova" } });
   assert.equal((await call("GET", "/sheets/direta")).data.text, "D\nnova");
+});
+
+const waitForEmails = async (count: number) => {
+  for (let i = 0; i < 100 && sent.length < count; i += 1)
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  assert.equal(sent.length, count);
+};
+const forgot = (email: string) =>
+  call("POST", "/auth/forgot", { body: { email } });
+const tokenIn = ({ text }: Email) =>
+  text.match(/https:\/\/site\.exemplo\/reset#(\S+)/)?.[1];
+
+test("troca a senha pelo link do e-mail, uma única vez", async () => {
+  const oldSession = await register("nina");
+  const known = await forgot("Nina@exemplo.com");
+  await waitForEmails(1);
+  const unknown = await forgot("ninguem@exemplo.com");
+  assert.deepEqual(known, unknown);
+  assert.equal(sent[0].to, "nina@exemplo.com");
+
+  const token = tokenIn(sent[0]);
+  const saved = await database.query("SELECT * FROM password_resets");
+  assert.ok(token && !JSON.stringify(saved).includes(token));
+
+  const reset = (body: object) => call("POST", "/auth/reset", { body });
+  assert.equal((await reset({ token, password: "curta" })).status, 400);
+  const password = "senha-bem-nova";
+  assert.equal((await reset({ token: "errado", password })).status, 400);
+  assert.equal((await reset({ token, password })).status, 204);
+  assert.equal((await reset({ token, password })).status, 400);
+
+  const login = (attempt: string) =>
+    call("POST", "/auth/login", {
+      body: { email: "nina@exemplo.com", password: attempt },
+    });
+  assert.equal((await login("senha-de-teste")).status, 401);
+  assert.equal((await login(password)).status, 200);
+  assert.equal(
+    (await call("GET", "/auth/me", { token: oldSession })).status,
+    401,
+  );
+  assert.equal(sent.length, 1);
+});
+
+test("o link de senha vence e os pedidos têm limite por conta", async () => {
+  await register("olga");
+  sent.length = 0;
+  for (let count = 1; count <= 3; count += 1) {
+    await forgot("olga@exemplo.com");
+    await waitForEmails(count);
+  }
+  await forgot("olga@exemplo.com");
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  assert.equal(sent.length, 3);
+
+  await database.query(
+    "UPDATE password_resets SET expires_at = now() - interval '1 minute'",
+  );
+  const body = { token: tokenIn(sent[0]), password: "senha-bem-nova" };
+  assert.equal((await call("POST", "/auth/reset", { body })).status, 400);
+});
+
+test("sem serviço de e-mail, avisa que não está disponível", async () => {
+  const plain = createApp({ database, allowedOrigins: [ORIGIN] }).listen(0);
+  if (!plain.listening)
+    await new Promise((resolve) => plain.once("listening", resolve));
+  const { port } = plain.address() as AddressInfo;
+  const response = await fetch(`http://localhost:${port}/auth/forgot`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: "ana@exemplo.com" }),
+  });
+  assert.equal(response.status, 503);
+  plain.close();
 });

@@ -8,7 +8,7 @@ const pages: Page[] = [
   { to: "/", label: "Início" },
   { to: "/liturgy", label: "Liturgia diária", short: "Liturgia" },
   { to: "/songs", label: "Cifras litúrgicas", short: "Cifras" },
-  { to: "/lists", label: "Listas" },
+  { to: "/prayers", label: "Orações" },
   { to: "/tuner", label: "Afinador" },
 ];
 

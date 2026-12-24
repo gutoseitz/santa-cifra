@@ -1,4 +1,5 @@
 import { Link, useNavigate, useSearchParams } from "react-router";
+import DayMeditation from "../components/DayMeditation";
 import LiturgicalColor from "../components/LiturgicalColor";
 import MassRepertoire from "../components/MassRepertoire";
 import Readings from "../components/Readings";
@@ -112,6 +113,13 @@ const Liturgy = () => {
       <section id="readings" className="mt-12 scroll-mt-6">
         <h2 className="font-display mb-4 text-3xl font-semibold">Leituras</h2>
         <Readings date={date} />
+      </section>
+
+      <section id="meditation" className="mt-12 scroll-mt-6">
+        <h2 className="font-display mb-4 text-3xl font-semibold">
+          Meditação do dia
+        </h2>
+        <DayMeditation date={date} />
       </section>
 
       <section className="mt-12">

@@ -1,6 +1,7 @@
 import { createApp } from "./app.ts";
 import { config } from "./config.ts";
 import { openDatabase, promoteAdmin } from "./database.ts";
+import { brevoSender } from "./email.ts";
 
 const database = await openDatabase({
   url: config.databaseUrl,
@@ -11,7 +12,11 @@ if (config.adminEmail && !(await promoteAdmin(database, config.adminEmail)))
     "ADMIN_EMAIL ainda não tem conta. Crie a conta e reinicie a API.",
   );
 
-const server = createApp({ ...config, database }).listen(
+const { brevoApiKey, emailFrom } = config;
+const sendEmail =
+  brevoApiKey && emailFrom ? brevoSender(brevoApiKey, emailFrom) : undefined;
+
+const server = createApp({ ...config, database, sendEmail }).listen(
   config.port,
   (error) => {
     if (error) throw error;

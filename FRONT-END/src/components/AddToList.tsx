@@ -1,11 +1,13 @@
 import { useId } from "react";
-import { syncSheets } from "../utils/account";
+import { syncSheets, useAccount } from "../utils/account";
 import { MAX_SONGS, updateSetlist, useSetlists } from "../utils/setlists";
 import NewListForm from "./NewListForm";
 
 const AddToList = ({ slug }: { slug: string }) => {
   const id = useId();
   const lists = useSetlists();
+  const { session } = useAccount();
+  if (!session) return null;
 
   return (
     <>

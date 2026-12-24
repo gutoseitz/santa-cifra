@@ -1,6 +1,7 @@
 import cors from "cors";
 import express from "express";
 import type { Database } from "./database.ts";
+import type { SendEmail } from "./email.ts";
 import { handleError, notFound } from "./errors.ts";
 import { authRoutes } from "./routes/auth.ts";
 import { listRoutes } from "./routes/lists.ts";
@@ -12,6 +13,8 @@ type Options = {
   allowedOrigins: string[];
   trustedProxies?: number;
   attemptLimit?: number;
+  sendEmail?: SendEmail;
+  siteUrl?: string;
 };
 
 export const createApp = ({
@@ -19,6 +22,8 @@ export const createApp = ({
   allowedOrigins,
   trustedProxies = 0,
   attemptLimit = 20,
+  sendEmail,
+  siteUrl = "",
 }: Options) => {
   const app = express();
   app.disable("x-powered-by");
@@ -30,7 +35,7 @@ export const createApp = ({
   app.get("/health", (request, response) => {
     response.json({ ok: true, ip: request.ip });
   });
-  app.use("/auth", authRoutes(database, attemptLimit));
+  app.use("/auth", authRoutes({ database, attemptLimit, sendEmail, siteUrl }));
   app.use("/sheets", publicSheetRoutes(database));
   app.use("/my/sheets", mySheetRoutes(database));
   app.use("/my/lists", listRoutes(database));

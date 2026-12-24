@@ -5,6 +5,7 @@ import RecordingView from "../components/RecordingView";
 import SongView from "../components/SongView";
 import { findRecording } from "../data/recordings";
 import { authorName, findSong } from "../data/songs";
+import { useAccount } from "../utils/account";
 import { usePublishedSlugs } from "../utils/publishedSheets";
 import { loadSheet } from "../utils/savedSheets";
 import { useSetlists } from "../utils/setlists";
@@ -14,9 +15,13 @@ const SongPage = () => {
   const { slug = "" } = useParams();
   const [params] = useSearchParams();
   const publishedSlugs = usePublishedSlugs();
-  const list = useSetlists().find(
-    ({ id, slugs }) => id === params.get("list") && slugs.includes(slug),
-  );
+  const { session } = useAccount();
+  const setlists = useSetlists();
+  const list =
+    session &&
+    setlists.find(
+      ({ id, slugs }) => id === params.get("list") && slugs.includes(slug),
+    );
   const navigator = list && <ListNavigator list={list} slug={slug} />;
 
   const song = findSong(slug);

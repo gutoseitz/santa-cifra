@@ -41,7 +41,7 @@ export const checkPassword = async (password: string, stored?: string) => {
 };
 
 // O banco guarda só o resumo do token: quem ler o banco não consegue entrar.
-const hashToken = (token: string) =>
+export const hashToken = (token: string) =>
   createHash("sha256").update(token).digest("hex");
 
 export const createSession = async (database: Database, userId: number) => {
