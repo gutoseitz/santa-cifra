@@ -1,6 +1,8 @@
 import { createBrowserRouter } from "react-router";
 import Layout from "./components/Layout";
+import RequireAccount from "./components/RequireAccount";
 import AuthorPage from "./pages/AuthorPage";
+import ForgotPassword from "./pages/ForgotPassword";
 import Home from "./pages/Home";
 import LiturgicalSongs from "./pages/LiturgicalSongs";
 import Liturgy from "./pages/Liturgy";
@@ -8,6 +10,8 @@ import ListPage from "./pages/ListPage";
 import Lists from "./pages/Lists";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
+import Prayers from "./pages/Prayers";
+import ResetPassword from "./pages/ResetPassword";
 import SavedSheets from "./pages/SavedSheets";
 import Review from "./pages/Review";
 import Search from "./pages/Search";
@@ -24,12 +28,29 @@ export const router = createBrowserRouter(
         { path: "/author/:slug", element: <AuthorPage /> },
         { path: "/liturgy", element: <Liturgy /> },
         { path: "/songs", element: <LiturgicalSongs /> },
-        { path: "/lists", element: <Lists /> },
-        { path: "/lists/:id", element: <ListPage /> },
+        {
+          path: "/lists",
+          element: (
+            <RequireAccount>
+              <Lists />
+            </RequireAccount>
+          ),
+        },
+        {
+          path: "/lists/:id",
+          element: (
+            <RequireAccount>
+              <ListPage />
+            </RequireAccount>
+          ),
+        },
         { path: "/tuner", element: <Tuner /> },
         { path: "/saved", element: <SavedSheets /> },
         { path: "/review", element: <Review /> },
+        { path: "/prayers", element: <Prayers /> },
         { path: "/login", element: <Login /> },
+        { path: "/forgot", element: <ForgotPassword /> },
+        { path: "/reset", element: <ResetPassword /> },
         { path: "/search", element: <Search /> },
         { path: "*", element: <NotFound /> },
       ],

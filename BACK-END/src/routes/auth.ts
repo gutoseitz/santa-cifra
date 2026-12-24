@@ -11,7 +11,9 @@ import {
   type User,
 } from "../auth.ts";
 import type { Database } from "../database.ts";
+import type { SendEmail } from "../email.ts";
 import { HttpError } from "../errors.ts";
+import { requestReset, resetPassword } from "../passwordReset.ts";
 
 const email = z
   .string("Informe o e-mail.")
@@ -37,6 +39,11 @@ const loginBody = z.object({
   email,
   password: z.string("Informe a senha.").max(200, "Senha longa demais."),
 });
+const forgotBody = z.object({ email });
+const resetBody = z.object({
+  token: z.string("Link inválido.").min(1, "Link inválido.").max(200),
+  password,
+});
 const deleteBody = loginBody.pick({ password: true });
 
 const publicUser = ({ id, name, email, role }: User): User => ({
@@ -46,7 +53,19 @@ const publicUser = ({ id, name, email, role }: User): User => ({
   role,
 });
 
-export const authRoutes = (database: Database, attemptLimit: number) => {
+type Options = {
+  database: Database;
+  attemptLimit: number;
+  sendEmail?: SendEmail;
+  siteUrl: string;
+};
+
+export const authRoutes = ({
+  database,
+  attemptLimit,
+  sendEmail,
+  siteUrl,
+}: Options) => {
   const router = Router();
   const limiter = rateLimit({
     windowMs: 15 * 60_000,
@@ -88,6 +107,27 @@ export const authRoutes = (database: Database, attemptLimit: number) => {
       token: await createSession(database, user.id),
       user: publicUser(user),
     });
+  });
+
+  router.post("/forgot", limiter, (request, response) => {
+    const body = forgotBody.parse(request.body);
+    if (!sendEmail)
+      throw new HttpError(
+        503,
+        "A recuperação de senha ainda não está disponível.",
+      );
+    // Responde antes de procurar a conta, para não revelar quais e-mails existem.
+    response.status(202).json({ ok: true });
+    requestReset(database, sendEmail, siteUrl, body.email).catch(
+      (error: Error) =>
+        console.error("Recuperação de senha falhou:", error.message),
+    );
+  });
+
+  router.post("/reset", limiter, async (request, response) => {
+    const body = resetBody.parse(request.body);
+    await resetPassword(database, body.token, body.password);
+    response.status(204).end();
   });
 
   router.post("/logout", async (request, response) => {

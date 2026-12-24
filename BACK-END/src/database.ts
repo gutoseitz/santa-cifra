@@ -20,6 +20,12 @@ const schema = `
     expires_at timestamptz NOT NULL
   );
 
+  CREATE TABLE IF NOT EXISTS password_resets (
+    token_hash text PRIMARY KEY,
+    user_id integer NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    expires_at timestamptz NOT NULL
+  );
+
   CREATE TABLE IF NOT EXISTS sheets (
     id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id integer NOT NULL REFERENCES users (id) ON DELETE CASCADE,

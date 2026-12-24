@@ -45,6 +45,10 @@ O site só usa a API quando `VITE_API_URL` existe no build. Sem ela, as cifras f
 4. Coloque o endereço da API, sem barra no fim, em `VITE_API_URL` no arquivo `.github/workflows/deploy.yml`.
 5. Crie a sua conta no site, preencha `ADMIN_EMAIL` no Render e espere a API reiniciar.
 
+6. Para a recuperação de senha, crie uma conta no [Brevo](https://www.brevo.com), confirme o e-mail que vai aparecer
+   como remetente e gere uma chave de API. No Render, preencha `BREVO_API_KEY` com a chave e `EMAIL_FROM` com o remetente.
+   O Render gratuito bloqueia SMTP, por isso o envio usa a API web. Sem as duas, a tela avisa que não está disponível.
+
 O endereço do banco dá acesso a tudo: ele fica só no painel do Render, nunca no código.
 
 ## Publicação
@@ -57,10 +61,12 @@ pelo fluxo `.github/workflows/deploy.yml`.
 - `/`: início, com o calendário litúrgico, os cantos do dia escolhido, os momentos da missa e os artistas.
 - `/liturgy`: liturgia diária, com as músicas de cada missa.
 - `/songs`: cifras litúrgicas, por momento da missa e tempo litúrgico.
-- `/lists`: listas de músicas em sequência, para tocar uma depois da outra.
+- `/lists`: listas de músicas em sequência, dentro da conta. Só para quem entrou.
 - `/tuner`: afinador de violão, com a Web Audio API e a biblioteca Pitchy. O som não sai do aparelho.
 - `/saved`: cifras da pessoa, com backup em arquivo.
+- `/prayers`: Santo Terço, com os mistérios do dia e um modo passo a passo. Os textos ficam em `FRONT-END/src/data/rosary.ts`.
 - `/login`: entrada, criação e dados da conta.
+- `/forgot` e `/reset`: pedido do link por e-mail e criação da nova senha.
 - `/review`: aprovação das cifras enviadas, só para quem administra.
 
 ## Onde editar
@@ -109,6 +115,9 @@ Elas são geradas por `npm run build-readings` a partir de `scripts/lectionary.j
 
 Até 30 dias antes ou depois de hoje, a página usa o [leitor do Evangelizo](http://feed.evangelizo.org/v2/reader.php), que esse projeto
 oferece para outros sites, por ter tradução mais atual. Se ele falhar, ou se a festa for própria do Brasil, valem as nossas.
+
+As meditações ficam em `FRONT-END/public/meditations`, com o mesmo nome do arquivo das leituras. Cada uma tem a reflexão
+(`reflection`, em parágrafos), a lição para a vida (`lesson`) e o compromisso (`commitment`). Sem o arquivo, a página avisa que ela ainda não foi escrita.
 
 ## Conteúdo
 

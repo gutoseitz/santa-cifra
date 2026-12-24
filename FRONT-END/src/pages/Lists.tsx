@@ -1,36 +1,21 @@
 import { Link, useNavigate } from "react-router";
 import NewListForm from "../components/NewListForm";
-import { useAccount } from "../utils/account";
-import { hasApi } from "../utils/api";
 import { useSetlists } from "../utils/setlists";
 import { songInfo } from "../utils/songInfo";
 
 const Lists = () => {
   const navigate = useNavigate();
-  const { session } = useAccount();
   const lists = useSetlists();
 
   return (
     <>
-      <title>Listas | SantaCifra</title>
+      <title>Minhas listas | SantaCifra</title>
       <h1 className="font-display text-4xl leading-none font-semibold md:text-5xl">
-        Listas
+        Minhas listas
       </h1>
       <p className="text-muted mt-3 max-w-2xl text-lg">
         Junte as músicas na ordem em que vai tocar e passe de uma para a outra
         sem procurar.
-        {hasApi && !session && (
-          <>
-            {" "}
-            <Link
-              to="/login"
-              className="text-gold underline underline-offset-4"
-            >
-              Entre na sua conta
-            </Link>{" "}
-            para usar as listas em outros aparelhos.
-          </>
-        )}
       </p>
 
       <div className="mt-6 max-w-md">

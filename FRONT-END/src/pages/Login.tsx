@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { Link } from "react-router";
 import AccountPanel from "../components/AccountPanel";
 import { enter, useAccount } from "../utils/account";
 import { errorMessage, hasApi } from "../utils/api";
+import { useSlowNotice } from "../utils/useSlowNotice";
 
 const inputStyle =
   "border-line bg-panel mt-1 w-full rounded-lg border px-4 py-2.5";
@@ -10,18 +12,8 @@ const Login = () => {
   const { session } = useAccount();
   const [creating, setCreating] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [slow, setSlow] = useState(false);
   const [error, setError] = useState("");
-
-  // A hospedagem gratuita desliga a API parada, e ela demora a acordar.
-  useEffect(() => {
-    if (!busy) return;
-    const timer = setTimeout(() => setSlow(true), 4000);
-    return () => {
-      clearTimeout(timer);
-      setSlow(false);
-    };
-  }, [busy]);
+  const slowNotice = useSlowNotice(busy);
 
   if (session && !busy) return <AccountPanel />;
 
@@ -111,13 +103,23 @@ const Login = () => {
           {busy ? "Aguarde…" : creating ? "Criar conta" : "Entrar"}
         </button>
         <p role="status" className="text-muted text-center">
-          {slow && "O servidor está acordando. Pode levar cerca de um minuto."}
+          {slowNotice}
         </p>
         <p role="alert" className="text-center text-[#ff9b8f]">
           {error}
         </p>
       </form>
 
+      {hasApi && !creating && (
+        <p className="mb-3 text-center">
+          <Link
+            to="/forgot"
+            className="text-gold font-semibold underline underline-offset-4"
+          >
+            Esqueci minha senha
+          </Link>
+        </p>
+      )}
       {hasApi && (
         <p className="text-muted text-center">
           {creating ? "Já tem conta?" : "Ainda não tem conta?"}{" "}

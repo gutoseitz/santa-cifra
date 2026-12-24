@@ -57,6 +57,9 @@ const AccountPanel = () => {
         <Link to="/saved" className={buttonStyle}>
           Minhas cifras
         </Link>
+        <Link to="/lists" className={buttonStyle}>
+          Minhas listas
+        </Link>
         {session.user.role === "admin" && (
           <Link to="/review" className={buttonStyle}>
             Revisar cifras enviadas
