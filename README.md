@@ -61,6 +61,7 @@ pelo fluxo `.github/workflows/deploy.yml`.
 - `/`: início, com o calendário litúrgico, os cantos do dia escolhido, os momentos da missa e os artistas.
 - `/liturgy`: liturgia diária, com as músicas de cada missa.
 - `/songs`: cifras litúrgicas, por momento da missa e tempo litúrgico.
+- `/songs/all`: lista de músicas de A a Z, só com título e autor. Fica em `FRONT-END/src/data/songbook.json`.
 - `/lists`: listas de músicas em sequência, dentro da conta. Só para quem entrou.
 - `/tuner`: afinador de violão, com a Web Audio API e a biblioteca Pitchy. O som não sai do aparelho.
 - `/saved`: cifras da pessoa, com backup em arquivo.

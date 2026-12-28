@@ -15,6 +15,7 @@ import ResetPassword from "./pages/ResetPassword";
 import SavedSheets from "./pages/SavedSheets";
 import Review from "./pages/Review";
 import Search from "./pages/Search";
+import SongIndex from "./pages/SongIndex";
 import SongPage from "./pages/SongPage";
 import Tuner from "./pages/Tuner";
 
@@ -28,6 +29,7 @@ export const router = createBrowserRouter(
         { path: "/author/:slug", element: <AuthorPage /> },
         { path: "/liturgy", element: <Liturgy /> },
         { path: "/songs", element: <LiturgicalSongs /> },
+        { path: "/songs/all", element: <SongIndex /> },
         {
           path: "/lists",
           element: (
