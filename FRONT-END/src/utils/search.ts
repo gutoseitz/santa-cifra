@@ -3,6 +3,7 @@ import {
   findSavedRecording,
   massRecordings,
   recordings,
+  songbookRecordings,
   type Recording,
 } from "../data/recordings";
 import { authorName, findSong, songs } from "../data/songs";
@@ -49,6 +50,9 @@ export const searchRecordings = (query: string) => matching(recordings, query);
 
 export const searchMassRecordings = (query: string) =>
   matching(massRecordings, query);
+
+export const searchSongbook = (query: string) =>
+  matching(songbookRecordings, query);
 
 // Cifras salvas de músicas que não estão no catálogo do site.
 export const searchSavedSheets = (query: string) =>

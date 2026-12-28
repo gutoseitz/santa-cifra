@@ -5,6 +5,7 @@ import {
   searchMassRecordings,
   searchRecordings,
   searchSavedSheets,
+  searchSongbook,
   searchSongs,
 } from "./search";
 
@@ -26,4 +27,5 @@ export const searchAll = (query: string): SongInfo[] =>
     ...searchSavedSheets(query),
     ...searchRecordings(query),
     ...searchMassRecordings(query),
+    ...searchSongbook(query),
   ].map(({ slug }) => songInfo(slug));

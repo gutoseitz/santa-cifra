@@ -5,6 +5,7 @@ import {
   searchMassRecordings,
   searchRecordings,
   searchSavedSheets,
+  searchSongbook,
   searchSongs,
 } from "../utils/search";
 import { useSheetsVersion } from "../utils/savedSheets";
@@ -18,6 +19,7 @@ const Search = () => {
     { title: "Minhas cifras", recordings: searchSavedSheets(query) },
     { title: "Artistas de hoje", recordings: searchRecordings(query) },
     { title: "Músicas para a missa", recordings: searchMassRecordings(query) },
+    { title: "Mais músicas", recordings: searchSongbook(query) },
   ].filter(({ recordings }) => recordings.length > 0);
 
   return (

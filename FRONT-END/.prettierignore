@@ -1,3 +1,4 @@
 src/data/dailySongs.json
 scripts/lectionary.json
 public/readings
+src/data/songbook.json
