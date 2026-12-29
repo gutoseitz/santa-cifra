@@ -69,15 +69,15 @@ pelo fluxo `.github/workflows/deploy.yml`.
 - `/prayers`: Santo Terço, com os mistérios do dia e um modo passo a passo. Os textos ficam em `FRONT-END/src/data/rosary.ts`.
 - `/login`: entrada, criação e dados da conta.
 - `/forgot` e `/reset`: pedido do link por e-mail e criação da nova senha.
-- `/review`: aprovação das cifras enviadas, só para quem administra.
+- `/review`: avisos de problema dos visitantes e aprovação das cifras enviadas, só para quem administra.
 
 ## Onde editar
 
 Cantos tradicionais com a cifra completa e autores ficam em `FRONT-END/src/data/songs.ts`.
 
-As músicas dos artistas ficam em `FRONT-END/src/data/recordings.ts`, só com título e links,
-porque as letras e as cifras têm direitos autorais. A página de cada música leva ao Cifra Club
-ou ao Músicas para Missa. Quem usa o site pode colar a cifra ali, e ela fica salva apenas naquele navegador.
+As músicas dos artistas ficam em `FRONT-END/src/data/recordings.ts`, só com título,
+porque as letras e as cifras têm direitos autorais. A página de cada música abre a busca dela no
+YouTube e no Spotify. Quem usa o site pode colar a cifra ali, e ela fica salva apenas naquele navegador.
 
 ### Músicas do dia
 
