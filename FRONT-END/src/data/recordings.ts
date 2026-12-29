@@ -170,6 +170,8 @@ const bySlug = new Map(
   ]),
 );
 
+export const allRecordings = [...bySlug.values()];
+
 export const findRecording = (slug = "") => bySlug.get(slug);
 
 // Músicas fora do catálogo: o nome vem da cifra ou, na falta dele, do endereço.
