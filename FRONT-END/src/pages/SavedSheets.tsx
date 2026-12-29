@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent } from "react";
 import { Link } from "react-router";
+import BulkPublish from "../components/BulkPublish";
 import RecordingList from "../components/RecordingList";
 import { findSavedRecording } from "../data/recordings";
 import { syncSheets, useAccount } from "../utils/account";
@@ -128,6 +129,8 @@ const SavedSheets = () => {
       <p role="status" className="text-gold mt-3 min-h-6">
         {message}
       </p>
+
+      <BulkPublish recordings={recordings} />
 
       <section className="mt-6">
         {recordings.length > 0 ? (

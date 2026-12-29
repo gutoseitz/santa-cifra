@@ -32,6 +32,7 @@ As opções estão em `BACK-END/.env.example`. Os testes rodam com `npm test`.
 - Para uma cifra aparecer a todos, quem enviou declara que compôs, tem autorização ou que está em
   domínio público. Depois, quem administra o site aprova em `/review`,
   e pode tirar qualquer cifra do ar na página da música.
+- Quem administra também publica várias cifras próprias de uma vez em `/saved`, só as de domínio público.
 - Para administrar, crie a conta no site, preencha `ADMIN_EMAIL` com o e-mail dela e reinicie a API.
   Crie a conta antes: quem se cadastrar primeiro com aquele e-mail vira administrador.
 
