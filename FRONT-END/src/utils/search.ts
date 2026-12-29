@@ -9,7 +9,7 @@ import {
 import { authorName, findSong, songs } from "../data/songs";
 import { loadAllSheets } from "./savedSheets";
 
-const normalize = (text: string) =>
+export const normalize = (text: string) =>
   text
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")

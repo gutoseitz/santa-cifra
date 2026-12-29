@@ -2,15 +2,18 @@ import { useState, type ChangeEvent } from "react";
 import { Link } from "react-router";
 import BulkPublish from "../components/BulkPublish";
 import RecordingList from "../components/RecordingList";
+import RestoreMatches from "../components/RestoreMatches";
 import { findSavedRecording } from "../data/recordings";
 import { syncSheets, useAccount } from "../utils/account";
 import { hasApi } from "../utils/api";
 import { todayIso } from "../utils/liturgy";
+import { matchSongs, moveSheets, type SongMatch } from "../utils/matchSongs";
 import {
   createBackup,
   loadAllSheets,
   readBackup,
   saveSheet,
+  type Sheets,
   useSheetsVersion,
 } from "../utils/savedSheets";
 
@@ -25,6 +28,10 @@ const SavedSheets = () => {
   const { session, syncError } = useAccount();
   const sheets = loadAllSheets();
   const [message, setMessage] = useState("");
+  const [restoring, setRestoring] = useState<{
+    backup: Sheets;
+    matches: SongMatch[];
+  }>();
 
   const recordings = Object.entries(sheets)
     .map(([slug, text]) => findSavedRecording(slug, text))
@@ -42,7 +49,7 @@ const SavedSheets = () => {
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
   };
 
-  const restore = async (event: ChangeEvent<HTMLInputElement>) => {
+  const chooseFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const input = event.currentTarget;
     const file = input.files?.[0];
     if (!file) return;
@@ -50,10 +57,22 @@ const SavedSheets = () => {
     // Permite escolher o mesmo arquivo de novo.
     input.value = "";
     if (!backup) {
+      setRestoring(undefined);
       setMessage("Este arquivo não é um backup do SantaCifra.");
       return;
     }
 
+    const matches = matchSongs(backup);
+    if (matches.length === 0) {
+      restore(backup);
+      return;
+    }
+    setMessage("");
+    setRestoring({ backup, matches });
+  };
+
+  const restore = (backup: Sheets) => {
+    setRestoring(undefined);
     const current = loadAllSheets();
     const changed = Object.keys(backup).filter(
       (slug) => current[slug] && current[slug] !== backup[slug],
@@ -121,7 +140,7 @@ const SavedSheets = () => {
           <input
             type="file"
             accept=".json,application/json"
-            onChange={restore}
+            onChange={chooseFile}
             className="sr-only"
           />
         </label>
@@ -130,7 +149,17 @@ const SavedSheets = () => {
         {message}
       </p>
 
-      <BulkPublish recordings={recordings} />
+      {restoring ? (
+        <RestoreMatches
+          matches={restoring.matches}
+          onConfirm={(choices) =>
+            restore(moveSheets(restoring.backup, choices))
+          }
+          onCancel={() => setRestoring(undefined)}
+        />
+      ) : (
+        <BulkPublish recordings={recordings} />
+      )}
 
       <section className="mt-6">
         {recordings.length > 0 ? (
