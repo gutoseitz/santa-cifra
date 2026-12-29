@@ -1,6 +1,8 @@
 import { chordShape } from "../utils/chords";
 
-const ChordDiagram = ({ chord }: { chord: string }) => {
+type Props = { chord: string; className?: string };
+
+const ChordDiagram = ({ chord, className = "w-20" }: Props) => {
   const shape = chordShape(chord);
   if (!shape) return null;
 
@@ -12,7 +14,7 @@ const ChordDiagram = ({ chord }: { chord: string }) => {
   const y = (fret: number) => 16 + (fret - firstFret) * 13 + 6.5;
 
   return (
-    <figure className="w-20 shrink-0">
+    <figure className={`${className} shrink-0`}>
       <figcaption className="text-gold text-center font-mono font-bold">
         {chord}
       </figcaption>
