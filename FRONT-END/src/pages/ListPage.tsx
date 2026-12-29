@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
+import SongCover from "../components/SongCover";
 import { syncSheets } from "../utils/account";
 import { usePublishedSlugs } from "../utils/publishedSheets";
 import { useSheetsVersion } from "../utils/savedSheets";
@@ -143,6 +144,11 @@ const ListDetails = ({ list }: { list: Setlist }) => {
               <span className="text-gold w-7 shrink-0 font-mono">
                 {index + 1}
               </span>
+              <SongCover
+                slug={slug}
+                title={title}
+                className="mr-2 hidden size-10 shrink-0 rounded-md sm:block"
+              />
               <Link
                 to={`/song/${slug}?list=${id}`}
                 className="hover:text-gold min-w-0 flex-1 py-1"
@@ -216,6 +222,11 @@ const ListDetails = ({ list }: { list: Setlist }) => {
                 key={slug}
                 className="border-line flex items-center gap-4 border-b py-2"
               >
+                <SongCover
+                  slug={slug}
+                  title={title}
+                  className="size-10 shrink-0 rounded-md"
+                />
                 <span className="min-w-0 flex-1">
                   <span className="line-clamp-2 font-semibold">{title}</span>
                   <span className="text-muted block truncate text-sm">

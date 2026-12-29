@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { songs, type Author } from "../data/songs";
-import StainedGlass from "./StainedGlass";
+import type { Author } from "../data/songs";
+import SongCover from "./SongCover";
 
 type Props = { author: Author; className?: string };
 
@@ -19,9 +19,8 @@ const AuthorImage = ({ author, className = "" }: Props) => {
     );
   }
 
-  const song = songs.find((item) => item.author === author.slug);
   return (
-    <StainedGlass design={song?.category ?? "Orações"} className={className} />
+    <SongCover slug={author.slug} title={author.name} className={className} />
   );
 };
 
