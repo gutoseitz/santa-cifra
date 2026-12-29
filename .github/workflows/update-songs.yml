@@ -14,7 +14,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: update-songs
@@ -45,15 +44,12 @@ jobs:
       - if: steps.changes.outputs.found
         run: npm ci && npm run build
       - if: steps.changes.outputs.found
-        env:
-          GH_TOKEN: ${{ github.token }}
-        # O envio feito por um fluxo não dispara outro, por isso a publicação é chamada aqui.
+        # A Cloudflare publica o site quando recebe este envio.
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Atualiza as músicas dos próximos dias" -- src/data/dailySongs.json
           git pull --rebase
           git push
-          gh workflow run deploy.yml
       # Falha de propósito, para o GitHub avisar por e-mail.
       - run: npm run update-songs -- --check
