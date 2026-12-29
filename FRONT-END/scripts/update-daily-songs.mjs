@@ -2,6 +2,7 @@
 // Guarda só título, autor e endereço: a letra e a cifra ficam no site de origem.
 // Busca só os dias que ainda não estão no arquivo, para não trocar o que já foi publicado.
 // Uso: npm run update-songs
+//      npm run update-songs -- --refresh busca de novo os dias que ainda não passaram e junta as opções novas
 //      npm run update-songs -- --check   avisa se faltam poucos dias para a lista acabar
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -17,17 +18,17 @@ const COMPLETE_MASS = 7;
 
 // início do título na página de origem, nome no SantaCifra, quantidade, prefere quem tem autor
 const MOMENTS = [
-  ["Canto de Abertura", "Entrada", 2],
-  ["Ato Penitencial", "Ato penitencial", 2, true],
-  ["Hino de Louvor", "Glória", 2, true],
-  ["Salmo", "Salmo", 1],
-  ["Aclamação", "Aclamação ao Evangelho", 1],
-  ["Imposição das Cinzas", "Imposição das cinzas", 2],
-  ["Apresentação das Oferendas", "Ofertório", 2],
-  ["Santo", "Santo", 2, true],
-  ["Cordeiro", "Cordeiro de Deus", 2, true],
-  ["Comunhão", "Comunhão", 2],
-  ["Final", "Final", 2],
+  ["Canto de Abertura", "Entrada", 8],
+  ["Ato Penitencial", "Ato penitencial", 8, true],
+  ["Hino de Louvor", "Glória", 8, true],
+  ["Salmo", "Salmo", 3],
+  ["Aclamação", "Aclamação ao Evangelho", 3],
+  ["Imposição das Cinzas", "Imposição das cinzas", 8],
+  ["Apresentação das Oferendas", "Ofertório", 8],
+  ["Santo", "Santo", 8, true],
+  ["Cordeiro", "Cordeiro de Deus", 8, true],
+  ["Comunhão", "Comunhão", 8],
+  ["Final", "Final", 8],
 ];
 
 // Sugestão que a página de origem coloca fora do dia certo.
@@ -43,7 +44,7 @@ const PARTICLES = new Set(["de", "da", "do", "das", "dos", "e", "ao", "a"]);
 const NOT_AUTHOR =
   /domingo|fórmula|formula|ano [abc]\b|vers[aã]o|melodia|dezembro|missa|hino oficial|voz |opç|quarta|dias de semana|luz resplandeceu|^\d/i;
 const DASH_AUTHOR =
-  /ruzye|wanderson|marcus lima|marcelo olivei|geraldo leite|com\. católica|weber|sabino/i;
+  /ruzye|wanderson|marcus lima|marcelo olivei|geraldo leite|com\. católica|weber|sabino|zezinho|delphim|celerino/i;
 
 const capitalize = (word) =>
   word.replace(/\p{L}/u, (letter) => letter.toUpperCase());
@@ -137,6 +138,7 @@ if (process.argv.includes("--check")) {
   process.exit(0);
 }
 
+const refresh = process.argv.includes("--refresh");
 const songs = { ...saved.songs };
 const absolute = (url) =>
   new URL(url, SITE).href.replace("http://", "https://").replace(/\/?$/, "/");
@@ -205,6 +207,26 @@ const isComplete = (masses) =>
   masses.every(({ moments }) => moments.length >= COMPLETE_MASS);
 const hasSongs = (masses) => masses.some(({ moments }) => moments.length > 0);
 
+// As sugestões já publicadas continuam, e as novas entram depois delas.
+const keepPublished = (masses, published = []) =>
+  masses.map((mass) => {
+    const before = new Map(
+      published.find(({ url }) => url === mass.url)?.moments,
+    );
+    return {
+      ...mass,
+      moments: mass.moments.map(([label, slugs]) => {
+        const all = new Set([...(before.get(label) ?? []), ...slugs]);
+        const names = [...all].map((slug) => songs[slug].join().toLowerCase());
+        const unique = [...all].filter(
+          (_, index) => names.indexOf(names[index]) === index,
+        );
+        const limit = MOMENTS.find(([, name]) => name === label)[2];
+        return [label, unique.slice(0, limit)];
+      }),
+    };
+  });
+
 const calendar = JSON.parse(await fetchText(`${SITE}/datas.json`));
 const today = dateFromToday(0);
 const firstDate = dateFromToday(-DAYS_BACK);
@@ -212,7 +234,8 @@ const queue = Object.entries(calendar)
   .map(([key, day]) => [key.split("/").reverse().join("-"), day.url])
   .filter(([date]) => {
     const masses = saved.days[date];
-    return masses ? date >= today && !isComplete(masses) : date >= firstDate;
+    if (!masses) return date >= firstDate;
+    return date >= today && (refresh || !isComplete(masses));
   })
   .sort(([a], [b]) => a.localeCompare(b));
 if (Object.keys(calendar).length === 0)
@@ -223,7 +246,10 @@ const expected = queue.length;
 await Promise.all(
   Array.from({ length: PARALLEL_REQUESTS }, async () => {
     for (let next = queue.shift(); next; next = queue.shift())
-      found[next[0]] = await readDay(...next);
+      found[next[0]] = keepPublished(
+        await readDay(...next),
+        saved.days[next[0]],
+      );
   }),
 );
 
