@@ -3,6 +3,7 @@ import AuthorGrid from "../components/AuthorGrid";
 import DaySummary from "../components/DaySummary";
 import LiturgicalCalendar from "../components/LiturgicalCalendar";
 import MassRepertoire from "../components/MassRepertoire";
+import TrendingSongs from "../components/TrendingSongs";
 import { authors } from "../data/songs";
 import { moments } from "../utils/liturgicalSongs";
 import { parseIsoDate, todayIso } from "../utils/liturgy";
@@ -58,6 +59,8 @@ const Home = () => {
         </h2>
         <AuthorGrid authors={authors.filter((author) => author.contemporary)} />
       </section>
+
+      <TrendingSongs />
     </>
   );
 };

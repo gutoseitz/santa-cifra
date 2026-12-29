@@ -66,6 +66,13 @@ const schema = `
     PRIMARY KEY (user_id, id)
   );
 
+  CREATE TABLE IF NOT EXISTS song_views (
+    slug text NOT NULL,
+    day date NOT NULL,
+    total integer NOT NULL,
+    PRIMARY KEY (slug, day)
+  );
+
   CREATE UNIQUE INDEX IF NOT EXISTS one_published_per_song
     ON sheets (slug) WHERE status = 'published';
 `;
