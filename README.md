@@ -43,7 +43,7 @@ O site só usa a API quando `VITE_API_URL` existe no build. Sem ela, as cifras f
 1. Crie um banco no [Neon](https://neon.com), na região US East (N. Virginia), e copie o endereço de conexão.
 2. No [Render](https://render.com), crie um Blueprint com este repositório. O arquivo `render.yaml` já traz a configuração.
 3. Cole o endereço do banco em `DATABASE_URL` e deixe `ADMIN_EMAIL` vazio.
-4. Coloque o endereço da API, sem barra no fim, em `VITE_API_URL` no arquivo `.github/workflows/deploy.yml`.
+4. Coloque o endereço da API, sem barra no fim, em `VITE_API_URL`, nas variáveis do projeto no painel da Cloudflare.
 5. Crie a sua conta no site, preencha `ADMIN_EMAIL` no Render e espere a API reiniciar.
 
 6. Para a recuperação de senha, crie uma conta no [Brevo](https://www.brevo.com), confirme o e-mail que vai aparecer
@@ -54,11 +54,9 @@ O endereço do banco dá acesso a tudo: ele fica só no painel do Render, nunca 
 
 ## Publicação
 
-Cada envio para a branch `main` publica o site em dois endereços:
-
-- https://santacifra.pages.dev, pelo Cloudflare Pages. A configuração fica no painel da Cloudflare: pasta `FRONT-END`,
-  comando `npm run build`, saída `dist` e as variáveis `NODE_VERSION` e `VITE_API_URL`.
-- https://gutoseitz.github.io/santa-cifra/, pelo fluxo `.github/workflows/deploy.yml`.
+Cada envio para a branch `main` publica o site em https://santacifra.pages.dev, pelo Cloudflare Pages.
+A configuração fica no painel da Cloudflare: pasta `FRONT-END`, comando `npm run build`, saída `dist`
+e as variáveis `NODE_VERSION` e `VITE_API_URL`.
 
 A API só aceita os endereços listados em `ALLOWED_ORIGINS`, no `render.yaml`.
 
