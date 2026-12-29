@@ -94,6 +94,9 @@ cd FRONT-END
 npm run update-songs
 ```
 
+O comando só busca os dias que faltam. Para juntar opções novas aos próximos dias já salvos, use
+`npm run update-songs -- --refresh`. O máximo de opções por momento fica em `MOMENTS`, no arquivo do comando.
+
 Os acordes são escritos entre colchetes, logo antes da sílaba em que entram:
 
 ```
