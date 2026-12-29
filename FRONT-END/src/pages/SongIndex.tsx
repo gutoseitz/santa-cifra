@@ -18,7 +18,7 @@ const SongIndex = () => (
     </h1>
     <p className="text-muted mt-3 max-w-2xl text-lg">
       {songbookRecordings.length} músicas para missa, grupos e encontros. Na
-      página de cada uma há um atalho para procurar a cifra no Cifra Club.
+      página de cada uma há atalhos para ouvir no YouTube e no Spotify.
     </p>
 
     <nav aria-label="Letra inicial" className="mt-6 flex flex-wrap gap-2">

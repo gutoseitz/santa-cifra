@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { deleteAccount, leave, syncSheets, useAccount } from "../utils/account";
 import { errorMessage } from "../utils/api";
+import { useReports } from "../utils/reports";
 import { loadAllSheets, useSheetsVersion } from "../utils/savedSheets";
 
 const buttonStyle =
@@ -9,6 +10,7 @@ const buttonStyle =
 
 const AccountPanel = () => {
   const { session, syncError } = useAccount();
+  const { reports } = useReports();
   useSheetsVersion();
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
@@ -62,7 +64,14 @@ const AccountPanel = () => {
         </Link>
         {session.user.role === "admin" && (
           <Link to="/review" className={buttonStyle}>
-            Revisar cifras enviadas
+            Revisar cifras e avisos
+            {reports && reports.length > 0 && (
+              <span className="text-gold block text-sm">
+                {reports.length === 1
+                  ? "1 aviso de problema"
+                  : `${reports.length} avisos de problema`}
+              </span>
+            )}
           </Link>
         )}
         <button
