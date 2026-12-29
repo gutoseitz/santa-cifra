@@ -28,6 +28,15 @@ const publishBody = z.object({
     .max(500, "Explicação longa demais."),
 });
 
+// Em lote só vale domínio público: autorização e autoria mudam de música para música.
+const publishManyBody = z.object({
+  slugs: z
+    .array(slugParam, "Escolha as cifras.")
+    .min(1, "Escolha pelo menos uma cifra.")
+    .max(MAX_SHEETS, "São cifras demais de uma vez."),
+  note: publishBody.shape.note,
+});
+
 const columns =
   'slug, text, status, rights, rights_note AS note, updated_at AS "updatedAt"';
 
@@ -141,6 +150,31 @@ export const mySheetRoutes = (database: Database) => {
       [currentUser(response).id, slugParam.parse(request.params.slug)],
     );
     response.status(204).end();
+  });
+
+  router.post("/publish", requireAdmin, async (request, response) => {
+    const { slugs, note } = publishManyBody.parse(request.body);
+    const user = currentUser(response);
+    // Tudo ou nada: se uma falhar, nenhuma vai ao ar.
+    const published = await database.transaction(async (query) => {
+      const sheets = await query<{ id: number; slug: string; status: string }>(
+        `SELECT id, slug, status FROM sheets
+         WHERE user_id = $1 AND slug = ANY($2::text[]) ORDER BY slug FOR UPDATE`,
+        [user.id, slugs],
+      );
+      if (sheets.length < new Set(slugs).size)
+        throw new HttpError(404, "Salve todas as cifras antes de publicar.");
+      // As que já estão no ar mantêm a declaração que têm.
+      const waiting = sheets.filter(({ status }) => status !== "published");
+      await query(
+        `UPDATE sheets SET status = 'pending', rights = 'public-domain', rights_note = $1
+         WHERE id = ANY($2::int[])`,
+        [note, waiting.map(({ id }) => id)],
+      );
+      for (const { id } of waiting) await publishToSong(query, id);
+      return waiting.map(({ slug }) => slug);
+    });
+    response.json(published);
   });
 
   router.post("/:slug/publish", async (request, response) => {
