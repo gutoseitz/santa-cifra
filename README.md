@@ -54,8 +54,13 @@ O endereço do banco dá acesso a tudo: ele fica só no painel do Render, nunca 
 
 ## Publicação
 
-Cada envio para a branch `main` publica o site em https://gutoseitz.github.io/santa-cifra/,
-pelo fluxo `.github/workflows/deploy.yml`.
+Cada envio para a branch `main` publica o site em dois endereços:
+
+- https://santacifra.pages.dev, pelo Cloudflare Pages. A configuração fica no painel da Cloudflare: pasta `FRONT-END`,
+  comando `npm run build`, saída `dist` e as variáveis `NODE_VERSION` e `VITE_API_URL`.
+- https://gutoseitz.github.io/santa-cifra/, pelo fluxo `.github/workflows/deploy.yml`.
+
+A API só aceita os endereços listados em `ALLOWED_ORIGINS`, no `render.yaml`.
 
 ## Páginas
 
