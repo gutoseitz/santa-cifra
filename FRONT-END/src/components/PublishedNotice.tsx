@@ -6,19 +6,15 @@ import {
   rightsLabels,
   type PublishedSheet,
 } from "../utils/publishedSheets";
+import ReportForm from "./ReportForm";
 
 const linkStyle = "text-gold underline underline-offset-4";
-
-const reportUrl = (title: string) =>
-  `https://github.com/gutoseitz/santa-cifra/issues/new?${new URLSearchParams({
-    title: `Cifra de ${title}`,
-    body: "Conte o que precisa ser corrigido ou por que a cifra deve sair do site.",
-  })}`;
 
 type Props = { slug: string; title: string; sheet: PublishedSheet };
 
 const PublishedNotice = ({ slug, title, sheet }: Props) => {
   const { session } = useAccount();
+  const [reporting, setReporting] = useState(false);
   const [error, setError] = useState("");
 
   const remove = async () => {
@@ -44,20 +40,24 @@ const PublishedNotice = ({ slug, title, sheet }: Props) => {
         {rightsLabels[sheet.rights]}: {sheet.note}
       </p>
       <p className="mt-1 flex flex-wrap gap-x-5">
-        <a
-          href={reportUrl(title)}
-          target="_blank"
-          rel="noreferrer"
-          className={linkStyle}
-        >
-          Avisar um problema
-        </a>
+        {!reporting && (
+          <button
+            type="button"
+            onClick={() => setReporting(true)}
+            className={linkStyle}
+          >
+            Avisar um problema
+          </button>
+        )}
         {session?.user.role === "admin" && (
           <button type="button" onClick={remove} className={linkStyle}>
             Tirar do ar
           </button>
         )}
       </p>
+      {reporting && (
+        <ReportForm slug={slug} onClose={() => setReporting(false)} />
+      )}
       <p role="alert" className="text-[#ff9b8f] empty:hidden">
         {error}
       </p>
