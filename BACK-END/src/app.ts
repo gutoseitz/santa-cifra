@@ -8,12 +8,14 @@ import { listRoutes } from "./routes/lists.ts";
 import { reportRoutes } from "./routes/reports.ts";
 import { reviewRoutes } from "./routes/review.ts";
 import { mySheetRoutes, publicSheetRoutes } from "./routes/sheets.ts";
+import { viewRoutes } from "./routes/views.ts";
 
 type Options = {
   database: Database;
   allowedOrigins: string[];
   trustedProxies?: number;
   attemptLimit?: number;
+  viewLimit?: number;
   sendEmail?: SendEmail;
   siteUrl?: string;
 };
@@ -23,6 +25,7 @@ export const createApp = ({
   allowedOrigins,
   trustedProxies = 0,
   attemptLimit = 20,
+  viewLimit = 100,
   sendEmail,
   siteUrl = "",
 }: Options) => {
@@ -42,6 +45,7 @@ export const createApp = ({
   app.use("/my/lists", listRoutes(database));
   app.use("/reports", reportRoutes({ database, attemptLimit }));
   app.use("/review", reviewRoutes(database));
+  app.use("/views", viewRoutes({ database, viewLimit }));
   app.use(notFound);
   app.use(handleError);
   return app;
