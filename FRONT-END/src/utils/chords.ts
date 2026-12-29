@@ -1,4 +1,6 @@
 import type { Section } from "../data/songs";
+import { barreOf, chordTones, findShape, openStrings } from "./findShape";
+import { movableForms, openShapes, type Shape } from "./guitarShapes";
 
 const sharps = [
   "C",
@@ -23,12 +25,21 @@ export const isChord = (text: string) =>
     text,
   );
 
+// Nomes raros da mesma nota: E# soa como F.
+const rareNames: Record<string, string> = {
+  "E#": "F",
+  "B#": "C",
+  Cb: "B",
+  Fb: "E",
+};
+
 const splitChord = (chord: string) => {
   const [, root, suffix] = chord.match(/^([A-G][#b]?)(.*)$/) ?? [];
   if (!root) throw new Error(`Acorde inválido: ${chord}`);
-  const index = sharps.includes(root)
-    ? sharps.indexOf(root)
-    : flats.indexOf(root);
+  const name = rareNames[root] ?? root;
+  const index = sharps.includes(name)
+    ? sharps.indexOf(name)
+    : flats.indexOf(name);
   return { index, suffix };
 };
 
@@ -70,80 +81,59 @@ export const songChords = (sections: Section[]) => {
   ];
 };
 
-// Casas da corda mais grave para a mais aguda. null é corda que não toca.
-export type Shape = (number | null)[];
+type Position = { frets: Shape; barre?: number };
 
-const openShapes: Record<string, Shape> = {
-  C: [null, 3, 2, 0, 1, 0],
-  D: [null, null, 0, 2, 3, 2],
-  E: [0, 2, 2, 1, 0, 0],
-  G: [3, 2, 0, 0, 0, 3],
-  A: [null, 0, 2, 2, 2, 0],
-  Am: [null, 0, 2, 2, 1, 0],
-  Dm: [null, null, 0, 2, 3, 1],
-  Em: [0, 2, 2, 0, 0, 0],
-  A7: [null, 0, 2, 0, 2, 0],
-  B7: [null, 2, 1, 2, 0, 2],
-  C7: [null, 3, 2, 3, 1, 0],
-  D7: [null, null, 0, 2, 1, 2],
-  E7: [0, 2, 0, 1, 0, 0],
-  G7: [3, 2, 0, 0, 0, 1],
-  "D/F#": [2, null, 0, 2, 3, 2],
-  "G/B": [null, 2, 0, 0, 3, 3],
-  "A/C#": [null, 4, 2, 2, 2, null],
-  "C/E": [0, 3, 2, 0, 1, 0],
-  "C/G": [3, 3, 2, 0, 1, 0],
-  "E/G#": [4, null, 2, 4, 5, null],
-  "Am/G": [3, 0, 2, 2, 1, 0],
+// Fundamental, baixo e notas. Nomes diferentes do mesmo acorde ficam iguais.
+const readChord = (chord: string) => {
+  const [, upper, bassName] = chord.match(/^(.*?)(?:\/([A-G][#b]?))?$/) ?? [];
+  const { index: root, suffix } = splitChord(upper);
+  const tones = chordTones(suffix);
+  const bass = bassName ? splitChord(bassName).index : root;
+  return tones && { root, bass, tones };
 };
 
-const barreShapes: Record<string, { e: Shape; a: Shape }> = {
-  "": { e: [0, 2, 2, 1, 0, 0], a: [null, 0, 2, 2, 2, 0] },
-  m: { e: [0, 2, 2, 0, 0, 0], a: [null, 0, 2, 2, 1, 0] },
-  "7": { e: [0, 2, 0, 1, 0, 0], a: [null, 0, 2, 0, 2, 0] },
-  m7: { e: [0, 2, 0, 0, 0, 0], a: [null, 0, 2, 0, 1, 0] },
+type Chord = NonNullable<ReturnType<typeof readChord>>;
+
+const kindOf = ({ root, bass, tones }: Chord) =>
+  `${[...tones.all].sort((a, b) => a - b).join(" ")}/${(bass - root + 12) % 12}`;
+
+const keyed = <Value>(
+  entries: [string, Value][],
+  keyOf: (chord: Chord) => string,
+) =>
+  new Map(
+    entries.flatMap(([name, value]) => {
+      const chord = readChord(name);
+      return chord ? [[keyOf(chord), value] as const] : [];
+    }),
+  );
+
+const openKey = (chord: Chord) => `${chord.root} ${kindOf(chord)}`;
+const open = keyed(Object.entries(openShapes), openKey);
+const movable = keyed(movableForms, kindOf);
+
+const highest = (frets: Shape) => Math.max(...frets.map((fret) => fret ?? 0));
+
+const movedShape = (chord: Chord) => {
+  const shapes = (movable.get(kindOf(chord)) ?? []).map(({ string, shape }) => {
+    const base = (chord.bass - openStrings[string] + 12) % 12;
+    const lowest = Math.min(...shape.map((fret) => fret ?? 0));
+    const start = base + lowest < 0 ? base + 12 : base;
+    return shape.map((fret) => (fret === null ? null : fret + start));
+  });
+  return shapes.sort((one, other) => highest(one) - highest(other)).at(0);
 };
 
-// Desenhos feitos só a partir da forma de Lá.
-const aShapes: Record<string, Shape> = {
-  "4": [null, 0, 2, 2, 3, 0],
-  "5": [null, 0, 2, 2, null, null],
-  "9": [null, 0, 2, 2, 0, 0],
-  "7M": [null, 0, 2, 1, 2, 0],
-};
-const suffixNames: Record<string, string> = {
-  sus: "4",
-  sus4: "4",
-  sus2: "9",
-  add9: "9",
-  maj7: "7M",
-  M7: "7M",
-};
+const positions = new Map<string, Position | undefined>();
 
-export const chordShape = (
-  chord: string,
-): { frets: Shape; barre?: number } | undefined => {
-  if (openShapes[chord]) return { frets: openShapes[chord] };
-
-  const { index, suffix } = splitChord(chord);
-  const aShape = aShapes[suffixNames[suffix] ?? suffix];
-  if (aShape) {
-    const barre = (index - 9 + 12) % 12;
-    return {
-      frets: aShape.map((fret) => (fret === null ? null : fret + barre)),
-      barre: barre || undefined,
-    };
+export const chordShape = (name: string) => {
+  if (!positions.has(name)) {
+    const chord = readChord(name);
+    // Primeiro as posições usuais; o cálculo fica para os acordes raros.
+    const frets =
+      chord &&
+      (open.get(openKey(chord)) ?? movedShape(chord) ?? findShape(chord));
+    positions.set(name, frets && { frets, barre: barreOf(frets) });
   }
-
-  const shapes = barreShapes[suffix];
-  if (!shapes) return undefined;
-
-  const eFret = (index - 4 + 12) % 12 || 12;
-  const aFret = (index - 9 + 12) % 12 || 12;
-  const barre = Math.min(eFret, aFret);
-  const shape = eFret < aFret ? shapes.e : shapes.a;
-  return {
-    frets: shape.map((fret) => (fret === null ? null : fret + barre)),
-    barre,
-  };
+  return positions.get(name);
 };
