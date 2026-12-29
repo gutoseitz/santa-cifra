@@ -51,6 +51,7 @@ const RecordingView = ({ slug }: { slug: string }) => {
     return (
       <>
         <SongHeading
+          slug={recording.slug}
           title={recording.title}
           artist={recording.artist}
           author={recording.author}
@@ -83,6 +84,7 @@ const RecordingView = ({ slug }: { slug: string }) => {
     <SongView
       key={ownSheet ? text : published?.text}
       song={{
+        slug: recording.slug,
         title: recording.title,
         artist: recording.artist,
         author: recording.author,

@@ -1,5 +1,3 @@
-export type Category = "Natal" | "Maria" | "Orações";
-
 export type Section = {
   label: string;
   lines: string[];
@@ -26,7 +24,6 @@ export type Song = {
   slug: string;
   title: string;
   author: string;
-  category: Category;
   key: string;
   sections: Section[];
 };
@@ -100,7 +97,6 @@ export const songs: Song[] = [
     slug: "noite-feliz",
     title: "Noite Feliz",
     author: "franz-gruber",
-    category: "Natal",
     key: "C",
     sections: [
       {
@@ -142,7 +138,6 @@ export const songs: Song[] = [
     slug: "a-treze-de-maio",
     title: "A Treze de Maio",
     author: "tradicao-de-fatima",
-    category: "Maria",
     key: "G",
     sections: [
       {
@@ -194,7 +189,6 @@ export const songs: Song[] = [
     slug: "pai-nosso",
     title: "Pai Nosso",
     author: "oracoes-da-igreja",
-    category: "Orações",
     key: "G",
     sections: [
       {
@@ -223,7 +217,6 @@ export const songs: Song[] = [
     slug: "ave-maria",
     title: "Ave Maria",
     author: "oracoes-da-igreja",
-    category: "Orações",
     key: "C",
     sections: [
       {
@@ -249,7 +242,6 @@ export const songs: Song[] = [
     slug: "santo-anjo-do-senhor",
     title: "Santo Anjo do Senhor",
     author: "oracoes-da-igreja",
-    category: "Orações",
     key: "D",
     sections: [
       {
