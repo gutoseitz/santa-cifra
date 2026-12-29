@@ -49,6 +49,14 @@ const schema = `
     updated_at timestamptz NOT NULL DEFAULT now()
   );
 
+  CREATE TABLE IF NOT EXISTS reports (
+    id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    slug text NOT NULL,
+    message text NOT NULL,
+    contact text,
+    created_at timestamptz NOT NULL DEFAULT now()
+  );
+
   CREATE TABLE IF NOT EXISTS lists (
     user_id integer NOT NULL REFERENCES users (id) ON DELETE CASCADE,
     id uuid NOT NULL,

@@ -359,6 +359,37 @@ test("quem administra publica várias em domínio público de uma vez", async ()
   assert.equal((await call("GET", "/sheets/lote-fora")).status, 404);
 });
 
+test("qualquer pessoa avisa um problema e só o administrador lê", async () => {
+  const [admin, visitor] = [await enterAsAdmin(), await register("rute")];
+  const path = "/my/sheets/com-aviso";
+  await call("PUT", path, { token: admin, body: { text } });
+  await call("POST", `${path}/publish`, { token: admin, body: declared });
+
+  const report = { slug: "com-aviso", message: "O refrão está errado." };
+  const send = (body: unknown) => call("POST", "/reports", { body });
+  assert.equal((await send({ ...report, message: " " })).status, 400);
+  assert.equal((await send({ ...report, contact: "abc" })).status, 400);
+  assert.equal((await send({ ...report, slug: "sem-cifra" })).status, 404);
+  assert.equal((await send({ ...report, contact: "" })).status, 201);
+  const contact = "autor@exemplo.com";
+  assert.equal((await send({ ...report, contact })).status, 201);
+
+  assert.equal((await call("GET", "/reports")).status, 401);
+  assert.equal((await call("GET", "/reports", { token: visitor })).status, 403);
+  const { data } = await call("GET", "/reports", { token: admin });
+  assert.deepEqual(
+    data.map((item: { contact: string | null }) => item.contact),
+    [null, contact],
+  );
+  assert.equal(data[0].message, report.message);
+
+  const item = `/reports/${data[0].id}`;
+  assert.equal((await call("DELETE", item, { token: visitor })).status, 403);
+  assert.equal((await call("DELETE", item, { token: admin })).status, 204);
+  const left = (await call("GET", "/reports", { token: admin })).data;
+  assert.deepEqual(left, [data[1]]);
+});
+
 const waitForEmails = async (count: number) => {
   for (let i = 0; i < 100 && sent.length < count; i += 1)
     await new Promise((resolve) => setTimeout(resolve, 20));

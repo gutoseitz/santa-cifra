@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { findSavedRecording, type Recording } from "../data/recordings";
+import { findSavedRecording } from "../data/recordings";
 import { parseSheet } from "../utils/parseSheet";
 import { syncSheets, useAccount } from "../utils/account";
 import { hasApi } from "../utils/api";
 import { refreshPublished, usePublishedSheet } from "../utils/publishedSheets";
 import { deleteSheet, saveSheet, useSheet } from "../utils/savedSheets";
 import AddToList from "./AddToList";
+import ListenLinks from "./ListenLinks";
 import PublishedNotice from "./PublishedNotice";
 import PublishPanel from "./PublishPanel";
 import SheetForm from "./SheetForm";
@@ -14,9 +15,6 @@ import SongHeading from "./SongHeading";
 import SongView from "./SongView";
 
 const buttonStyle = "bg-panel hover:bg-line rounded-lg px-4 py-2 font-semibold";
-
-const cifraClubSearch = ({ title, artist }: Recording) =>
-  `https://www.cifraclub.com.br/?q=${encodeURIComponent(`${title} ${artist}`.trim())}`;
 
 const RecordingView = ({ slug }: { slug: string }) => {
   const { session, statuses } = useAccount();
@@ -49,29 +47,6 @@ const RecordingView = ({ slug }: { slug: string }) => {
     syncSheets();
   };
 
-  const links = [
-    { label: "Ver cifra no Músicas para Missa", url: recording.massUrl },
-    { label: "Ver cifra no Cifra Club", url: recording.cifraClubUrl },
-    {
-      label: "Procurar no Cifra Club",
-      url: recording.cifraClubUrl ? undefined : cifraClubSearch(recording),
-    },
-    { label: "Ouvir no Apple Music", url: recording.listenUrl },
-  ].map(
-    ({ label, url }) =>
-      url && (
-        <a
-          key={label}
-          href={url}
-          target="_blank"
-          rel="noreferrer"
-          className={buttonStyle}
-        >
-          {label}
-        </a>
-      ),
-  );
-
   if (!sheet || editing)
     return (
       <>
@@ -81,7 +56,7 @@ const RecordingView = ({ slug }: { slug: string }) => {
           author={recording.author}
         />
         <div className="mt-5 flex flex-wrap gap-2">
-          {links}
+          <ListenLinks title={recording.title} artist={recording.artist} />
           <AddToList slug={recording.slug} />
         </div>
         {hasApi && !session && (
@@ -115,15 +90,17 @@ const RecordingView = ({ slug }: { slug: string }) => {
       }}
     >
       <div className="mt-5 flex flex-wrap gap-2">
-        {links}
+        <ListenLinks title={recording.title} artist={recording.artist} />
         <AddToList slug={recording.slug} />
-        <button
-          type="button"
-          onClick={() => setEditing(true)}
-          className={buttonStyle}
-        >
-          {ownSheet ? "Editar cifra" : "Corrigir cifra"}
-        </button>
+        {(ownSheet || session?.user.role === "admin") && (
+          <button
+            type="button"
+            onClick={() => setEditing(true)}
+            className={buttonStyle}
+          >
+            {ownSheet ? "Editar cifra" : "Corrigir cifra"}
+          </button>
+        )}
         {ownSheet && (
           <button type="button" onClick={remove} className={buttonStyle}>
             Apagar cifra

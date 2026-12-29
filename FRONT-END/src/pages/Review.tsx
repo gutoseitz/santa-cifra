@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import ReportList from "../components/ReportList";
 import { findSavedRecording } from "../data/recordings";
 import { callAccountApi, useAccount, type Rights } from "../utils/account";
 import { errorMessage } from "../utils/api";
@@ -48,10 +49,12 @@ const Review = () => {
 
   return (
     <>
-      <title>Revisar cifras | SantaCifra</title>
+      <title>Revisar cifras e avisos | SantaCifra</title>
       <h1 className="font-display text-4xl leading-none font-semibold md:text-5xl">
-        Revisar cifras enviadas
+        Revisar cifras e avisos
       </h1>
+      <ReportList />
+      <h2 className="mt-10 text-2xl font-semibold">Cifras enviadas</h2>
       <p className="text-muted mt-3 max-w-2xl text-lg">
         Aprove só quando a explicação deixar claro que a letra e a música podem
         ser publicadas. Na dúvida, peça o documento a quem enviou.
@@ -67,11 +70,11 @@ const Review = () => {
           const { title, artist } = findSavedRecording(sheet.slug, sheet.text);
           return (
             <li key={sheet.id} className="border-line border-t pt-6">
-              <h2 className="text-2xl font-semibold">
+              <h3 className="text-2xl font-semibold">
                 <Link to={`/song/${sheet.slug}`} className="hover:text-gold">
                   {title}
                 </Link>
-              </h2>
+              </h3>
               {artist && <p className="text-gold">{artist}</p>}
               <p className="mt-3 wrap-anywhere">
                 <strong>{rightsLabels[sheet.rights]}:</strong> {sheet.note}
