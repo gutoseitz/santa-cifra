@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { authorName, type Song } from "../data/songs";
-import StainedGlass from "./StainedGlass";
+import SongCover from "./SongCover";
 
 const SongList = ({ songs }: { songs: Song[] }) => {
   return (
@@ -11,8 +11,9 @@ const SongList = ({ songs }: { songs: Song[] }) => {
             to={`/song/${song.slug}`}
             className="hover:bg-panel -mx-2 flex items-center gap-4 rounded-lg p-2"
           >
-            <StainedGlass
-              design={song.category}
+            <SongCover
+              slug={song.slug}
+              title={song.title}
               className="size-12 shrink-0 rounded-md"
             />
             <span className="min-w-0 flex-1">
