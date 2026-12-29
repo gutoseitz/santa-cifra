@@ -1,8 +1,8 @@
 import { Link, useSearchParams } from "react-router";
 import AuthorGrid from "../components/AuthorGrid";
-import DailySongs from "../components/DailySongs";
 import DaySummary from "../components/DaySummary";
 import LiturgicalCalendar from "../components/LiturgicalCalendar";
+import MassRepertoire from "../components/MassRepertoire";
 import { authors } from "../data/songs";
 import { moments } from "../utils/liturgicalSongs";
 import { parseIsoDate, todayIso } from "../utils/liturgy";
@@ -31,7 +31,7 @@ const Home = () => {
             ? "Cantos do dia para a missa"
             : `Cantos para a missa de ${date.split("-").reverse().join("/")}`}
         </h2>
-        <DailySongs date={date} />
+        <MassRepertoire date={date} />
       </section>
 
       <section className="mt-14">
