@@ -86,19 +86,6 @@ const LiturgicalSongs = () => {
         <RecordingList recordings={visible.map(({ recording }) => recording)} />
       </section>
 
-      <p className="text-muted mt-10">
-        Seleção a partir das sugestões do{" "}
-        <a
-          href="https://musicasparamissa.com.br/"
-          target="_blank"
-          rel="noreferrer"
-          className="text-gold underline underline-offset-4"
-        >
-          Músicas para Missa
-        </a>
-        .
-      </p>
-
       <section className="mt-14">
         <h2 className="font-display mb-4 text-3xl font-semibold">
           Cantos e orações tradicionais
