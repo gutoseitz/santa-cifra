@@ -8,7 +8,7 @@ import SongSheet from "./SongSheet";
 import SongToolbar from "./SongToolbar";
 
 type Props = {
-  song: Pick<Song, "title" | "key" | "sections"> & {
+  song: Pick<Song, "slug" | "title" | "key" | "sections"> & {
     artist: string;
     author?: string;
   };
@@ -29,6 +29,7 @@ const SongView = ({ song, children }: Props) => {
   return (
     <>
       <SongHeading
+        slug={song.slug}
         title={song.title}
         artist={song.artist}
         author={song.author}
