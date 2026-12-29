@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
+import SetlistEditor from "../components/SetlistEditor";
 import SongCover from "../components/SongCover";
 import { syncSheets } from "../utils/account";
 import { usePublishedSlugs } from "../utils/publishedSheets";
@@ -18,14 +19,13 @@ import NotFound from "./NotFound";
 const MAX_RESULTS = 8;
 
 const buttonStyle = "bg-panel hover:bg-line rounded-lg px-4 py-2 font-semibold";
-const iconStyle =
-  "hover:bg-line size-10 shrink-0 rounded-lg text-lg disabled:opacity-30 disabled:hover:bg-transparent";
 
 const ListDetails = ({ list }: { list: Setlist }) => {
   const navigate = useNavigate();
   const publishedSlugs = usePublishedSlugs();
   useSheetsVersion();
   const [renaming, setRenaming] = useState(false);
+  const [editing, setEditing] = useState(false);
   const [query, setQuery] = useState("");
   const [announcement, setAnnouncement] = useState("");
   const { id, name, slugs } = list;
@@ -37,16 +37,6 @@ const ListDetails = ({ list }: { list: Setlist }) => {
         : "O navegador não deixou salvar. Verifique o espaço livre.",
     );
     syncSheets();
-  };
-
-  const move = (index: number, step: 1 | -1) => {
-    const newSlugs = [...slugs];
-    const [slug] = newSlugs.splice(index, 1);
-    newSlugs.splice(index + step, 0, slug);
-    save(
-      { slugs: newSlugs },
-      `${songInfo(slug).title} agora é a ${index + step + 1}ª música.`,
-    );
   };
 
   const results = searchAll(query)
@@ -93,166 +83,172 @@ const ListDetails = ({ list }: { list: Setlist }) => {
         </h1>
       )}
 
-      <div className="mt-5 flex flex-wrap gap-2">
-        {slugs.length > 0 && (
-          <Link
-            to={`/song/${slugs[0]}?list=${id}`}
-            className="bg-gold text-nave rounded-lg px-5 py-2 font-semibold hover:bg-white"
-          >
-            Começar a tocar
-          </Link>
-        )}
-        {!renaming && (
+      {!editing && (
+        <div className="mt-5 flex flex-wrap gap-2">
+          {slugs.length > 0 && (
+            <Link
+              to={`/song/${slugs[0]}?list=${id}`}
+              className="bg-gold text-nave rounded-lg px-5 py-2 font-semibold hover:bg-white"
+            >
+              Começar a tocar
+            </Link>
+          )}
+          {slugs.length > 0 && !renaming && (
+            <button
+              type="button"
+              onClick={() => {
+                setAnnouncement("");
+                setEditing(true);
+              }}
+              className={buttonStyle}
+            >
+              Editar músicas
+            </button>
+          )}
+          {!renaming && (
+            <button
+              type="button"
+              onClick={() => setRenaming(true)}
+              className={buttonStyle}
+            >
+              Trocar nome
+            </button>
+          )}
           <button
             type="button"
-            onClick={() => setRenaming(true)}
+            onClick={() => {
+              if (
+                !window.confirm(
+                  `Apagar a lista ${name}? As cifras continuam salvas.`,
+                )
+              )
+                return;
+              deleteSetlist(id);
+              syncSheets();
+              navigate("/lists", { replace: true });
+            }}
             className={buttonStyle}
           >
-            Trocar nome
+            Apagar lista
           </button>
-        )}
-        <button
-          type="button"
-          onClick={() => {
-            if (
-              !window.confirm(
-                `Apagar a lista ${name}? As cifras continuam salvas.`,
-              )
-            )
-              return;
-            deleteSetlist(id);
-            syncSheets();
-            navigate("/lists", { replace: true });
-          }}
-          className={buttonStyle}
-        >
-          Apagar lista
-        </button>
-      </div>
+        </div>
+      )}
       <p role="status" className="text-gold mt-3 min-h-6">
         {announcement}
       </p>
 
-      <ol className="mt-3 max-w-3xl">
-        {slugs.map((slug, index) => {
-          const { title, artist } = songInfo(slug);
-          return (
-            <li
-              key={slug}
-              className="border-line flex items-center gap-1 border-b py-2 sm:gap-2"
-            >
-              <span className="text-gold w-7 shrink-0 font-mono">
-                {index + 1}
-              </span>
-              <SongCover
-                slug={slug}
-                title={title}
-                className="mr-2 hidden size-10 shrink-0 rounded-md sm:block"
-              />
-              <Link
-                to={`/song/${slug}?list=${id}`}
-                className="hover:text-gold min-w-0 flex-1 py-1"
-              >
-                <span className="line-clamp-2 font-semibold">{title}</span>
-                <span className="text-muted block truncate text-sm">
-                  {[artist, !hasSheet(slug, publishedSlugs) && "Falta a cifra"]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </span>
-              </Link>
-              <button
-                type="button"
-                aria-label={`Subir ${title}`}
-                disabled={index === 0}
-                onClick={() => move(index, -1)}
-                className={iconStyle}
-              >
-                ↑
-              </button>
-              <button
-                type="button"
-                aria-label={`Descer ${title}`}
-                disabled={index === slugs.length - 1}
-                onClick={() => move(index, 1)}
-                className={iconStyle}
-              >
-                ↓
-              </button>
-              <button
-                type="button"
-                aria-label={`Tirar ${title} da lista`}
-                onClick={() =>
-                  save(
-                    { slugs: slugs.filter((item) => item !== slug) },
-                    `${title} saiu da lista.`,
-                  )
-                }
-                className={iconStyle}
-              >
-                ×
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-
-      <section className="mt-10 max-w-3xl">
-        <h2 className="mb-3 text-xl font-semibold">Adicionar músicas</h2>
-        {isFull ? (
-          <p className="text-muted">
-            A lista chegou ao limite de {MAX_SONGS} músicas.
-          </p>
-        ) : (
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            aria-label="Buscar música para a lista"
-            placeholder="Música ou autor"
-            className="border-line bg-panel placeholder:text-muted w-full max-w-md rounded-lg border px-4 py-2"
-          />
-        )}
-        {!isFull && query.trim() && results.length === 0 && (
-          <p className="text-muted mt-4">Nenhuma outra música encontrada.</p>
-        )}
-        {!isFull && (
-          <ul className="mt-3">
-            {results.map(({ slug, title, artist }) => (
-              <li
-                key={slug}
-                className="border-line flex items-center gap-4 border-b py-2"
-              >
-                <SongCover
-                  slug={slug}
-                  title={title}
-                  className="size-10 shrink-0 rounded-md"
-                />
-                <span className="min-w-0 flex-1">
-                  <span className="line-clamp-2 font-semibold">{title}</span>
-                  <span className="text-muted block truncate text-sm">
-                    {[artist, hasSheet(slug, publishedSlugs) && "Cifra pronta"]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </span>
-                </span>
-                <button
-                  type="button"
-                  aria-label={`Adicionar ${title}`}
-                  onClick={() =>
-                    save(
-                      { slugs: [...slugs, slug] },
-                      `${title} é a ${slugs.length + 1}ª música.`,
-                    )
-                  }
-                  className={buttonStyle}
+      {editing ? (
+        <SetlistEditor
+          slugs={slugs}
+          onSave={(newSlugs) => {
+            save({ slugs: newSlugs }, "Lista salva.");
+            setEditing(false);
+          }}
+          onCancel={() => setEditing(false)}
+        />
+      ) : (
+        <>
+          <ol className="mt-3 max-w-3xl">
+            {slugs.map((slug, index) => {
+              const { title, artist } = songInfo(slug);
+              return (
+                <li
+                  key={slug}
+                  className="border-line flex items-center gap-1 border-b py-2 sm:gap-2"
                 >
-                  Adicionar
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+                  <span className="text-gold w-7 shrink-0 font-mono">
+                    {index + 1}
+                  </span>
+                  <SongCover
+                    slug={slug}
+                    title={title}
+                    className="mr-2 size-10 shrink-0 rounded-md"
+                  />
+                  <Link
+                    to={`/song/${slug}?list=${id}`}
+                    className="hover:text-gold min-w-0 flex-1 py-1"
+                  >
+                    <span className="line-clamp-2 font-semibold">{title}</span>
+                    <span className="text-muted block truncate text-sm">
+                      {[
+                        artist,
+                        !hasSheet(slug, publishedSlugs) && "Falta a cifra",
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+
+          <section className="mt-10 max-w-3xl">
+            <h2 className="mb-3 text-xl font-semibold">Adicionar músicas</h2>
+            {isFull ? (
+              <p className="text-muted">
+                A lista chegou ao limite de {MAX_SONGS} músicas.
+              </p>
+            ) : (
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                aria-label="Buscar música para a lista"
+                placeholder="Música ou autor"
+                className="border-line bg-panel placeholder:text-muted w-full max-w-md rounded-lg border px-4 py-2"
+              />
+            )}
+            {!isFull && query.trim() && results.length === 0 && (
+              <p className="text-muted mt-4">
+                Nenhuma outra música encontrada.
+              </p>
+            )}
+            {!isFull && (
+              <ul className="mt-3">
+                {results.map(({ slug, title, artist }) => (
+                  <li
+                    key={slug}
+                    className="border-line flex items-center gap-4 border-b py-2"
+                  >
+                    <SongCover
+                      slug={slug}
+                      title={title}
+                      className="size-10 shrink-0 rounded-md"
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="line-clamp-2 font-semibold">
+                        {title}
+                      </span>
+                      <span className="text-muted block truncate text-sm">
+                        {[
+                          artist,
+                          hasSheet(slug, publishedSlugs) && "Cifra pronta",
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      aria-label={`Adicionar ${title}`}
+                      onClick={() =>
+                        save(
+                          { slugs: [...slugs, slug] },
+                          `${title} é a ${slugs.length + 1}ª música.`,
+                        )
+                      }
+                      className={buttonStyle}
+                    >
+                      Adicionar
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </>
+      )}
     </>
   );
 };
