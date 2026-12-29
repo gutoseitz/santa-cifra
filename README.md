@@ -36,6 +36,9 @@ As opções estão em `BACK-END/.env.example`. Os testes rodam com `npm test`.
 - Para administrar, crie a conta no site, preencha `ADMIN_EMAIL` com o e-mail dela e reinicie a API.
   Crie a conta antes: quem se cadastrar primeiro com aquele e-mail vira administrador.
 
+As músicas em alta são as 5 mais vistas nos últimos 30 dias. A API guarda só o total de visitas de cada
+música por dia, sem nenhum dado de quem visitou.
+
 O site só usa a API quando `VITE_API_URL` existe no build. Sem ela, as cifras ficam apenas no navegador e o login avisa que não está disponível.
 
 ## Hospedagem da API
@@ -62,7 +65,7 @@ A API só aceita os endereços listados em `ALLOWED_ORIGINS`, no `render.yaml`.
 
 ## Páginas
 
-- `/`: início, com o calendário litúrgico, os cantos do dia escolhido, os momentos da missa e os artistas.
+- `/`: início, com o calendário litúrgico, os cantos do dia escolhido, os momentos da missa, os artistas e as músicas em alta.
 - `/liturgy`: liturgia diária, com as músicas de cada missa.
 - `/songs`: cifras litúrgicas, por momento da missa e tempo litúrgico.
 - `/songs/all`: lista de músicas de A a Z, só com título e autor. Fica em `FRONT-END/src/data/songbook.json`.

@@ -463,3 +463,38 @@ test("sem serviço de e-mail, avisa que não está disponível", async () => {
   assert.equal(response.status, 503);
   plain.close();
 });
+
+test("as músicas em alta somam as visitas dos últimos 30 dias", async () => {
+  const view = (slug: string) => call("POST", "/views", { body: { slug } });
+  await Promise.all(["alta", "alta", "alta", "media", "media"].map(view));
+  assert.equal((await view("alta")).status, 204);
+  assert.equal((await view("com espaço")).status, 400);
+  await database.query(
+    `INSERT INTO song_views (slug, day, total) VALUES
+     ('antiga', current_date - 30, 99), ('recente', current_date - 29, 5)`,
+  );
+  const { data } = await call("GET", "/views/trending");
+  assert.deepEqual(data, ["recente", "alta", "media"]);
+});
+
+test("limita as visitas seguidas do mesmo endereço", async () => {
+  const limited = createApp({
+    database,
+    allowedOrigins: [ORIGIN],
+    viewLimit: 1,
+  }).listen(0);
+  if (!limited.listening)
+    await new Promise((resolve) => limited.once("listening", resolve));
+  const { port } = limited.address() as AddressInfo;
+  const view = async () => {
+    const response = await fetch(`http://localhost:${port}/views`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug: "limite" }),
+    });
+    return response.status;
+  };
+  assert.equal(await view(), 204);
+  assert.equal(await view(), 429);
+  limited.close();
+});

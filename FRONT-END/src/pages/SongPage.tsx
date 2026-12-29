@@ -9,6 +9,7 @@ import { useAccount } from "../utils/account";
 import { usePublishedSlugs } from "../utils/publishedSheets";
 import { loadSheet } from "../utils/savedSheets";
 import { useSetlists } from "../utils/setlists";
+import { useCountView } from "../utils/songViews";
 import NotFound from "./NotFound";
 
 const SongPage = () => {
@@ -25,6 +26,8 @@ const SongPage = () => {
   const navigator = list && <ListNavigator list={list} slug={slug} />;
 
   const song = findSong(slug);
+  // Uma cifra que só a pessoa tem não entra na conta das mais vistas.
+  useCountView(slug, Boolean(song || findRecording(slug)));
   if (song)
     return (
       <>
