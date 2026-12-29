@@ -330,6 +330,35 @@ test("quem administra publica e corrige sem fila, com declaração", async () =>
   assert.equal((await call("GET", "/sheets/direta")).data.text, "D\nnova");
 });
 
+test("quem administra publica várias em domínio público de uma vez", async () => {
+  const [admin, other] = [await enterAsAdmin(), await register("mauro")];
+  const slugs = ["lote-a", "lote-b"];
+  for (const token of [admin, other])
+    for (const slug of [...slugs, "lote-fora"])
+      await call("PUT", `/my/sheets/${slug}`, { token, body: { text } });
+  const publish = (token: string, body: unknown) =>
+    call("POST", "/my/sheets/publish", { token, body });
+  const note = "Hinos de autores mortos há mais de 70 anos.";
+
+  assert.equal((await publish(other, { slugs, note })).status, 403);
+  assert.equal((await publish(admin, { slugs })).status, 400);
+  assert.equal((await publish(admin, { slugs: [], note })).status, 400);
+  // Com uma cifra que não existe, nenhuma vai ao ar.
+  const missing = { slugs: [...slugs, "lote-inexistente"], note };
+  assert.equal((await publish(admin, missing)).status, 404);
+  assert.equal((await call("GET", "/sheets/lote-a")).status, 404);
+
+  await call("POST", "/my/sheets/lote-a/publish", {
+    token: admin,
+    body: declared,
+  });
+  assert.deepEqual((await publish(admin, { slugs, note })).data, ["lote-b"]);
+  assert.equal((await call("GET", "/sheets/lote-a")).data.note, declared.note);
+  const { data } = await call("GET", "/sheets/lote-b");
+  assert.deepEqual([data.rights, data.note], ["public-domain", note]);
+  assert.equal((await call("GET", "/sheets/lote-fora")).status, 404);
+});
+
 const waitForEmails = async (count: number) => {
   for (let i = 0; i < 100 && sent.length < count; i += 1)
     await new Promise((resolve) => setTimeout(resolve, 20));

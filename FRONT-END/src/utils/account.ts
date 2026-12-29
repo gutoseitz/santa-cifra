@@ -237,6 +237,23 @@ export const requestPublication = async (
   );
 };
 
+export const publishPublicDomain = async (slugs: string[], note: string) => {
+  if (!(await syncSheets())) throw new ApiError(0, state.syncError);
+  const published = await callAccountApi<string[]>("/my/sheets/publish", {
+    method: "POST",
+    body: { slugs, note },
+  });
+  setState({
+    statuses: {
+      ...state.statuses,
+      ...Object.fromEntries(
+        published.map((slug) => [slug, "published" as const]),
+      ),
+    },
+  });
+  return published.length;
+};
+
 export const withdrawPublication = async (slug: string) =>
   setStatus(
     await callAccountApi<AccountSheet>(`${sheetPath(slug)}/publish`, {
