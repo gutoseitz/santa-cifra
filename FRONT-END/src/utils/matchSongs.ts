@@ -41,22 +41,15 @@ export const matchSongs = (backup: Sheets): SongMatch[] =>
         // As músicas com cifra do próprio site não mostram a cifra da pessoa.
         !findSong(recording.slug) &&
         (normalize(recording.title) === title ||
-          normalize(`${recording.title} ${recording.artist}`) === title),
+          normalize(`${recording.title} ${recording.artist}`) === title) &&
+        // De outro artista, ou sem autor no site, é outra versão: fica separada.
+        (!song.artist || sameArtist(song.artist, recording.artist)),
     );
     // Cada música guarda uma cifra: não oferece as que já recebem outra.
     const options = sameTitle.filter((recording) => !backup[recording.slug]);
     if (options.length === 0) return [];
 
-    const byArtist = options.filter(({ artist }) =>
-      sameArtist(song.artist, artist),
-    );
-    const [only] = sameTitle;
-    const suggested =
-      byArtist.length === 1
-        ? byArtist[0].slug
-        : sameTitle.length === 1 && (!song.artist || !only.artist)
-          ? only.slug
-          : "";
+    const suggested = sameTitle.length === 1 ? sameTitle[0].slug : "";
     return [{ song, options, suggested }];
   });
 
