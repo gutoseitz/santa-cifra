@@ -1,54 +1,9 @@
 import { useState } from "react";
-import { evangelizoPage, useReadings } from "../utils/readings";
+import { Link } from "react-router";
+import { useReadings } from "../utils/readings";
+import ReadingsCredit from "./ReadingsCredit";
 
 const linkStyle = "text-gold underline underline-offset-4";
-
-const Credit = ({ source, date }: { source: string; date: string }) =>
-  source === "evangelizo" ? (
-    <>
-      Leituras de{" "}
-      <a
-        href={evangelizoPage(date)}
-        target="_blank"
-        rel="noreferrer"
-        className={linkStyle}
-      >
-        Evangelizo.org
-      </a>
-      , na tradução de Portugal.
-    </>
-  ) : (
-    <>
-      Texto da Bíblia Figueiredo, edição Toma e Lê (
-      <a
-        href="https://tomaele.com.br"
-        target="_blank"
-        rel="noreferrer"
-        className={linkStyle}
-      >
-        tomaele.com.br
-      </a>
-      ), licença{" "}
-      <a
-        href="https://creativecommons.org/licenses/by/4.0/deed.pt-br"
-        target="_blank"
-        rel="noreferrer"
-        className={linkStyle}
-      >
-        CC BY 4.0
-      </a>
-      . É uma tradução católica do século XVIII, com ortografia atual. Passagens
-      conforme a tabela de{" "}
-      <a
-        href="https://catholic-resources.org/Lectionary/"
-        target="_blank"
-        rel="noreferrer"
-        className={linkStyle}
-      >
-        Felix Just, S.J.
-      </a>
-    </>
-  );
 
 const LoadedReadings = ({ date }: { date: string }) => {
   const { day, failed, retry } = useReadings(date);
@@ -105,9 +60,17 @@ const LoadedReadings = ({ date }: { date: string }) => {
           ))}
         </div>
       </article>
+      {reading.label === "Salmo" && (
+        <Link
+          to={`/psalm?date=${date}`}
+          className="bg-gold text-nave mt-6 inline-block rounded-lg px-5 py-2 font-semibold hover:bg-white"
+        >
+          Cantar com cifra
+        </Link>
+      )}
       <p className="text-muted mt-6 max-w-[65ch] text-sm">
-        <Credit source={source} date={date} /> Na missa, siga o Lecionário do
-        Brasil, que tem palavras diferentes.
+        <ReadingsCredit source={source} date={date} /> Na missa, siga o
+        Lecionário do Brasil, que tem palavras diferentes.
       </p>
     </>
   );

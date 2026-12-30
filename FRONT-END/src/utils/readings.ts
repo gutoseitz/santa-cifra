@@ -63,7 +63,7 @@ const parseReadings = (xml: string): Reading[] => {
   });
 };
 
-const loadOwn = async (date: string): Promise<Reading[]> => {
+export const loadOwn = async (date: string): Promise<Reading[]> => {
   const response = await fetch(
     `${import.meta.env.BASE_URL}readings/${readingsFile(date)}.json`,
   );
