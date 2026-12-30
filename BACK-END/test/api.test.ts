@@ -14,6 +14,8 @@ const start = (attemptLimit: number) =>
     database,
     allowedOrigins: [ORIGIN],
     attemptLimit,
+    // Os testes veem cada mudança na hora.
+    searchInterval: -1,
     siteUrl: "https://site.exemplo",
     sendEmail: async (email) => void sent.push(email),
   }).listen(0);
@@ -490,6 +492,57 @@ test("qualquer pessoa avisa um problema e só o administrador lê", async () => 
   assert.equal((await call("DELETE", item, { token: admin })).status, 204);
   const left = (await call("GET", "/reports", { token: admin })).data;
   assert.deepEqual(left, [data[1]]);
+});
+
+test("a busca acha trechos dentro das cifras publicadas", async () => {
+  const admin = await enterAsAdmin();
+  const publish = async (slug: string, sheet: string) => {
+    const path = `/my/sheets/${slug}`;
+    await call("PUT", path, { token: admin, body: { text: sheet } });
+    await call("POST", `${path}/publish`, { token: admin, body: declared });
+  };
+  await publish(
+    "busca-um",
+    "Título: Canção do teste\nAutor: Fulano\nTom: G\n\n[Refrão]\nG    D/F#\nA coragem da manhã\nEm      C7M(9)\n\u200bacende o farol\n[G]no [D]cais azul",
+  );
+  await publish("busca-dois", "Tom: C\n\nC  G\noutra letra qualquer");
+  const privateSheet = { text: "C  G\num segredo guardado aqui" };
+  await call("PUT", "/my/sheets/busca-privada", {
+    token: admin,
+    body: privateSheet,
+  });
+  const search = async (query: string) =>
+    (await call("GET", `/search?q=${encodeURIComponent(query)}`)).data;
+
+  const found = {
+    slug: "busca-um",
+    title: "Canção do teste",
+    artist: "Fulano",
+  };
+  assert.deepEqual(await search("CORAGEM da manha"), [
+    { ...found, excerpt: "A coragem da manhã" },
+  ]);
+  // O trecho passa de uma linha para outra e ignora os acordes do meio.
+  assert.deepEqual(await search("da manhã acende o farol, no cais"), [
+    { ...found, excerpt: "A coragem da manhã" },
+  ]);
+  assert.deepEqual(await search("canção do teste"), [found]);
+  assert.equal((await search("busca dois"))[0].slug, "busca-dois");
+  // Só no começo de palavra: "agem" não acha "coragem".
+  assert.deepEqual(await search("agem"), []);
+  assert.deepEqual(await search("refrão"), []);
+  assert.deepEqual(await search("segredo guardado"), []);
+  assert.equal((await call("GET", "/search?q=a")).status, 400);
+  assert.equal((await call("GET", "/search")).status, 400);
+
+  await call("PUT", "/my/sheets/busca-um", {
+    token: admin,
+    body: { text: "Tom: G\n\nG  D\nletra corrigida agora" },
+  });
+  assert.deepEqual(await search("acende o farol"), []);
+  assert.equal((await search("letra corrigida")).length, 1);
+  await call("DELETE", "/sheets/busca-um", { token: admin });
+  assert.deepEqual(await search("letra corrigida"), []);
 });
 
 const waitForEmails = async (count: number) => {
