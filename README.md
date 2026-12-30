@@ -69,6 +69,7 @@ A API só aceita os endereços listados em `ALLOWED_ORIGINS`, no `render.yaml`.
 - `/liturgy`: liturgia diária, com as músicas de cada missa.
 - `/psalm`: salmo do dia com cifra própria, gerada em `FRONT-END/src/utils/psalmSheet.ts` a partir do texto da Bíblia Figueiredo. Os acordes mudam com o tempo litúrgico.
 - `/songs`: cifras litúrgicas do dia, com calendário e filtro por momento da missa. A lista completa de cada momento abre só a pedido.
+- `/search`: busca por música, autor ou trecho da letra, também dentro das cifras publicadas (`BACK-END/src/sheetSearch.ts`).
 - `/songs/all`: lista de músicas de A a Z, só com título e autor. Fica em `FRONT-END/src/data/songbook.json`.
 - `/lists`: listas de músicas em sequência, dentro da conta. Só para quem entrou.
 - `/invite`: convite para a lista de um amigo. Quem participa vê e toca, e também lê as cifras privadas de quem criou, só nas músicas da lista.

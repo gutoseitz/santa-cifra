@@ -5,7 +5,13 @@ import { useSheetsVersion } from "../utils/savedSheets";
 import { hasSheet } from "../utils/songInfo";
 import SongCover from "./SongCover";
 
-const RecordingList = ({ recordings }: { recordings: Recording[] }) => {
+type Props = {
+  recordings: Recording[];
+  // Trecho da letra em que a busca achou a música.
+  excerpts?: Map<string, string | undefined>;
+};
+
+const RecordingList = ({ recordings, excerpts }: Props) => {
   useSheetsVersion();
   const publishedSlugs = usePublishedSlugs();
 
@@ -30,6 +36,11 @@ const RecordingList = ({ recordings }: { recordings: Recording[] }) => {
                 {recording.artist && (
                   <span className="text-muted block truncate text-sm">
                     {recording.artist}
+                  </span>
+                )}
+                {excerpts?.get(recording.slug) && (
+                  <span className="mt-1 line-clamp-2 text-sm italic">
+                    “{excerpts.get(recording.slug)}”
                   </span>
                 )}
               </span>
