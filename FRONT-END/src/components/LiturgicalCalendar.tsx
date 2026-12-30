@@ -36,9 +36,13 @@ const monthDays = (first: string) => {
 const arrowStyle =
   "hover:bg-line size-10 rounded-lg text-xl disabled:opacity-30 disabled:hover:bg-transparent";
 
-type Props = { date: string; today: string };
+type Props = {
+  date: string;
+  today: string;
+  linkTo: (date: string) => string;
+};
 
-const LiturgicalCalendar = ({ date, today }: Props) => {
+const LiturgicalCalendar = ({ date, today, linkTo }: Props) => {
   const [first, setFirst] = useState(firstOfMonth(date));
   const days = monthDays(first);
   const previous = parseIsoDate(firstOfMonth(addDays(first, -1)));
@@ -90,7 +94,7 @@ const LiturgicalCalendar = ({ date, today }: Props) => {
           return (
             <Link
               key={day}
-              to={day === today ? "/" : `/?date=${day}`}
+              to={linkTo(day)}
               preventScrollReset
               title={title}
               aria-current={day === date ? "date" : undefined}

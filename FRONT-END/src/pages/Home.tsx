@@ -5,7 +5,7 @@ import LiturgicalCalendar from "../components/LiturgicalCalendar";
 import MassRepertoire from "../components/MassRepertoire";
 import TrendingSongs from "../components/TrendingSongs";
 import { authors } from "../data/songs";
-import { moments } from "../utils/liturgicalSongs";
+import { momentsOf } from "../utils/liturgicalSongs";
 import { parseIsoDate, todayIso } from "../utils/liturgy";
 
 const Home = () => {
@@ -23,7 +23,12 @@ const Home = () => {
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
         <DaySummary date={date} today={today} />
         {/* Outro mês escolhido, ou a volta para hoje, abre o calendário nele. */}
-        <LiturgicalCalendar key={date.slice(0, 7)} date={date} today={today} />
+        <LiturgicalCalendar
+          key={date.slice(0, 7)}
+          date={date}
+          today={today}
+          linkTo={(day) => (day === today ? "/" : `/?date=${day}`)}
+        />
       </div>
 
       <section className="mt-12">
@@ -40,10 +45,10 @@ const Home = () => {
           Cifras para cada momento da missa
         </h2>
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {moments.map((moment) => (
+          {momentsOf(date).map((moment) => (
             <li key={moment}>
               <Link
-                to={`/songs?moment=${encodeURIComponent(moment)}`}
+                to={`/songs?${new URLSearchParams({ moment, ...(date !== today && { date }) })}`}
                 className="bg-panel hover:bg-line flex h-full items-center rounded-lg p-4 font-semibold"
               >
                 {moment}
