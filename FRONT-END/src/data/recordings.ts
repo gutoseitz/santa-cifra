@@ -1,6 +1,7 @@
 // Músicas com direitos autorais: o projeto guarda só título e autor.
 // A cifra é colada por quem usa o site e fica no navegador dessa pessoa.
 import dailySongs from "./dailySongs.json";
+import { publishedSongs } from "./massChoices";
 import songbook from "./songbook.json";
 import { loadSheet } from "../utils/savedSheets";
 import { readHeader } from "../utils/sheetHeader";
@@ -163,11 +164,17 @@ export const songbookRecordings: Recording[] = Object.entries(songbook)
   .map(([slug, [title, artist]]) => ({ slug, title, artist }))
   .sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
 
+const publishedRecordings: Recording[] = Object.entries(publishedSongs).map(
+  ([slug, [title, artist]]) => ({ slug, title, artist }),
+);
+
 const bySlug = new Map(
-  [...songbookRecordings, ...massRecordings, ...recordings].map((recording) => [
-    recording.slug,
-    recording,
-  ]),
+  [
+    ...publishedRecordings,
+    ...songbookRecordings,
+    ...massRecordings,
+    ...recordings,
+  ].map((recording) => [recording.slug, recording]),
 );
 
 export const allRecordings = [...bySlug.values()];

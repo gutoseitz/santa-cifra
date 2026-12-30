@@ -1,23 +1,10 @@
-import type { Recording } from "../data/recordings";
+import { extras } from "../data/massChoices";
+import { findRecording, type Recording } from "../data/recordings";
 import { allDailyMasses, dailyMasses } from "./dailyMasses";
 import type { Season } from "./liturgy";
+import { momentOrder } from "./massMoments";
 
 export type LiturgicalSong = { recording: Recording; seasons: Set<Season> };
-
-// Ordem em que os cantos aparecem na missa.
-const momentOrder = [
-  "Entrada",
-  "Ato penitencial",
-  "Glória",
-  "Salmo",
-  "Aclamação ao Evangelho",
-  "Imposição das cinzas",
-  "Ofertório",
-  "Santo",
-  "Cordeiro de Deus",
-  "Comunhão",
-  "Final",
-];
 
 const seasonOrder: Season[] = [
   "Advento",
@@ -45,6 +32,19 @@ for (const masses of allDailyMasses()) {
           songs.set(recording.slug, { recording, seasons: new Set([season]) });
       }
     }
+  }
+}
+
+// As que completam os dias também entram na lista inteira.
+for (const { moment, periods, slugs } of extras) {
+  const songs = byMoment.get(moment);
+  for (const slug of slugs) {
+    const recording = findRecording(slug);
+    if (!songs || !recording) continue;
+    const song = songs.get(slug) ?? { recording, seasons: new Set() };
+    for (const period of periods)
+      song.seasons.add(period === "Epifania" ? "Natal" : period);
+    songs.set(slug, song);
   }
 }
 

@@ -1,4 +1,5 @@
 import dailySongs from "../data/dailySongs.json";
+import { sameSong } from "../data/massChoices";
 import { findRecording, type Recording } from "../data/recordings";
 import { addDays, liturgicalDay, type LiturgicalDay } from "./liturgy";
 
@@ -32,7 +33,9 @@ export const dailyMasses = (date: string): Mass[] =>
     day: massDay(date, name),
     moments: moments.map(([label, slugs]) => ({
       label,
-      recordings: slugs.flatMap((slug) => findRecording(slug) ?? []),
+      recordings: [
+        ...new Set(slugs.map((slug) => sameSong[slug] ?? slug)),
+      ].flatMap((slug) => findRecording(slug) ?? []),
     })),
   }));
 

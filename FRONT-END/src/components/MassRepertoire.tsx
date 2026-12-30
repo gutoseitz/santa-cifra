@@ -1,4 +1,4 @@
-import { dailyMasses } from "../utils/dailyMasses";
+import { useDaySuggestions } from "../utils/daySuggestions";
 import NoSuggestions from "./NoSuggestions";
 import RecordingList from "./RecordingList";
 
@@ -6,7 +6,7 @@ import RecordingList from "./RecordingList";
 const openMoments = new Set<string>();
 
 const MassRepertoire = ({ date }: { date: string }) => {
-  const masses = dailyMasses(date);
+  const masses = useDaySuggestions(date);
 
   if (masses.length === 0) return <NoSuggestions />;
 
