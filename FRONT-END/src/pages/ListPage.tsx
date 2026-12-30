@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import SetlistEditor from "../components/SetlistEditor";
+import SetlistSongs from "../components/SetlistSongs";
+import SharedListDetails from "../components/SharedListDetails";
+import ShareList from "../components/ShareList";
 import SongCover from "../components/SongCover";
 import { syncSheets } from "../utils/account";
 import { usePublishedSlugs } from "../utils/publishedSheets";
@@ -13,7 +16,8 @@ import {
   useSetlists,
   type Setlist,
 } from "../utils/setlists";
-import { hasSheet, searchAll, songInfo } from "../utils/songInfo";
+import { useSharedLists } from "../utils/sharedLists";
+import { hasSheet, searchAll } from "../utils/songInfo";
 import NotFound from "./NotFound";
 
 const MAX_RESULTS = 8;
@@ -26,6 +30,7 @@ const ListDetails = ({ list }: { list: Setlist }) => {
   useSheetsVersion();
   const [renaming, setRenaming] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [query, setQuery] = useState("");
   const [announcement, setAnnouncement] = useState("");
   const { id, name, slugs } = list;
@@ -105,6 +110,14 @@ const ListDetails = ({ list }: { list: Setlist }) => {
               Editar músicas
             </button>
           )}
+          <button
+            type="button"
+            aria-expanded={sharing}
+            onClick={() => setSharing(!sharing)}
+            className={buttonStyle}
+          >
+            Convidar amigos
+          </button>
           {!renaming && (
             <button
               type="button"
@@ -133,6 +146,7 @@ const ListDetails = ({ list }: { list: Setlist }) => {
           </button>
         </div>
       )}
+      {sharing && !editing && <ShareList id={id} name={name} />}
       <p role="status" className="text-gold mt-3 min-h-6">
         {announcement}
       </p>
@@ -148,40 +162,7 @@ const ListDetails = ({ list }: { list: Setlist }) => {
         />
       ) : (
         <>
-          <ol className="mt-3 max-w-3xl">
-            {slugs.map((slug, index) => {
-              const { title, artist } = songInfo(slug);
-              return (
-                <li
-                  key={slug}
-                  className="border-line flex items-center gap-1 border-b py-2 sm:gap-2"
-                >
-                  <span className="text-gold w-7 shrink-0 font-mono">
-                    {index + 1}
-                  </span>
-                  <SongCover
-                    slug={slug}
-                    title={title}
-                    className="mr-2 size-10 shrink-0 rounded-md"
-                  />
-                  <Link
-                    to={`/song/${slug}?list=${id}`}
-                    className="hover:text-gold min-w-0 flex-1 py-1"
-                  >
-                    <span className="line-clamp-2 font-semibold">{title}</span>
-                    <span className="text-muted block truncate text-sm">
-                      {[
-                        artist,
-                        !hasSheet(slug, publishedSlugs) && "Falta a cifra",
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
+          <SetlistSongs list={list} />
 
           <section className="mt-10 max-w-3xl">
             <h2 className="mb-3 text-xl font-semibold">Adicionar músicas</h2>
@@ -256,7 +237,10 @@ const ListDetails = ({ list }: { list: Setlist }) => {
 const ListPage = () => {
   const { id } = useParams();
   const list = useSetlists().find((item) => item.id === id);
-  return list ? <ListDetails key={id} list={list} /> : <NotFound />;
+  const sharedList = useSharedLists().find((item) => item.id === id);
+  if (list) return <ListDetails key={id} list={list} />;
+  if (sharedList) return <SharedListDetails key={id} list={sharedList} />;
+  return <NotFound />;
 };
 
 export default ListPage;

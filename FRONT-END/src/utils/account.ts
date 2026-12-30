@@ -19,6 +19,8 @@ import {
   type Setlist,
 } from "./setlists";
 
+import { storeSharedLists, type SharedList } from "./sharedLists";
+
 export type User = {
   id: number;
   name: string;
@@ -58,7 +60,10 @@ const setState = (changes: Partial<State>) => {
 
 const setSession = (session?: Session) => {
   if (session) localStorage.setItem(SESSION, JSON.stringify(session));
-  else localStorage.removeItem(SESSION);
+  else {
+    localStorage.removeItem(SESSION);
+    storeSharedLists([]);
+  }
   setState({ session, statuses: {}, syncError: "" });
 };
 
@@ -118,9 +123,10 @@ const sendChanges = async () => {
 
 const receiveChanges = async () => {
   const token = state.session?.token;
-  const [sheets, lists, user] = await Promise.all([
+  const [sheets, lists, sharedLists, user] = await Promise.all([
     callAccountApi<AccountSheet[]>("/my/sheets"),
     callAccountApi<Setlist[]>("/my/lists"),
+    callAccountApi<SharedList[]>("/shared-lists"),
     callAccountApi<User>("/auth/me"),
   ]);
   // A pessoa pode ter saído ou trocado de conta durante a resposta.
@@ -129,6 +135,7 @@ const receiveChanges = async () => {
     Object.fromEntries(sheets.map(({ slug, text }) => [slug, text])),
   );
   replaceSyncedLists(lists);
+  storeSharedLists(sharedLists);
   const session = { token, user };
   localStorage.setItem(SESSION, JSON.stringify(session));
   setState({

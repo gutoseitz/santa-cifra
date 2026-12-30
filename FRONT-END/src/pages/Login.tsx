@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import AccountPanel from "../components/AccountPanel";
 import { enter, useAccount } from "../utils/account";
 import { errorMessage, hasApi } from "../utils/api";
@@ -10,6 +10,9 @@ const inputStyle =
 
 const Login = () => {
   const { session } = useAccount();
+  const navigate = useNavigate();
+  // Quem veio de um convite volta para ele depois de entrar.
+  const from: string | undefined = useLocation().state?.from;
   const [creating, setCreating] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -33,6 +36,7 @@ const Login = () => {
       );
       // Ao sair da conta, a pessoa volta para a tela de entrar.
       setCreating(false);
+      if (from) navigate(from, { replace: true });
     } catch (problem) {
       setError(errorMessage(problem));
     }

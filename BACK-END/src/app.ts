@@ -7,6 +7,7 @@ import { authRoutes } from "./routes/auth.ts";
 import { listRoutes } from "./routes/lists.ts";
 import { reportRoutes } from "./routes/reports.ts";
 import { reviewRoutes } from "./routes/review.ts";
+import { sharedListRoutes } from "./routes/sharedLists.ts";
 import { mySheetRoutes, publicSheetRoutes } from "./routes/sheets.ts";
 import { viewRoutes } from "./routes/views.ts";
 
@@ -43,6 +44,7 @@ export const createApp = ({
   app.use("/sheets", publicSheetRoutes(database));
   app.use("/my/sheets", mySheetRoutes(database));
   app.use("/my/lists", listRoutes(database));
+  app.use("/shared-lists", sharedListRoutes(database));
   app.use("/reports", reportRoutes({ database, attemptLimit }));
   app.use("/review", reviewRoutes(database));
   app.use("/views", viewRoutes({ database, viewLimit }));

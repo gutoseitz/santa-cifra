@@ -4,6 +4,7 @@ import RequireAccount from "./components/RequireAccount";
 import AuthorPage from "./pages/AuthorPage";
 import ForgotPassword from "./pages/ForgotPassword";
 import Home from "./pages/Home";
+import Invite from "./pages/Invite";
 import LiturgicalSongs from "./pages/LiturgicalSongs";
 import Liturgy from "./pages/Liturgy";
 import ListPage from "./pages/ListPage";
@@ -46,6 +47,7 @@ export const router = createBrowserRouter(
             </RequireAccount>
           ),
         },
+        { path: "/invite", element: <Invite /> },
         { path: "/tuner", element: <Tuner /> },
         { path: "/saved", element: <SavedSheets /> },
         { path: "/review", element: <Review /> },
