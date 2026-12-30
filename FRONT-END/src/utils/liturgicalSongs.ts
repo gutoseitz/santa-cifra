@@ -1,5 +1,5 @@
 import type { Recording } from "../data/recordings";
-import { allDailyMasses } from "./dailyMasses";
+import { allDailyMasses, dailyMasses } from "./dailyMasses";
 import type { Season } from "./liturgy";
 
 export type LiturgicalSong = { recording: Recording; seasons: Set<Season> };
@@ -49,6 +49,16 @@ for (const masses of allDailyMasses()) {
 }
 
 export const moments = momentOrder.filter((label) => byMoment.get(label)?.size);
+
+// A imposição das cinzas só acontece um dia no ano, então só aparece nele.
+export const momentsOf = (date: string) =>
+  moments.filter(
+    (moment) =>
+      moment !== "Imposição das cinzas" ||
+      dailyMasses(date).some((mass) =>
+        mass.moments.some(({ label }) => label === moment),
+      ),
+  );
 
 export const liturgicalSongs = (moment: string) =>
   [...(byMoment.get(moment)?.values() ?? [])].sort((a, b) =>

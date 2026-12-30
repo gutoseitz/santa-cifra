@@ -1,5 +1,6 @@
 import { findSavedRecording } from "../data/recordings";
 import { authorName, findSong } from "../data/songs";
+import { hasPsalmSheet } from "./psalms";
 import { loadSheet } from "./savedSheets";
 import {
   searchMassRecordings,
@@ -19,7 +20,12 @@ export const songInfo = (slug: string): SongInfo => {
 };
 
 export const hasSheet = (slug: string, publishedSlugs: Set<string>) =>
-  Boolean(findSong(slug) || loadSheet(slug) || publishedSlugs.has(slug));
+  Boolean(
+    findSong(slug) ||
+    loadSheet(slug) ||
+    publishedSlugs.has(slug) ||
+    hasPsalmSheet(slug),
+  );
 
 export const searchAll = (query: string): SongInfo[] =>
   [
