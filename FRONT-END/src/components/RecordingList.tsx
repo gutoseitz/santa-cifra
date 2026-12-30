@@ -1,8 +1,8 @@
 import { Link } from "react-router";
 import type { Recording } from "../data/recordings";
-import { findSong } from "../data/songs";
 import { usePublishedSlugs } from "../utils/publishedSheets";
-import { loadSheet, useSheetsVersion } from "../utils/savedSheets";
+import { useSheetsVersion } from "../utils/savedSheets";
+import { hasSheet } from "../utils/songInfo";
 import SongCover from "./SongCover";
 
 const RecordingList = ({ recordings }: { recordings: Recording[] }) => {
@@ -12,10 +12,6 @@ const RecordingList = ({ recordings }: { recordings: Recording[] }) => {
   return (
     <ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
       {recordings.map((recording) => {
-        const hasSheet =
-          findSong(recording.slug) ||
-          loadSheet(recording.slug) ||
-          publishedSlugs.has(recording.slug);
         return (
           <li key={recording.slug}>
             <Link
@@ -37,7 +33,7 @@ const RecordingList = ({ recordings }: { recordings: Recording[] }) => {
                   </span>
                 )}
               </span>
-              {hasSheet && (
+              {hasSheet(recording.slug, publishedSlugs) && (
                 <span className="text-gold text-sm font-semibold">
                   Cifra pronta
                 </span>

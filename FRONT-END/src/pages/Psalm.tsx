@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import ReadingsCredit from "../components/ReadingsCredit";
+import PsalmCredit from "../components/PsalmCredit";
 import SongView from "../components/SongView";
 import { liturgicalDay, parseIsoDate, todayIso } from "../utils/liturgy";
-import { psalmSections, psalmTitle, seasonTones } from "../utils/psalmSheet";
+import { psalmSheet } from "../utils/psalms";
+import { psalmTitle } from "../utils/psalmSheet";
 import { loadOwn, type Reading } from "../utils/readings";
 
 const shortDate = new Intl.DateTimeFormat("pt-BR", {
@@ -59,7 +60,6 @@ const DayPsalm = ({ date }: { date: string }) => {
     );
 
   const day = liturgicalDay(date);
-  const tone = seasonTones[day.season];
 
   return (
     <>
@@ -68,8 +68,7 @@ const DayPsalm = ({ date }: { date: string }) => {
           slug: `salmo-${date}`,
           title: psalmTitle(psalm.reference),
           artist: day.title,
-          key: tone.key,
-          sections: psalmSections(psalm.blocks, tone),
+          ...psalmSheet({ date, psalm }),
         }}
       >
         <p className="text-muted mt-4">
@@ -82,11 +81,7 @@ const DayPsalm = ({ date }: { date: string }) => {
           Voltar à liturgia do dia
         </Link>
       </SongView>
-      <p className="text-muted mt-6 max-w-[65ch] text-sm">
-        Acordes simples feitos para este site, com os versos divididos para o
-        canto. <ReadingsCredit source="figueiredo" date={date} /> Na missa, siga
-        o Lecionário do Brasil, que tem palavras diferentes.
-      </p>
+      <PsalmCredit date={date} />
     </>
   );
 };
