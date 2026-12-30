@@ -9,6 +9,13 @@
       content="Cifras de músicas católicas para violão, com troca de tom e rolagem automática."
     />
     <script>
+      // Com um ponto no fim, o navegador trata o endereço como outro site e a API recusa o login.
+      if (location.hostname.endsWith(".")) {
+        const url = new URL(location.href);
+        url.hostname = url.hostname.replace(/\.+$/, "");
+        location.replace(url);
+      }
+
       // Uma página antiga guardada pode pedir um arquivo que já não existe e ficar em branco.
       addEventListener(
         "error",
