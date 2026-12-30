@@ -58,6 +58,16 @@ const setState = (changes: Partial<State>) => {
   for (const listener of listeners) listener();
 };
 
+export type SyncProgress = { sent: number; total: number; elapsed: number };
+
+// Fica fora do state para cada cifra enviada não redesenhar a página inteira.
+let progress: SyncProgress | undefined;
+
+const setProgress = (next?: SyncProgress) => {
+  progress = next;
+  for (const listener of listeners) listener();
+};
+
 const setSession = (session?: Session) => {
   if (session) localStorage.setItem(SESSION, JSON.stringify(session));
   else {
@@ -67,14 +77,19 @@ const setSession = (session?: Session) => {
   setState({ session, statuses: {}, syncError: "" });
 };
 
-export const useAccount = () =>
-  useSyncExternalStore(
-    (listener) => {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
-    () => state,
-  );
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+
+export const useAccount = () => useSyncExternalStore(subscribe, () => state);
+
+// Só existe durante o envio de cifras e listas para a conta.
+export const useSyncProgress = () =>
+  useSyncExternalStore(subscribe, () => progress);
+
+export const useIsSending = () =>
+  useSyncExternalStore(subscribe, () => progress !== undefined);
 
 // Chama a API com a conta atual e sai dela se a sessão venceu.
 export const callAccountApi = async <T>(
@@ -102,14 +117,37 @@ export const callAccountApi = async <T>(
 const sheetPath = (slug: string) => `/my/sheets/${encodeURIComponent(slug)}`;
 
 const sendChanges = async () => {
-  for (const slug of unsyncedSlugs()) {
+  const token = state.session?.token;
+  // Quem saiu ou trocou de conta no meio do envio não manda o resto.
+  const checkSession = () => {
+    if (state.session?.token !== token)
+      throw new ApiError(401, "Entre na sua conta para continuar.");
+  };
+  const slugs = unsyncedSlugs();
+  const listIds = unsyncedListIds();
+  const total = slugs.length + listIds.length;
+  const start = Date.now();
+  let sent = 0;
+  const report = () =>
+    setProgress({ sent, total, elapsed: Date.now() - start });
+  const reportSent = () => {
+    sent += 1;
+    // O servidor voltou a responder: o erro do envio anterior já não vale.
+    if (state.syncError) setState({ syncError: "" });
+    report();
+  };
+  if (total > 0) report();
+  for (const slug of slugs) {
+    checkSession();
     const text = loadSheet(slug);
     if (text)
       await callAccountApi(sheetPath(slug), { method: "PUT", body: { text } });
     else await callAccountApi(sheetPath(slug), { method: "DELETE" });
     markSynced(slug, text);
+    reportSent();
   }
-  for (const id of unsyncedListIds()) {
+  for (const id of listIds) {
+    checkSession();
     const list = findSetlist(id);
     if (list)
       await callAccountApi(`/my/lists/${id}`, {
@@ -118,6 +156,7 @@ const sendChanges = async () => {
       });
     else await callAccountApi(`/my/lists/${id}`, { method: "DELETE" });
     markListSynced(id, list);
+    reportSent();
   }
 };
 
@@ -151,15 +190,20 @@ let queue: Promise<unknown> = Promise.resolve();
 // Uma sincronização por vez, para uma não desfazer a outra.
 export const syncSheets = () => {
   const run = queue.then(async () => {
-    if (!state.session) return false;
+    const token = state.session?.token;
+    if (!token) return false;
     try {
       await sendChanges();
       await receiveChanges();
       setState({ syncError: "" });
       return true;
     } catch (error) {
-      setState({ syncError: errorMessage(error) });
+      // O erro da conta anterior não aparece na que entrou depois.
+      if (!state.session || state.session.token === token)
+        setState({ syncError: errorMessage(error) });
       return false;
+    } finally {
+      setProgress();
     }
   });
   queue = run;
@@ -203,10 +247,23 @@ export const enter = async (
   await syncSheets();
 };
 
+// Um envio grande leva minutos: depois deste tempo, o site avisa em vez de esperar.
+const LEAVE_WAIT = 4000;
+
 export const leave = async () => {
+  const result = await Promise.race([
+    syncSheets(),
+    new Promise<"sending">((resolve) =>
+      setTimeout(() => resolve("sending"), LEAVE_WAIT),
+    ),
+  ]);
+  const pending = unsyncedSlugs().length + unsyncedListIds().length;
+  // Sair apaga as cifras do aparelho, então espera todas chegarem à conta.
+  // Se o envio está falhando, a pessoa decide, para não ficar presa.
+  if (result === "sending" && pending > 0 && !state.syncError) return "sending";
   if (
-    !(await syncSheets()) &&
-    unsyncedSlugs().length + unsyncedListIds().length > 0 &&
+    result !== true &&
+    pending > 0 &&
     !window.confirm(
       "Há cifras ou listas que ainda não foram para a sua conta. Sair e apagar deste aparelho mesmo assim?",
     )
