@@ -8,7 +8,8 @@ import { authorName, findSong } from "../data/songs";
 import { useAccount } from "../utils/account";
 import { usePublishedSlugs } from "../utils/publishedSheets";
 import { loadSheet } from "../utils/savedSheets";
-import { useSetlists } from "../utils/setlists";
+import { useSetlists, type Setlist } from "../utils/setlists";
+import { useSharedLists } from "../utils/sharedLists";
 import { useCountView } from "../utils/songViews";
 import NotFound from "./NotFound";
 
@@ -18,11 +19,12 @@ const SongPage = () => {
   const publishedSlugs = usePublishedSlugs();
   const { session } = useAccount();
   const setlists = useSetlists();
-  const list =
-    session &&
-    setlists.find(
-      ({ id, slugs }) => id === params.get("list") && slugs.includes(slug),
-    );
+  const sharedLists = useSharedLists();
+  const isOpen = ({ id, slugs }: Setlist) =>
+    id === params.get("list") && slugs.includes(slug);
+  const ownList = session && setlists.find(isOpen);
+  const sharedList = session && !ownList ? sharedLists.find(isOpen) : undefined;
+  const list = ownList || sharedList;
   const navigator = list && <ListNavigator list={list} slug={slug} />;
 
   const song = findSong(slug);
@@ -46,7 +48,7 @@ const SongPage = () => {
     return (
       <>
         {navigator}
-        <RecordingView key={slug} slug={slug} />
+        <RecordingView key={slug} slug={slug} sharedList={sharedList} />
       </>
     );
 

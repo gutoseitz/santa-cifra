@@ -66,6 +66,22 @@ const schema = `
     PRIMARY KEY (user_id, id)
   );
 
+  CREATE TABLE IF NOT EXISTS list_shares (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    owner_id integer NOT NULL,
+    list_id uuid NOT NULL,
+    code text NOT NULL UNIQUE,
+    UNIQUE (owner_id, list_id),
+    FOREIGN KEY (owner_id, list_id) REFERENCES lists (user_id, id) ON DELETE CASCADE
+  );
+
+  CREATE TABLE IF NOT EXISTS list_members (
+    share_id uuid NOT NULL REFERENCES list_shares (id) ON DELETE CASCADE,
+    user_id integer NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    joined_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (share_id, user_id)
+  );
+
   CREATE TABLE IF NOT EXISTS song_views (
     slug text NOT NULL,
     day date NOT NULL,

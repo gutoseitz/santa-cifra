@@ -264,6 +264,108 @@ test("guarda as listas na ordem escolhida, separadas por conta", async () => {
   assert.equal((await call("GET", "/my/lists", { token: lia })).data.length, 1);
 });
 
+test("o convite abre a lista só para quem participa", async () => {
+  const [owner, friend, stranger] = [
+    await register("paula"),
+    await register("quirino"),
+    await register("sara"),
+  ];
+  const id = crypto.randomUUID();
+  const path = `/my/lists/${id}`;
+  const slugs = ["convite-minha", "convite-sem-cifra"];
+  for (const slug of ["convite-minha", "convite-fora"])
+    await call("PUT", `/my/sheets/${slug}`, { token: owner, body: { text } });
+  await call("PUT", path, { token: owner, body: { name: "Ensaio", slugs } });
+
+  const none = { code: null, members: [] };
+  const share = (token: string) => call("GET", `${path}/share`, { token });
+  assert.deepEqual((await share(owner)).data, none);
+  assert.equal(
+    (await call("POST", `${path}/share`, { token: friend })).status,
+    404,
+  );
+  const { code } = (await call("POST", `${path}/share`, { token: owner })).data;
+  const again = await call("POST", `${path}/share`, { token: owner });
+  assert.equal(again.data.code, code);
+
+  const invite = (body: unknown) =>
+    call("POST", "/shared-lists/invite", { body });
+  assert.deepEqual((await invite({ code })).data, {
+    name: "Ensaio",
+    owner: "paula",
+    songs: 2,
+  });
+  assert.equal((await invite({ code: "x" })).status, 400);
+  assert.equal((await invite({ code: "x".repeat(22) })).status, 404);
+
+  const join = (token?: string, body: unknown = { code }) =>
+    call("POST", "/shared-lists/join", { token, body });
+  assert.equal((await join()).status, 401);
+  assert.equal((await join(owner)).status, 409);
+  const { id: shared } = (await join(friend)).data;
+  assert.equal((await join(friend)).data.id, shared);
+
+  const lists = async (token: string) =>
+    (await call("GET", "/shared-lists", { token })).data;
+  assert.deepEqual(await lists(friend), [
+    {
+      id: shared,
+      name: "Ensaio",
+      slugs,
+      owner: "paula",
+      sheetSlugs: ["convite-minha"],
+    },
+  ]);
+  assert.deepEqual(await lists(stranger), []);
+
+  const read = async (token: string, slug: string) =>
+    (await call("GET", `/shared-lists/${shared}/sheets/${slug}`, { token }))
+      .status;
+  assert.equal(await read(friend, "convite-minha"), 200);
+  assert.equal(await read(friend, "convite-fora"), 404);
+  assert.equal(await read(stranger, "convite-minha"), 404);
+  // Quem participa não muda a lista de quem criou.
+  await call("PUT", path, {
+    token: friend,
+    body: { name: "Outra", slugs: [] },
+  });
+  await call("DELETE", path, { token: friend });
+  assert.equal((await lists(friend))[0].name, "Ensaio");
+
+  // Tirar a música da lista fecha a cifra dela.
+  const smaller = { name: "Ensaio", slugs: ["convite-sem-cifra"] };
+  await call("PUT", path, { token: owner, body: smaller });
+  assert.equal(await read(friend, "convite-minha"), 404);
+  await call("PUT", path, { token: owner, body: { name: "Ensaio", slugs } });
+
+  // Remover alguém troca o link, para a pessoa não voltar por ele.
+  const [member] = (await share(owner)).data.members;
+  assert.equal(member.name, "quirino");
+  const remove = `${path}/share/members/${member.id}`;
+  await call("DELETE", remove, { token: stranger });
+  assert.equal((await lists(friend)).length, 1);
+  const after = (await call("DELETE", remove, { token: owner })).data;
+  assert.deepEqual(after.members, []);
+  assert.deepEqual(await lists(friend), []);
+  assert.equal(await read(friend, "convite-minha"), 404);
+  assert.equal((await join(friend)).status, 404);
+
+  await join(friend, { code: after.code });
+  await call("DELETE", `/shared-lists/${shared}`, { token: friend });
+  assert.deepEqual(await lists(friend), []);
+  await join(friend, { code: after.code });
+  await call("DELETE", `${path}/share`, { token: owner });
+  assert.deepEqual(await lists(friend), []);
+  assert.deepEqual((await share(owner)).data, none);
+
+  // Apagar a lista encerra o convite.
+  const last = (await call("POST", `${path}/share`, { token: owner })).data;
+  await join(friend, { code: last.code });
+  await call("DELETE", path, { token: owner });
+  assert.deepEqual(await lists(friend), []);
+  assert.equal((await invite({ code: last.code })).status, 404);
+});
+
 const enterAsAdmin = async () =>
   (
     await call("POST", "/auth/login", {

@@ -6,6 +6,7 @@ import { syncSheets, useAccount } from "../utils/account";
 import { hasApi } from "../utils/api";
 import { refreshPublished, usePublishedSheet } from "../utils/publishedSheets";
 import { deleteSheet, saveSheet, useSheet } from "../utils/savedSheets";
+import { useSharedSheet, type SharedList } from "../utils/sharedLists";
 import AddToList from "./AddToList";
 import ListenLinks from "./ListenLinks";
 import PublishedNotice from "./PublishedNotice";
@@ -16,16 +17,23 @@ import SongView from "./SongView";
 
 const buttonStyle = "bg-panel hover:bg-line rounded-lg px-4 py-2 font-semibold";
 
-const RecordingView = ({ slug }: { slug: string }) => {
+type Props = { slug: string; sharedList?: SharedList };
+
+const RecordingView = ({ slug, sharedList }: Props) => {
   const { session, statuses } = useAccount();
   const text = useSheet(slug);
   const published = usePublishedSheet(slug);
+  const shared = useSharedSheet(sharedList, slug);
   // Fora do catálogo, o título vem da própria cifra.
-  const recording = findSavedRecording(slug, text || published?.text);
+  const recording = findSavedRecording(
+    slug,
+    text || published?.text || shared.text,
+  );
   const [editing, setEditing] = useState(false);
   const ownSheet = parseSheet(text);
-  // A cifra da própria pessoa vem antes da publicada.
-  const sheet = ownSheet ?? (published && parseSheet(published.text));
+  // A cifra da própria pessoa vem antes da publicada, e a do amigo vem por último.
+  const sheet =
+    ownSheet ?? parseSheet(published?.text ?? "") ?? parseSheet(shared.text);
 
   const save = (newText: string) => {
     if (!saveSheet(recording.slug, newText)) return false;
@@ -46,6 +54,23 @@ const RecordingView = ({ slug }: { slug: string }) => {
     deleteSheet(recording.slug);
     syncSheets();
   };
+
+  if (!sheet && (shared.loading || shared.failed))
+    return (
+      <>
+        <SongHeading
+          slug={recording.slug}
+          title={recording.title}
+          artist={recording.artist}
+          author={recording.author}
+        />
+        <p role="status" className="text-muted mt-6 wrap-anywhere">
+          {shared.failed
+            ? "Não consegui abrir a cifra. Confira a internet e abra a música de novo."
+            : `Abrindo a cifra de ${sharedList?.owner}…`}
+        </p>
+      </>
+    );
 
   if (!sheet || editing)
     return (
@@ -82,7 +107,7 @@ const RecordingView = ({ slug }: { slug: string }) => {
 
   return (
     <SongView
-      key={ownSheet ? text : published?.text}
+      key={ownSheet ? text : (published?.text ?? shared.text)}
       song={{
         slug: recording.slug,
         title: recording.title,
@@ -94,7 +119,7 @@ const RecordingView = ({ slug }: { slug: string }) => {
       <div className="mt-5 flex flex-wrap gap-2">
         <ListenLinks title={recording.title} artist={recording.artist} />
         <AddToList slug={recording.slug} />
-        {(ownSheet || session?.user.role === "admin") && (
+        {(ownSheet || (published && session?.user.role === "admin")) && (
           <button
             type="button"
             onClick={() => setEditing(true)}
@@ -111,14 +136,16 @@ const RecordingView = ({ slug }: { slug: string }) => {
       </div>
       {ownSheet ? (
         <PublishPanel slug={recording.slug} />
+      ) : published ? (
+        <PublishedNotice
+          slug={recording.slug}
+          title={recording.title}
+          sheet={published}
+        />
       ) : (
-        published && (
-          <PublishedNotice
-            slug={recording.slug}
-            title={recording.title}
-            sheet={published}
-          />
-        )
+        <p className="text-muted mt-4 wrap-anywhere">
+          Cifra de {sharedList?.owner}. Só quem participa da lista vê.
+        </p>
       )}
     </SongView>
   );
