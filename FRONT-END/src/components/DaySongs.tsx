@@ -1,9 +1,6 @@
 import { Link } from "react-router";
-import {
-  dailyMasses,
-  firstDailyDate,
-  lastDailyDate,
-} from "../utils/dailyMasses";
+import { firstDailyDate, lastDailyDate } from "../utils/dailyMasses";
+import { useDaySuggestions } from "../utils/daySuggestions";
 import RecordingList from "./RecordingList";
 
 const shortDate = new Intl.DateTimeFormat("pt-BR", {
@@ -15,7 +12,7 @@ type Props = { date: string; moment?: string };
 
 // Músicas sugeridas para as missas de um dia, de todos os momentos ou de um só.
 const DaySongs = ({ date, moment }: Props) => {
-  const masses = dailyMasses(date);
+  const masses = useDaySuggestions(date);
   const visible = masses
     .map((mass) => ({
       ...mass,
