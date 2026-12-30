@@ -12,6 +12,7 @@ import Lists from "./pages/Lists";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import Prayers from "./pages/Prayers";
+import Psalm from "./pages/Psalm";
 import ResetPassword from "./pages/ResetPassword";
 import SavedSheets from "./pages/SavedSheets";
 import Review from "./pages/Review";
@@ -29,6 +30,7 @@ export const router = createBrowserRouter(
         { path: "/song/:slug", element: <SongPage /> },
         { path: "/author/:slug", element: <AuthorPage /> },
         { path: "/liturgy", element: <Liturgy /> },
+        { path: "/psalm", element: <Psalm /> },
         { path: "/songs", element: <LiturgicalSongs /> },
         { path: "/songs/all", element: <SongIndex /> },
         {
