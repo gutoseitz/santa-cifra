@@ -1,18 +1,28 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { deleteAccount, leave, syncSheets, useAccount } from "../utils/account";
+import {
+  deleteAccount,
+  leave,
+  syncSheets,
+  useAccount,
+  useIsSending,
+} from "../utils/account";
 import { errorMessage } from "../utils/api";
 import { useReports } from "../utils/reports";
 import { loadAllSheets, useSheetsVersion } from "../utils/savedSheets";
+import SyncProgress from "./SyncProgress";
 
 const buttonStyle =
   "bg-panel hover:bg-line rounded-lg px-5 py-2.5 text-center font-semibold";
 
 const AccountPanel = () => {
   const { session, syncError } = useAccount();
+  const sending = useIsSending();
   const { reports } = useReports();
   useSheetsVersion();
   const [busy, setBusy] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const [mustWait, setMustWait] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState("");
   if (!session) return null;
@@ -50,10 +60,13 @@ const AccountPanel = () => {
               Tentar de novo
             </button>
           </>
+        ) : sending ? (
+          "Suas cifras e listas estão indo para a sua conta."
         ) : (
           `${count === 1 ? "1 cifra guardada" : `${count} cifras guardadas`} na sua conta.`
         )}
       </p>
+      <SyncProgress />
 
       <div className="mt-6 flex flex-col gap-3">
         <Link to="/saved" className={buttonStyle}>
@@ -77,11 +90,20 @@ const AccountPanel = () => {
         <button
           type="button"
           disabled={busy}
-          onClick={() => run(leave)}
+          onClick={async () => {
+            setLeaving(true);
+            await run(async () => setMustWait((await leave()) === "sending"));
+            setLeaving(false);
+          }}
           className={buttonStyle}
         >
-          Sair
+          {leaving ? "Saindo..." : "Sair"}
         </button>
+        <p role="status" className="text-gold">
+          {mustWait &&
+            sending &&
+            "Espere o envio terminar para sair, para não perder as cifras que faltam."}
+        </p>
       </div>
 
       {confirming ? (

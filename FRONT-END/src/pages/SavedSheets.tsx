@@ -3,8 +3,9 @@ import { Link } from "react-router";
 import BulkPublish from "../components/BulkPublish";
 import RecordingList from "../components/RecordingList";
 import RestoreMatches from "../components/RestoreMatches";
+import SyncProgress from "../components/SyncProgress";
 import { findSavedRecording } from "../data/recordings";
-import { syncSheets, useAccount } from "../utils/account";
+import { syncSheets, useAccount, useIsSending } from "../utils/account";
 import { hasApi } from "../utils/api";
 import { todayIso } from "../utils/liturgy";
 import { matchSongs, moveSheets, type SongMatch } from "../utils/matchSongs";
@@ -26,6 +27,7 @@ const countSheets = (count: number) =>
 const SavedSheets = () => {
   useSheetsVersion();
   const { session, syncError } = useAccount();
+  const sending = useIsSending();
   const sheets = loadAllSheets();
   const [message, setMessage] = useState("");
   const [restoring, setRestoring] = useState<{
@@ -110,7 +112,9 @@ const SavedSheets = () => {
         {session
           ? syncError
             ? `${syncError} Suas mudanças estão salvas neste navegador.`
-            : "Suas cifras estão guardadas na sua conta e aparecem em qualquer aparelho em que você entrar."
+            : sending
+              ? "Suas cifras estão indo para a sua conta. Depois, aparecem em qualquer aparelho em que você entrar."
+              : "Suas cifras estão guardadas na sua conta e aparecem em qualquer aparelho em que você entrar."
           : "As cifras que você colou ficam só neste navegador. Baixe o backup para não perder nada e para levar tudo a outro aparelho."}
         {hasApi && !session && (
           <>
@@ -148,6 +152,7 @@ const SavedSheets = () => {
       <p role="status" className="text-gold mt-3 min-h-6">
         {message}
       </p>
+      <SyncProgress />
 
       {restoring ? (
         <RestoreMatches
