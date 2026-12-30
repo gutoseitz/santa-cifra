@@ -28,3 +28,176 @@ body {
 :is(input:not([type="checkbox"], [type="radio"]), textarea):focus-visible {
   outline-offset: -2px;
 }
+
+/* Presépio: a cena se monta uma vez e depois cada um se move no seu ritmo. */
+@media (prefers-reduced-motion: reduce) {
+  .crib-spark {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .crib-star {
+    animation: crib-arrive 1.6s ease-out both;
+  }
+  .crib-light {
+    animation:
+      crib-appear 1.2s 1.3s ease-out both,
+      crib-glow 5s 2.5s ease-in-out infinite;
+  }
+  .crib-mary,
+  .crib-joseph {
+    animation: crib-appear 1.2s 1.6s ease-out both;
+  }
+  .crib-child {
+    animation: crib-rise 1.4s 2.4s ease-out both;
+  }
+  .crib-shine,
+  .crib-breath,
+  .crib-twinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .crib-shine {
+    animation: crib-shine 4s ease-in-out infinite;
+  }
+  .crib-breath {
+    transform-origin: bottom;
+    animation: crib-breath 3.6s ease-in-out infinite;
+  }
+  .crib-twinkle {
+    animation: crib-twinkle 3s ease-in-out infinite;
+  }
+  /* Estes giram em torno de um ponto do desenho, como o joelho ou o pescoço. */
+  .crib-bow,
+  .crib-look,
+  .crib-graze,
+  .crib-wave,
+  .crib-spin {
+    transform-box: view-box;
+  }
+  .crib-bow {
+    transform-origin: 80px 169px;
+    animation: crib-bow 6s 3s ease-in-out infinite;
+  }
+  .crib-look {
+    transform-origin: 166px 110px;
+    animation: crib-look 7s 3.5s ease-in-out infinite;
+  }
+  .crib-graze {
+    transform-origin: 41px 150px;
+    animation: crib-graze 8s 1s ease-in-out infinite;
+  }
+  .crib-wave {
+    transform-origin: 121px 138px;
+    animation: crib-wave 5s 4s ease-in-out infinite;
+  }
+  .crib-spin {
+    transform-origin: 122px 24px;
+    animation: crib-spin 24s linear infinite;
+  }
+  .crib-spark {
+    animation: crib-spark 4.5s ease-in infinite both;
+  }
+}
+
+.crib-waiting * {
+  animation-play-state: paused !important;
+}
+
+@keyframes crib-arrive {
+  from {
+    opacity: 0;
+    transform: translate(-110px, 14px);
+  }
+}
+@keyframes crib-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes crib-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes crib-glow {
+  50% {
+    opacity: 0.65;
+  }
+}
+@keyframes crib-shine {
+  50% {
+    transform: scale(1.25);
+  }
+}
+@keyframes crib-breath {
+  50% {
+    transform: scaleY(1.07);
+  }
+}
+@keyframes crib-twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes crib-bow {
+  45%,
+  60% {
+    transform: skewX(-8deg);
+  }
+}
+@keyframes crib-look {
+  30%,
+  50% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes crib-graze {
+  25%,
+  60% {
+    transform: translate(3px, 12px) rotate(30deg);
+  }
+  32%,
+  46% {
+    transform: translate(3px, 9.5px) rotate(22deg);
+  }
+  39%,
+  53% {
+    transform: translate(3px, 12.5px) rotate(34deg);
+  }
+}
+@keyframes crib-wave {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0);
+  }
+  12%,
+  36% {
+    transform: rotate(-24deg);
+  }
+  24% {
+    transform: rotate(18deg);
+  }
+}
+@keyframes crib-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes crib-spark {
+  from {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(74px);
+  }
+}

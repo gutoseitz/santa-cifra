@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from "react-router";
 import { useAccount } from "../utils/account";
+import ChristmasCorner from "./ChristmasCorner";
 import SearchForm from "./SearchForm";
 
 type Page = { to: string; label: string; short?: string };
@@ -60,6 +61,7 @@ const Layout = () => {
       <main className="mx-auto max-w-6xl px-5 pt-8 pb-44">
         <Outlet />
       </main>
+      <ChristmasCorner />
       {/* Ao abrir um endereço direto a chave é sempre "default", então usamos o caminho. */}
       <ScrollRestoration
         getKey={({ key, pathname }) => (key === "default" ? pathname : key)}
