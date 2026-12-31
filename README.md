@@ -1,4 +1,4 @@
-# SantaCifra
+# Tom da Missa
 
 Site de cifras de músicas católicas, feito com React, TypeScript, Vite e Tailwind CSS.
 A API usa Node, Express e PostgreSQL.

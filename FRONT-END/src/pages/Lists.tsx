@@ -40,7 +40,7 @@ const Lists = () => {
 
   return (
     <>
-      <title>Minhas listas | SantaCifra</title>
+      <title>Minhas listas | Tom da Missa</title>
       <h1 className="font-display text-4xl leading-none font-semibold md:text-5xl">
         Minhas listas
       </h1>

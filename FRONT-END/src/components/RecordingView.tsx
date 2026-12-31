@@ -164,7 +164,7 @@ const RecordingView = ({ slug, sharedList }: Props) => {
           />
         ) : psalmDay ? (
           <p className="text-muted mt-4 max-w-2xl wrap-anywhere">
-            Cifra simples do SantaCifra ({psalmDay.psalm.reference}). Não é a
+            Cifra simples do Tom da Missa ({psalmDay.psalm.reference}). Não é a
             melodia da gravação: a letra tem outra tradução e vem sem o refrão.
           </p>
         ) : (

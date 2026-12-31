@@ -12,7 +12,7 @@ for (const recording of songbookRecordings) {
 
 const SongIndex = () => (
   <>
-    <title>Lista de músicas | SantaCifra</title>
+    <title>Lista de músicas | Tom da Missa</title>
     <h1 className="font-display text-4xl leading-none font-semibold md:text-5xl">
       Lista de músicas
     </h1>

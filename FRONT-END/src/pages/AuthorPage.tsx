@@ -17,7 +17,7 @@ const AuthorPage = () => {
 
   return (
     <>
-      <title>{`${author.name} | SantaCifra`}</title>
+      <title>{`${author.name} | Tom da Missa`}</title>
       <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-center">
         <AuthorImage author={author} className="size-44 shrink-0 rounded-2xl" />
         <div>

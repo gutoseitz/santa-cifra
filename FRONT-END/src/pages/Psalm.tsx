@@ -36,7 +36,7 @@ const DayPsalm = ({ date }: { date: string }) => {
   if (!psalm)
     return (
       <>
-        <title>Salmo do dia | SantaCifra</title>
+        <title>Salmo do dia | Tom da Missa</title>
         {failed ? (
           <p role="alert">
             Não consegui buscar o salmo agora.{" "}

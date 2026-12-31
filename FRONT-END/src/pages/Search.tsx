@@ -72,7 +72,7 @@ const Search = () => {
 
   return (
     <>
-      <title>Busca | SantaCifra</title>
+      <title>Busca | Tom da Missa</title>
       <h1 className="font-display mb-8 text-4xl leading-none font-semibold wrap-anywhere">
         {query ? `Resultados para “${query}”` : "Busca"}
       </h1>

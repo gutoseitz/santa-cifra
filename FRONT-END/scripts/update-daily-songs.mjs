@@ -16,7 +16,7 @@ const MIN_DAYS_AHEAD = 10;
 // Uma missa com menos momentos que isto é buscada de novo na próxima vez.
 const COMPLETE_MASS = 7;
 
-// início do título na página de origem, nome no SantaCifra, quantidade, prefere quem tem autor
+// início do título na página de origem, nome no Tom da Missa, quantidade, prefere quem tem autor
 const MOMENTS = [
   ["Canto de Abertura", "Entrada", 8],
   ["Ato Penitencial", "Ato penitencial", 8, true],

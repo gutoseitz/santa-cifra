@@ -20,7 +20,7 @@ const server = createApp({ ...config, database, sendEmail }).listen(
   config.port,
   (error) => {
     if (error) throw error;
-    console.log(`API do SantaCifra em http://localhost:${config.port}`);
+    console.log(`API do Tom da Missa em http://localhost:${config.port}`);
   },
 );
 

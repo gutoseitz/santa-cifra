@@ -7,7 +7,7 @@ const RequireAccount = ({ children }: { children: ReactNode }) => {
   if (session) return children;
   return (
     <div className="mx-auto max-w-sm pt-6 text-center">
-      <title>Minhas listas | SantaCifra</title>
+      <title>Minhas listas | Tom da Missa</title>
       <h1 className="font-display text-4xl leading-none font-semibold">
         Minhas listas
       </h1>

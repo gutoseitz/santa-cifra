@@ -3,7 +3,7 @@ import { Link } from "react-router";
 const NotFound = () => {
   return (
     <>
-      <title>Página não encontrada | SantaCifra</title>
+      <title>Página não encontrada | Tom da Missa</title>
       <h1 className="font-display text-4xl font-semibold">
         Página não encontrada
       </h1>

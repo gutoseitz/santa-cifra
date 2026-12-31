@@ -41,7 +41,7 @@ const AccountPanel = () => {
 
   return (
     <div className="mx-auto max-w-sm pt-6">
-      <title>Minha conta | SantaCifra</title>
+      <title>Minha conta | Tom da Missa</title>
       <h1 className="font-display text-4xl leading-none font-semibold wrap-anywhere">
         Olá, {session.user.name}
       </h1>

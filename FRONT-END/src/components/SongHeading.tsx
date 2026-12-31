@@ -11,7 +11,7 @@ type Props = {
 const SongHeading = ({ slug, title, artist, author }: Props) => {
   return (
     <div className="flex items-start gap-4 sm:gap-6">
-      <title>{`${title} | SantaCifra`}</title>
+      <title>{`${title} | Tom da Missa`}</title>
       <SongCover
         slug={slug}
         title={title}

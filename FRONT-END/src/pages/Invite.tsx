@@ -99,7 +99,7 @@ const Invite = () => {
   const code = useLocation().hash.slice(1);
   return (
     <div className="mx-auto max-w-md pt-6 text-center">
-      <title>Convite para uma lista | SantaCifra</title>
+      <title>Convite para uma lista | Tom da Missa</title>
       {code ? (
         <InviteDetails key={code} code={code} />
       ) : (

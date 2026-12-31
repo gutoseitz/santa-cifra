@@ -31,7 +31,7 @@ const Tuner = () => {
 
   return (
     <div className="mx-auto max-w-md text-center">
-      <title>Afinador de violão | SantaCifra</title>
+      <title>Afinador de violão | Tom da Missa</title>
       <h1 className="font-display text-4xl leading-none font-semibold md:text-5xl">
         Afinador de violão
       </h1>

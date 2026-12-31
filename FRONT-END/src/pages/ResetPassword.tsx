@@ -29,7 +29,7 @@ const ResetPassword = () => {
 
   return (
     <div className="mx-auto max-w-sm pt-6">
-      <title>Nova senha | SantaCifra</title>
+      <title>Nova senha | Tom da Missa</title>
       <h1 className="font-display text-center text-4xl leading-none font-semibold">
         Criar nova senha
       </h1>

@@ -42,7 +42,7 @@ const DayMeditation = ({ date }: { date: string }) => {
         <p className="mt-2 font-semibold">{commitment}</p>
       </div>
       <p className="text-muted mt-4 text-sm">
-        Reflexão do SantaCifra para ajudar na oração. Não substitui a homilia
+        Reflexão do Tom da Missa para ajudar na oração. Não substitui a homilia
         nem o ensino da Igreja.
       </p>
     </div>
