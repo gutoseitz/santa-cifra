@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import Magi from "./Magi";
 
 const SKIN = "#e8b48f";
 const GOLD = "#f0b93f";
@@ -33,15 +34,15 @@ const skyStars = [
 
 // Posição, tamanho e atraso de cada brilho.
 const sparks = [
-  [116, 1.1, 2.6],
-  [127, 0.9, 3.5],
-  [121, 1.3, 4.4],
-  [111, 0.8, 5.3],
-  [132, 1, 6.2],
+  [116, 1.1, 5.4],
+  [127, 0.9, 6.3],
+  [121, 1.3, 7.2],
+  [111, 0.8, 8.1],
+  [132, 1, 9],
 ];
 
-// Presépio: a estrela chega, a luz desce e a Sagrada Família aparece ao redor do Menino.
-// Antes do Natal a manjedoura ainda está vazia.
+// Presépio: Maria e José esperam, o Menino nasce, a estrela aparece e os reis magos chegam.
+// Antes do Natal a manjedoura ainda está vazia, sem estrela e sem reis.
 const NativityScene = ({ born }: { born: boolean }) => {
   const id = useId();
   const scene = useRef<SVGSVGElement>(null);
@@ -65,11 +66,11 @@ const NativityScene = ({ born }: { born: boolean }) => {
   return (
     <svg
       ref={scene}
-      viewBox="0 0 240 184"
+      viewBox={born ? "0 0 240 214" : "0 0 240 184"}
       role="img"
       aria-label={
         born
-          ? "Presépio com Jesus na manjedoura, Maria e José"
+          ? "Presépio com Jesus na manjedoura, Maria, José, a estrela de Belém e os três reis magos"
           : "Presépio com Maria e José à espera de Jesus"
       }
       className={`block w-full overflow-visible ${seen ? "" : "crib-waiting"}`}
@@ -83,6 +84,9 @@ const NativityScene = ({ born }: { born: boolean }) => {
           <stop offset="0" stopColor="#ffdf8f" stopOpacity="0.75" />
           <stop offset="1" stopColor="#ffdf8f" stopOpacity="0" />
         </radialGradient>
+        <clipPath id={`${id}ground`}>
+          <path d="M-40-90H40V0H-40Z" />
+        </clipPath>
       </defs>
 
       {skyStars.map(([x, y, delay]) => (
@@ -98,7 +102,14 @@ const NativityScene = ({ born }: { born: boolean }) => {
       ))}
 
       {/* Chão e estábulo */}
-      <ellipse cx="120" cy="170" rx="118" ry="12" fill="#33433a" />
+      {born ? (
+        <path
+          d="M1 178C8 154 232 154 239 178V198Q239 212 220 212H20Q1 212 1 198Z"
+          fill="#33433a"
+        />
+      ) : (
+        <ellipse cx="120" cy="170" rx="118" ry="12" fill="#33433a" />
+      )}
       <path d="M50 94 120 54 190 94V168H50Z" fill="#3a2a26" />
       <path d="M46 92h8v78h-8zM186 92h8v78h-8z" fill="#8a5a36" />
       <path d="M30 98 120 44 210 98 204 106 120 57 36 106Z" fill="#b0763f" />
@@ -127,24 +138,27 @@ const NativityScene = ({ born }: { born: boolean }) => {
         </g>
       </g>
 
-      {/* Luz da estrela */}
-      <g className="crib-light">
-        <path d="M122 24 92 164h60Z" fill={`url(#${id}beam)`} />
-        <circle cx="122" cy="142" r="44" fill={`url(#${id}glow)`} />
-      </g>
+      {/* Luz da estrela, com os brilhos que descem */}
+      {born && (
+        <>
+          <g className="crib-light">
+            <path d="M122 24 92 164h60Z" fill={`url(#${id}beam)`} />
+            <circle cx="122" cy="142" r="44" fill={`url(#${id}glow)`} />
+          </g>
 
-      {/* Brilhos que descem com a luz */}
-      {sparks.map(([x, size, delay]) => (
-        <circle
-          key={delay}
-          cx={x}
-          cy="60"
-          r={size}
-          fill="#ffe9b0"
-          className="crib-spark"
-          style={{ animationDelay: `${delay}s` }}
-        />
-      ))}
+          {sparks.map(([x, size, delay]) => (
+            <circle
+              key={delay}
+              cx={x}
+              cy="60"
+              r={size}
+              fill="#ffe9b0"
+              className="crib-spark"
+              style={{ animationDelay: `${delay}s` }}
+            />
+          ))}
+        </>
+      )}
 
       {/* Maria, de joelhos */}
       <g className="crib-mary">
@@ -287,18 +301,23 @@ const NativityScene = ({ born }: { born: boolean }) => {
         fill="none"
       />
 
-      {/* Estrela de Belém */}
-      <g className="crib-star">
-        <g className="crib-shine">
-          <circle cx="122" cy="24" r="22" fill={`url(#${id}glow)`} />
-          <polygon
-            points={star(122, 24, 13, 2.5)}
-            fill="#fff3cf"
-            className="crib-spin"
-          />
-          <polygon points={star(122, 24, 19, 4)} fill="#ffe08a" />
-        </g>
-      </g>
+      {/* Estrela de Belém e os reis que a seguiram */}
+      {born && (
+        <>
+          <g className="crib-star">
+            <g className="crib-shine">
+              <circle cx="122" cy="24" r="22" fill={`url(#${id}glow)`} />
+              <polygon
+                points={star(122, 24, 13, 2.5)}
+                fill="#fff3cf"
+                className="crib-spin"
+              />
+              <polygon points={star(122, 24, 19, 4)} fill="#ffe08a" />
+            </g>
+          </g>
+          <Magi ground={`${id}ground`} />
+        </>
+      )}
     </svg>
   );
 };

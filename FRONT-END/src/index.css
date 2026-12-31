@@ -36,20 +36,21 @@ body {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* A ordem da história: Maria e José, o Menino, a estrela, a luz e os reis. */
   .crib-star {
-    animation: crib-arrive 1.6s ease-out both;
+    animation: crib-arrive 1.8s 3.2s ease-out both;
   }
   .crib-light {
     animation:
-      crib-appear 1.2s 1.3s ease-out both,
-      crib-glow 5s 2.5s ease-in-out infinite;
+      crib-appear 1.2s 4.8s ease-out both,
+      crib-glow 5s 6s ease-in-out infinite;
   }
   .crib-mary,
   .crib-joseph {
-    animation: crib-appear 1.2s 1.6s ease-out both;
+    animation: crib-appear 1.2s ease-out both;
   }
   .crib-child {
-    animation: crib-rise 1.4s 2.4s ease-out both;
+    animation: crib-rise 1.4s 1.5s ease-out both;
   }
   .crib-shine,
   .crib-breath,
@@ -95,9 +96,35 @@ body {
     transform-origin: 122px 24px;
     animation: crib-spin 24s linear infinite;
   }
+  /* Cada rei anda até o lugar dele a partir do segundo --at e depois continua se mexendo. */
+  .crib-walk {
+    animation: crib-walk 3s var(--at) ease-out both;
+  }
+  .crib-step {
+    animation: crib-step 0.5s var(--at) ease-in-out 6;
+  }
+  .crib-kneel {
+    animation: crib-kneel 1.2s calc(var(--at) + 3s) ease-in-out both;
+  }
+  .crib-nod,
+  .crib-offer {
+    transform-box: view-box;
+  }
+  .crib-nod {
+    transform-origin: 0 -42px;
+    animation: crib-nod 6s calc(var(--at) + 4.4s) ease-in-out infinite;
+  }
+  .crib-offer {
+    transform-origin: 4px -34px;
+    animation: crib-offer 5s calc(var(--at) + 4.4s) ease-in-out infinite;
+  }
   .crib-spark {
     animation: crib-spark 4.5s ease-in infinite both;
   }
+}
+
+.crib-kneel {
+  transform: translateY(16px);
 }
 
 .crib-waiting * {
@@ -108,6 +135,36 @@ body {
   from {
     opacity: 0;
     transform: translate(-110px, 14px);
+  }
+}
+@keyframes crib-walk {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+  25% {
+    opacity: 1;
+  }
+}
+@keyframes crib-step {
+  50% {
+    transform: translateY(-2px) rotate(-1.5deg);
+  }
+}
+@keyframes crib-kneel {
+  from {
+    transform: none;
+  }
+}
+@keyframes crib-nod {
+  40%,
+  60% {
+    transform: rotate(-9deg);
+  }
+}
+@keyframes crib-offer {
+  50% {
+    transform: rotate(7deg);
   }
 }
 @keyframes crib-appear {
