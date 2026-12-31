@@ -57,7 +57,8 @@ O endereço do banco dá acesso a tudo: ele fica só no painel do Render, nunca 
 
 ## Publicação
 
-Cada envio para a branch `main` publica o site em https://santacifra.pages.dev, pelo Cloudflare Pages.
+Cada envio para a branch `main` publica o site em https://tomdamissa.pages.dev, pelo Cloudflare Pages.
+O projeto antigo, https://santacifra.pages.dev, continua ligado para quem ainda chega por ele.
 A configuração fica no painel da Cloudflare: pasta `FRONT-END`, comando `npm run build`, saída `dist`
 e as variáveis `NODE_VERSION` e `VITE_API_URL`.
 
