@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "santa-cifra",
+      "name": "tom-da-missa",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "--prefix",
@@ -17,7 +17,7 @@
       "port": 5174
     },
     {
-      "name": "santa-cifra-api",
+      "name": "tom-da-missa-api",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "--prefix",
