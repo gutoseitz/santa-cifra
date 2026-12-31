@@ -41,6 +41,8 @@ const subscribe = (listener: () => void) => {
 
 export const useSetlists = () => useSyncExternalStore(subscribe, () => lists);
 
+export const loadSetlists = () => lists;
+
 export const findSetlist = (id: string | null | undefined) =>
   lists.find((list) => list.id === id);
 
@@ -68,6 +70,12 @@ export const createSetlist = (name: string, slugs: string[] = []) => {
   const list = { id: crypto.randomUUID(), name: name.trim(), slugs };
   return change(list.id, [...lists, list]) ? list : undefined;
 };
+
+// Traz listas de outro endereço do site, sem trocar as que já estão aqui.
+export const addSetlists = (newLists: Setlist[]) =>
+  newLists
+    .filter(({ id }) => !findSetlist(id))
+    .every((list) => change(list.id, [...lists, list]));
 
 export const updateSetlist = (
   id: string,
