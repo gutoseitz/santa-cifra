@@ -103,6 +103,17 @@ npm run update-songs
 O comando só busca os dias que faltam. Para juntar opções novas aos próximos dias já salvos, use
 `npm run update-songs -- --refresh`. O máximo de opções por momento fica em `MOMENTS`, no arquivo do comando.
 
+Para completar as cifras dessas músicas, na sua conta:
+
+```
+npm run sheets -- list --backup ~/Downloads/seu-backup.json
+npm run sheets -- import
+```
+
+O primeiro comando cria em `~/Downloads/cifras-txt` a `lista.csv` do que falta nos próximos 30 dias e um txt por música,
+para preencher com a cifra. O segundo junta os preenchidos em `santacifra-importar.json`, para restaurar em `/saved`.
+`--days` muda o período e `--folder` muda a pasta. O script não baixa cifras.
+
 Os acordes são escritos entre colchetes, logo antes da sílaba em que entram:
 
 ```
