@@ -28,7 +28,7 @@ const ChristmasCorner = () => {
       className="pointer-events-none -mt-36 flex flex-col items-end px-5 pb-4 min-[1400px]:fixed min-[1400px]:right-1 min-[1400px]:bottom-2 min-[1400px]:z-10 min-[1400px]:mt-0 min-[1400px]:p-0"
     >
       {!hidden && (
-        <div className="w-52 min-[1400px]:w-[min(17rem,calc((100vw-72rem)/2))]">
+        <div className="w-52 overflow-x-clip min-[1400px]:w-[min(17rem,calc((100vw-72rem)/2))]">
           <NativityScene born={phase === "born"} />
         </div>
       )}
