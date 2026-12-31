@@ -49,7 +49,7 @@ const Review = () => {
 
   return (
     <>
-      <title>Revisar cifras e avisos | SantaCifra</title>
+      <title>Revisar cifras e avisos | Tom da Missa</title>
       <h1 className="font-display text-4xl leading-none font-semibold md:text-5xl">
         Revisar cifras e avisos
       </h1>

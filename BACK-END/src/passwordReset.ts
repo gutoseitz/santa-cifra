@@ -27,9 +27,9 @@ export const requestReset = async (
   if (!created) return;
   await sendEmail({
     to: email,
-    subject: "Criar uma nova senha no SantaCifra",
+    subject: "Criar uma nova senha no Tom da Missa",
     // O código vai depois do # para não aparecer nos registros de nenhum servidor.
-    text: `Alguém pediu para trocar a senha da sua conta no SantaCifra.
+    text: `Alguém pediu para trocar a senha da sua conta no Tom da Missa.
 
 Para criar uma nova senha, abra este endereço:
 ${siteUrl}/reset#${token}

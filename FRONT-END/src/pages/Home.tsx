@@ -15,7 +15,7 @@ const Home = () => {
 
   return (
     <>
-      <title>SantaCifra | Cifras de músicas católicas</title>
+      <title>Tom da Missa | Cifras de músicas católicas</title>
       <h1 className="font-display text-4xl leading-none font-semibold text-balance md:text-5xl">
         Cifras católicas para tocar na missa e em casa
       </h1>

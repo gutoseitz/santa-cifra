@@ -155,7 +155,7 @@ const LiturgicalSongs = () => {
 
   return (
     <>
-      <title>Cifras litúrgicas | SantaCifra</title>
+      <title>Cifras litúrgicas | Tom da Missa</title>
       <h1 className="font-display text-4xl leading-none font-semibold md:text-5xl">
         Cifras litúrgicas
       </h1>

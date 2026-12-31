@@ -45,14 +45,14 @@ const Login = () => {
 
   return (
     <div className="mx-auto max-w-sm pt-6">
-      <title>{`${creating ? "Criar conta" : "Login"} | SantaCifra`}</title>
+      <title>{`${creating ? "Criar conta" : "Login"} | Tom da Missa`}</title>
       <img
-        src={`${import.meta.env.BASE_URL}favicon.svg`}
+        src={`${import.meta.env.BASE_URL}logo.svg`}
         alt=""
         className="mx-auto size-16"
       />
       <h1 className="font-display mt-4 text-center text-4xl leading-none font-semibold">
-        {creating ? "Criar conta no SantaCifra" : "Entrar no SantaCifra"}
+        {creating ? "Criar conta no Tom da Missa" : "Entrar no Tom da Missa"}
       </h1>
 
       <form

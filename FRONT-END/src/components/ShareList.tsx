@@ -133,7 +133,7 @@ const ShareList = ({ id, name }: { id: string; name: string }) => {
                 onClick={() =>
                   // Fechar a janela de envio sem escolher ninguém não é um erro.
                   navigator
-                    .share({ title: `Lista ${name} no SantaCifra`, url })
+                    .share({ title: `Lista ${name} no Tom da Missa`, url })
                     .catch(() => undefined)
                 }
                 className={buttonStyle}

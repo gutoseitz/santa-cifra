@@ -9,7 +9,7 @@ export const brevoSender =
       method: "POST",
       headers: { "api-key": apiKey, "Content-Type": "application/json" },
       body: JSON.stringify({
-        sender: { name: "SantaCifra", email: from },
+        sender: { name: "Tom da Missa", email: from },
         to: [{ email: to }],
         subject,
         textContent: text,

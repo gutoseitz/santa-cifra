@@ -27,7 +27,7 @@ const SharedListDetails = ({ list }: { list: SharedList }) => {
 
   return (
     <>
-      <title>{`${name} | SantaCifra`}</title>
+      <title>{`${name} | Tom da Missa`}</title>
       <Link to="/lists" className="text-muted hover:text-ink">
         Todas as listas
       </Link>

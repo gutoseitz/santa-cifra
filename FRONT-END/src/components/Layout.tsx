@@ -26,11 +26,11 @@ const Layout = () => {
             className="font-display flex items-center gap-2 text-3xl leading-none font-bold"
           >
             <img
-              src={`${import.meta.env.BASE_URL}favicon.svg`}
+              src={`${import.meta.env.BASE_URL}logo.svg`}
               alt=""
               className="size-8"
             />
-            SantaCifra
+            Tom da Missa
           </Link>
           <nav
             aria-label="Páginas"

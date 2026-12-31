@@ -28,7 +28,7 @@ const Liturgy = () => {
 
   return (
     <>
-      <title>{`${day.title} | Liturgia diária | SantaCifra`}</title>
+      <title>{`${day.title} | Liturgia diária | Tom da Missa`}</title>
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <Link

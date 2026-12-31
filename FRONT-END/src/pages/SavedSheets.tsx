@@ -45,7 +45,7 @@ const SavedSheets = () => {
     );
     const link = document.createElement("a");
     link.href = url;
-    link.download = `santacifra-${todayIso()}.json`;
+    link.download = `tom-da-missa-${todayIso()}.json`;
     link.click();
     // O navegador precisa do endereço até o download começar.
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
@@ -60,7 +60,7 @@ const SavedSheets = () => {
     input.value = "";
     if (!backup) {
       setRestoring(undefined);
-      setMessage("Este arquivo não é um backup do SantaCifra.");
+      setMessage("Este arquivo não é um backup do Tom da Missa.");
       return;
     }
 
@@ -104,7 +104,7 @@ const SavedSheets = () => {
 
   return (
     <>
-      <title>Minhas cifras | SantaCifra</title>
+      <title>Minhas cifras | Tom da Missa</title>
       <h1 className="font-display text-4xl leading-none font-semibold md:text-5xl">
         Minhas cifras
       </h1>

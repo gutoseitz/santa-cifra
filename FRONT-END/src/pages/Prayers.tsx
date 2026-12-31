@@ -38,7 +38,7 @@ const Prayers = () => {
     goTo(0);
   };
 
-  const title = <title>Orações: Santo Terço | SantaCifra</title>;
+  const title = <title>Orações: Santo Terço | Tom da Missa</title>;
 
   if (praying)
     return (
