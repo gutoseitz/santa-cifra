@@ -50,10 +50,139 @@
         true,
       );
     </script>
+    <!-- Junto da página, para a tela de carregamento não depender de outro arquivo. -->
+    <style>
+      #loading {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 20px;
+        background: #17131f;
+        color: #f4eff8;
+        font:
+          600 18px "Hanken Grotesk",
+          system-ui,
+          sans-serif;
+        transition: opacity 0.3s;
+      }
+      #loading.done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #loading svg {
+        width: 150px;
+      }
+      #loading p {
+        margin: 0;
+      }
+      #loading i {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-left: 5px;
+        border-radius: 50%;
+        background: #f0b93f;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #loading .flame {
+          transform-origin: 60px 58px;
+          animation: flame 1.1s ease-in-out infinite alternate;
+        }
+        #loading .glow {
+          transform-origin: 60px 46px;
+          animation: glow 1.6s ease-in-out infinite alternate;
+        }
+        #loading i {
+          animation: dot 1s ease-in-out infinite alternate;
+        }
+        #loading i:nth-of-type(2) {
+          animation-delay: 0.25s;
+        }
+        #loading i:nth-of-type(3) {
+          animation-delay: 0.5s;
+        }
+      }
+      @keyframes flame {
+        from {
+          transform: scale(0.94, 0.9) rotate(-3deg);
+        }
+        40% {
+          transform: scale(1.04, 1.05) rotate(2deg);
+        }
+        to {
+          transform: scale(0.97, 1.1) rotate(-1deg);
+        }
+      }
+      @keyframes glow {
+        from {
+          opacity: 0.55;
+          transform: scale(0.9);
+        }
+      }
+      @keyframes dot {
+        from {
+          opacity: 0.2;
+        }
+      }
+    </style>
   </head>
 
   <body>
     <div id="root"></div>
+    <div id="loading" role="status">
+      <!-- Círio pascal aceso, com a cruz, o Alfa e o Ômega, dentro do arco da igreja. -->
+      <svg viewBox="0 0 120 156" aria-hidden="true">
+        <defs>
+          <radialGradient id="loading-glow">
+            <stop stop-color="#f0b93f" stop-opacity=".75" />
+            <stop offset="1" stop-color="#f0b93f" stop-opacity="0" />
+          </radialGradient>
+          <clipPath id="loading-arch">
+            <path d="M10 152V62C10 34 34 16 60 4c26 12 50 30 50 58v90z" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#loading-arch)">
+          <path d="M0 0h120v156H0z" fill="#231d2e" />
+          <circle
+            class="glow"
+            cx="60"
+            cy="46"
+            r="52"
+            fill="url(#loading-glow)"
+          />
+        </g>
+        <path
+          d="M10 152V62C10 34 34 16 60 4c26 12 50 30 50 58v90z"
+          fill="none"
+          stroke="#f0b93f"
+          stroke-width="5"
+          stroke-linejoin="round"
+        />
+        <g class="flame">
+          <path
+            d="M60 26c10 12 13 18 13 24a13 11 0 0 1-26 0c0-6 5-10 13-24z"
+            fill="#f0b93f"
+          />
+          <path
+            d="M60 40c5 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z"
+            fill="#fff4d0"
+          />
+        </g>
+        <path d="M60 57v9" stroke="#17131f" stroke-width="2" />
+        <path d="M44 66h32v70H44z" fill="#fbf6e9" />
+        <path d="M68 66h8v70h-8z" fill="#e6dcc4" />
+        <path d="M57.5 76h5v13H72v5h-9.5v28h-5V94H48v-5h9.5z" fill="#c8372d" />
+        <g fill="none" stroke="#c8372d" stroke-width="1.8">
+          <path d="m47.5 110 3.5-10 3.5 10M48.700 107h4.600" />
+          <path d="M65.5 110h2.5c-3.5-3-2.5-9.5 1-9.5s4.5 6.5 1 9.5h2.5" />
+        </g>
+        <path d="M36 136h48v6H36zM46 142h28v8H46z" fill="#f0b93f" />
+      </svg>
+      <p>Carregando<i></i><i></i><i></i></p>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

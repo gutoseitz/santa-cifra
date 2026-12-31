@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from "react-router";
 import { useAccount } from "../utils/account";
 import ChristmasCorner from "./ChristmasCorner";
+import MovedNotice from "./MovedNotice";
 import SearchForm from "./SearchForm";
 
 type Page = { to: string; label: string; short?: string };
@@ -19,6 +20,7 @@ const Layout = () => {
 
   return (
     <>
+      <MovedNotice />
       <header className="border-line border-b">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-3 px-5 py-4">
           <Link

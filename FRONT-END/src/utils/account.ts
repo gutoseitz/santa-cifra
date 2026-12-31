@@ -58,6 +58,8 @@ const setState = (changes: Partial<State>) => {
   for (const listener of listeners) listener();
 };
 
+export const hasSession = () => state.session !== undefined;
+
 export type SyncProgress = { sent: number; total: number; elapsed: number };
 
 // Fica fora do state para cada cifra enviada não redesenhar a página inteira.
